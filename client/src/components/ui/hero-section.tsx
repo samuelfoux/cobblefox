@@ -14,14 +14,13 @@ export default function HeroSection() {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
         <div className="fade-in">
           <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-white mb-6 leading-tight" data-testid="text-hero-title">
-            We are a Brand-Focused<br />
+            Sharp Strategy.<br />
             <span className="bg-gradient-to-r from-white to-secondary bg-clip-text text-transparent">
-              Marketing Agency
+              Sharper Results.
             </span>
           </h1>
           <p className="text-lg sm:text-xl text-white/90 mb-8 leading-relaxed max-w-4xl mx-auto" data-testid="text-hero-description">
-            We are a specialised marketing agency providing end-to-end crowdfunding campaign support, 
-            along with D2C and B2B branding solutions that drive meaningful growth for our clients.
+            Premium brand consultancy and creative direction. We build brands that don't just look exceptional – they perform exceptionally. From crowdfunding campaigns that break records to D2C brands that capture hearts.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/services">

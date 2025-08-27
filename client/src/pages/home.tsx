@@ -7,12 +7,12 @@ export default function Home() {
     {
       icon: Rocket,
       title: "Crowdfunding Campaigns",
-      description: "End-to-end campaign management from strategy and creative development to execution and optimisation. We've helped raise millions for innovative projects.",
+      description: "Strategic campaign orchestration that transforms ideas into funded realities. We've collectively helped charities raise £5M+ in just 2 years through meticulously planned, all-inclusive campaigns.",
       features: [
-        "Campaign strategy & planning",
-        "Video production & storytelling",
-        "Social media activation",
-        "Donor database management"
+        "Strategic campaign planning & positioning",
+        "Creative concept & content direction",
+        "Photoshoot leadership & production",
+        "Complete brand lift & social strategy"
       ],
       linkText: "Learn More",
       delay: "stagger-1",
@@ -21,12 +21,12 @@ export default function Home() {
     {
       icon: Store,
       title: "D2C Branding",
-      description: "Direct-to-consumer brand development that creates authentic connections. From visual identity to digital experiences that convert browsers into loyal customers.",
+      description: "Premium brand development that elevates service businesses. We sharpen visual identity and tone to match ambitious brands, creating reusable content libraries that keep pipelines warm.",
       features: [
-        "Brand identity development",
-        "Digital asset creation",
-        "E-commerce optimisation",
-        "Performance marketing"
+        "Premium visual identity development",
+        "Content strategy & social management",
+        "Photoshoot creative direction",
+        "Community management & growth"
       ],
       linkText: "Learn More",
       delay: "stagger-2",
@@ -34,13 +34,13 @@ export default function Home() {
     },
     {
       icon: Building,
-      title: "B2B Branding",
-      description: "Strategic brand positioning for business markets. We develop compelling narratives and professional identities that resonate with decision-makers.",
+      title: "Website Design & Development",
+      description: "Bespoke website design and development that forms our core expertise. Every site we build reflects strategic thinking, premium aesthetics, and conversion-focused user experience.",
       features: [
-        "Corporate identity systems",
-        "Marketing collateral design",
-        "LinkedIn content strategy",
-        "Thought leadership campaigns"
+        "Custom website design & development",
+        "Brand-first user experience",
+        "Performance optimisation",
+        "Ongoing creative consultancy"
       ],
       linkText: "Learn More",
       delay: "stagger-3",
@@ -58,10 +58,10 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 fade-in">
             <h2 className="text-4xl lg:text-5xl font-bold text-foreground mb-6" data-testid="text-services-title">
-              Our Services
+              What We Do
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-services-description">
-              We specialise in three core areas that drive brand success and meaningful engagement
+              Three core competencies. Endless creative possibilities. Every project gets our full strategic attention.
             </p>
           </div>
           
@@ -83,22 +83,22 @@ export default function Home() {
                 About Cobblefox
               </h2>
               <p className="text-xl text-muted-foreground mb-8 leading-relaxed" data-testid="text-about-description">
-                We're a specialised marketing agency that believes in the power of focused expertise. 
-                Rather than trying to be everything to everyone, we've honed our skills in three critical areas 
-                that drive real business growth.
+                We don't just create pretty designs. We build brands that perform. Through strategic thinking, 
+                creative excellence, and meticulous execution, we transform ambitious businesses into market leaders. 
+                Every touchpoint is an opportunity to elevate your brand.
               </p>
               <div className="grid grid-cols-3 gap-6">
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-primary mb-2" data-testid="text-stat-campaigns">50+</div>
-                  <div className="text-sm text-muted-foreground">Campaigns Launched</div>
+                  <div className="text-3xl font-bold text-primary mb-2" data-testid="text-stat-campaigns">£5M+</div>
+                  <div className="text-sm text-muted-foreground">Raised for Charities</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-secondary mb-2" data-testid="text-stat-funds">£2M+</div>
-                  <div className="text-sm text-muted-foreground">Funds Raised</div>
+                  <div className="text-3xl font-bold text-secondary mb-2" data-testid="text-stat-funds">2 Years</div>
+                  <div className="text-sm text-muted-foreground">Record Achievement</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-foreground mb-2" data-testid="text-stat-satisfaction">98%</div>
-                  <div className="text-sm text-muted-foreground">Client Satisfaction</div>
+                  <div className="text-3xl font-bold text-foreground mb-2" data-testid="text-stat-satisfaction">100%</div>
+                  <div className="text-sm text-muted-foreground">Strategic Focus</div>
                 </div>
               </div>
             </div>
