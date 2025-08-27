@@ -20,7 +20,11 @@ export default function Navbar() {
         <div className="flex justify-between items-center h-16">
           <div className="flex-shrink-0 flex items-center">
             <Link href="/" data-testid="link-home">
-              <span className="text-2xl font-bold text-black">Cobblefox</span>
+              <img 
+                src="/attached_assets/Cobblefox colored logo_Colour option 3_1756284768753.png" 
+                alt="Cobblefox" 
+                className="h-6 sm:h-8 w-auto"
+              />
             </Link>
           </div>
           
