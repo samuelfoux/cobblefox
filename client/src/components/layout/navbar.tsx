@@ -15,7 +15,7 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
+    <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90 border-b border-gray-200 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex-shrink-0 flex items-center">
@@ -23,7 +23,7 @@ export default function Navbar() {
               <img 
                 src="/attached_assets/Cobblefox black logo_black logo_1756284494750.png" 
                 alt="Cobblefox" 
-                className="h-8 w-auto"
+                className="h-6 sm:h-8 w-auto"
               />
             </Link>
           </div>
@@ -38,15 +38,15 @@ export default function Navbar() {
                   className={cn(
                     "text-sm font-medium transition-colors px-3 py-2",
                     location === item.href
-                      ? "text-primary"
-                      : "text-muted-foreground hover:text-primary"
+                      ? "text-black"
+                      : "text-gray-600 hover:text-black"
                   )}
                 >
                   {item.name}
                 </Link>
               ))}
               <Link href="/contact" data-testid="link-contact">
-                <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
+                <Button className="bg-black text-white hover:bg-black/90">
                   Contact
                 </Button>
               </Link>
@@ -81,15 +81,15 @@ export default function Navbar() {
                   className={cn(
                     "block px-3 py-2 text-base font-medium transition-colors",
                     location === item.href
-                      ? "text-primary"
-                      : "text-muted-foreground hover:text-primary"
+                      ? "text-black"
+                      : "text-gray-600 hover:text-black"
                   )}
                 >
                   {item.name}
                 </Link>
               ))}
               <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)}>
-                <Button className="w-full mt-2 bg-primary text-primary-foreground hover:bg-primary/90">
+                <Button className="w-full mt-2 bg-black text-white hover:bg-black/90">
                   Contact
                 </Button>
               </Link>
