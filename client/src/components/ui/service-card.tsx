@@ -32,32 +32,30 @@ export default function ServiceCard({
   };
 
   return (
-    <div className={`bg-white border border-gray-100 hover:border-gray-200 transition-all duration-300 fade-in ${delay} group`}>
-      <div className="p-12">
-        <div className="mb-8">
-          <Icon className={`h-12 w-12 ${color === 'secondary' ? 'text-secondary' : 'text-black'}`} />
+    <Card className={`bg-card shadow-lg border border-border hover:shadow-xl transition-shadow fade-in ${delay}`}>
+      <CardContent className="p-8">
+        <div className={`w-16 h-16 rounded-xl flex items-center justify-center mb-6 ${colorClasses[color]}`}>
+          <Icon className="h-8 w-8" />
         </div>
-        <h3 className="text-3xl font-light text-black mb-6 tracking-tight" data-testid={`text-${title.toLowerCase().replace(/\s+/g, '-')}-title`}>
+        <h3 className="text-2xl font-bold text-card-foreground mb-4" data-testid={`text-${title.toLowerCase().replace(/\s+/g, '-')}-title`}>
           {title}
         </h3>
-        <p className="text-gray-600 mb-8 text-lg leading-relaxed" data-testid={`text-${title.toLowerCase().replace(/\s+/g, '-')}-description`}>
+        <p className="text-muted-foreground mb-6" data-testid={`text-${title.toLowerCase().replace(/\s+/g, '-')}-description`}>
           {description}
         </p>
-        <ul className="space-y-4 mb-8">
+        <ul className="space-y-2 mb-6">
           {features.map((feature, index) => (
-            <li key={index} className="flex items-start text-base">
-              <div className="w-1 h-1 rounded-full bg-secondary mt-3 mr-4 flex-shrink-0" />
-              <span className="text-gray-700" data-testid={`text-feature-${index}`}>{feature}</span>
+            <li key={index} className="flex items-center text-sm">
+              <div className={`w-2 h-2 rounded-full mr-3 ${dotClasses[color]}`} />
+              <span data-testid={`text-feature-${index}`}>{feature}</span>
             </li>
           ))}
         </ul>
-        <div className="pt-4 border-t border-gray-100">
-          <Link href="/services" className="text-black hover:text-secondary font-medium inline-flex items-center gap-2 transition-colors">
-            {linkText}
-            <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </div>
-      </div>
-    </div>
+        <Link href="/services" className="text-primary hover:text-primary/80 font-semibold inline-flex items-center gap-2">
+          {linkText}
+          <ArrowRight className="h-4 w-4" />
+        </Link>
+      </CardContent>
+    </Card>
   );
 }
