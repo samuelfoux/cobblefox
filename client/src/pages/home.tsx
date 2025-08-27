@@ -113,7 +113,7 @@ export default function Home() {
                       <p className="text-gray-600">Sharpened visual identity and tone to match premium, modern brands</p>
                     </div>
                     <div>
-                      <h4 className="text-xl font-medium text-black mb-2">Social Strategy</h4>
+                      <h4 className="text-xl font-medium text-secondary mb-2">Social Strategy</h4>
                       <p className="text-gray-600">Planned and executed full content systems for consistent growth</p>
                     </div>
                     <div>
