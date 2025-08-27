@@ -1,0 +1,244 @@
+import { Rocket, Store, Building, Video, Mail, Target } from "lucide-react";
+import ServiceCard from "@/components/ui/service-card";
+import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
+
+export default function Services() {
+  const mainServices = [
+    {
+      icon: Rocket,
+      title: "Crowdfunding Campaigns",
+      description: "End-to-end campaign management from strategy and creative development to execution and optimization. We've helped raise millions for innovative projects across various platforms.",
+      features: [
+        "Campaign strategy & planning",
+        "Creative development & storytelling",
+        "Video production & animation",
+        "Social media activation",
+        "Email marketing campaigns",
+        "Donor database management",
+        "Performance analytics & optimization"
+      ],
+      linkText: "View Campaign Case Studies",
+      color: "primary" as const
+    },
+    {
+      icon: Store,
+      title: "D2C Branding",
+      description: "Direct-to-consumer brand development that creates authentic connections with your audience. From visual identity to digital experiences that convert browsers into loyal customers.",
+      features: [
+        "Brand identity development",
+        "Visual design systems",
+        "Digital asset creation",
+        "E-commerce optimization",
+        "Performance marketing",
+        "Customer journey mapping",
+        "Conversion rate optimization"
+      ],
+      linkText: "Explore D2C Projects",
+      color: "secondary" as const
+    },
+    {
+      icon: Building,
+      title: "B2B Branding",
+      description: "Strategic brand positioning for business markets. We develop compelling narratives and professional identities that resonate with decision-makers and drive business growth.",
+      features: [
+        "Corporate identity systems",
+        "Marketing collateral design",
+        "LinkedIn content strategy",
+        "Thought leadership campaigns",
+        "Sales enablement materials",
+        "Trade show & event branding",
+        "Digital transformation support"
+      ],
+      linkText: "See B2B Solutions",
+      color: "primary" as const
+    }
+  ];
+
+  const additionalServices = [
+    {
+      icon: Video,
+      title: "Video Production",
+      description: "Professional video content that tells your story and drives engagement across all platforms."
+    },
+    {
+      icon: Mail,
+      title: "Email Marketing",
+      description: "Strategic email campaigns that nurture leads and maintain strong relationships with your audience."
+    },
+    {
+      icon: Target,
+      title: "Performance Analytics",
+      description: "Data-driven insights and optimization strategies to maximize your campaign performance and ROI."
+    }
+  ];
+
+  return (
+    <div className="pt-16">
+      {/* Hero Section */}
+      <section className="py-20 hero-gradient">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center fade-in">
+            <h1 className="text-5xl lg:text-6xl font-bold text-foreground mb-6" data-testid="text-services-hero-title">
+              Our <span className="text-primary">Services</span>
+            </h1>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8" data-testid="text-services-hero-description">
+              We specialize in three core areas that drive brand success and meaningful engagement. 
+              Our focused approach ensures deep expertise and exceptional results.
+            </p>
+            <Link href="/contact">
+              <Button className="bg-primary text-primary-foreground hover:bg-primary/90" data-testid="button-get-started">
+                Get Started Today
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Services */}
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="space-y-16">
+            {mainServices.map((service, index) => (
+              <div key={index} className={`grid lg:grid-cols-2 gap-12 items-center ${index % 2 === 1 ? 'lg:grid-flow-col-dense' : ''}`}>
+                <div className={`fade-in ${index % 2 === 1 ? 'lg:col-start-2' : ''}`}>
+                  <div className={`w-16 h-16 rounded-xl flex items-center justify-center mb-6 ${service.color === 'primary' ? 'bg-primary/10' : 'bg-secondary/10'}`}>
+                    <service.icon className={`h-8 w-8 ${service.color === 'primary' ? 'text-primary' : 'text-secondary'}`} />
+                  </div>
+                  <h2 className="text-4xl font-bold text-foreground mb-6" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-title`}>
+                    {service.title}
+                  </h2>
+                  <p className="text-lg text-muted-foreground mb-8" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-description`}>
+                    {service.description}
+                  </p>
+                  <div className="grid md:grid-cols-2 gap-4 mb-8">
+                    {service.features.map((feature, featureIndex) => (
+                      <div key={featureIndex} className="flex items-center gap-3">
+                        <div className={`w-2 h-2 rounded-full ${service.color === 'primary' ? 'bg-primary' : 'bg-secondary'}`} />
+                        <span className="text-sm text-muted-foreground" data-testid={`text-feature-${featureIndex}`}>
+                          {feature}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                  <Link href="/work">
+                    <Button 
+                      variant="outline" 
+                      className="border-border text-foreground hover:bg-muted"
+                      data-testid={`button-${service.title.toLowerCase().replace(/\s+/g, '-')}-work`}
+                    >
+                      {service.linkText}
+                    </Button>
+                  </Link>
+                </div>
+                
+                <div className={`fade-in stagger-2 ${index % 2 === 1 ? 'lg:col-start-1 lg:row-start-1' : ''}`}>
+                  <img 
+                    src={index === 0 
+                      ? "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+                      : index === 1
+                      ? "https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+                      : "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+                    }
+                    alt={`${service.title} service illustration`}
+                    className="rounded-2xl shadow-2xl w-full h-auto"
+                    data-testid={`img-${service.title.toLowerCase().replace(/\s+/g, '-')}`}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Additional Services */}
+      <section className="py-20 bg-muted/30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16 fade-in">
+            <h2 className="text-4xl font-bold text-foreground mb-6" data-testid="text-additional-services-title">
+              Additional Services
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-additional-services-description">
+              Supporting services that complement our core offerings and ensure comprehensive campaign success
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {additionalServices.map((service, index) => (
+              <div key={index} className={`bg-card rounded-2xl p-8 shadow-lg border border-border text-center fade-in stagger-${index + 1}`}>
+                <div className="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-6">
+                  <service.icon className="h-8 w-8 text-primary" />
+                </div>
+                <h3 className="text-xl font-bold text-card-foreground mb-4" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-title`}>
+                  {service.title}
+                </h3>
+                <p className="text-muted-foreground" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-description`}>
+                  {service.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Process Section */}
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16 fade-in">
+            <h2 className="text-4xl font-bold text-foreground mb-6" data-testid="text-process-title">
+              Our Process
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-process-description">
+              A proven methodology that ensures every project delivers exceptional results
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-4 gap-8">
+            {[
+              { step: "01", title: "Discovery", description: "Understanding your goals, audience, and market landscape" },
+              { step: "02", title: "Strategy", description: "Developing a comprehensive plan tailored to your objectives" },
+              { step: "03", title: "Creation", description: "Bringing your campaign to life with compelling creative assets" },
+              { step: "04", title: "Optimization", description: "Continuous improvement based on performance data and insights" }
+            ].map((phase, index) => (
+              <div key={index} className={`text-center fade-in stagger-${index + 1}`}>
+                <div className="w-16 h-16 bg-primary text-primary-foreground rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold" data-testid={`text-process-step-${index + 1}`}>
+                  {phase.step}
+                </div>
+                <h3 className="text-xl font-bold text-foreground mb-3" data-testid={`text-process-phase-${index + 1}-title`}>
+                  {phase.title}
+                </h3>
+                <p className="text-muted-foreground" data-testid={`text-process-phase-${index + 1}-description`}>
+                  {phase.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-primary/5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in">
+          <h2 className="text-4xl font-bold text-foreground mb-6" data-testid="text-cta-title">
+            Ready to Get Started?
+          </h2>
+          <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto" data-testid="text-cta-description">
+            Let's discuss your project and explore how our specialized expertise can help you achieve your goals.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/contact">
+              <Button className="bg-primary text-primary-foreground hover:bg-primary/90" data-testid="button-start-project">
+                Start Your Project
+              </Button>
+            </Link>
+            <Link href="/work">
+              <Button variant="outline" className="border-border text-foreground hover:bg-muted" data-testid="button-view-work">
+                View Our Work
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
