@@ -5,13 +5,13 @@ export default function Footer() {
   return (
     <>
       {/* Contact Section with Fox Tail Background */}
-      <section className="relative bg-gradient-to-br from-black via-gray-900 to-black overflow-hidden py-20">
+      <section className="relative bg-black overflow-hidden py-20">
         {/* Fox Tail Background */}
         <div className="absolute inset-0 flex items-center justify-end pr-10">
           <img 
             src="/fox-tail.png" 
             alt="" 
-            className="h-full w-auto opacity-60 object-contain"
+            className="h-full w-auto opacity-80 object-contain"
           />
         </div>
         
@@ -19,38 +19,33 @@ export default function Footer() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
-              Any Questions?
+              Ready to Transform Your Brand?
             </h2>
             <p className="text-xl text-white/90 mb-8">
               Let's discuss how we can help elevate your crowdfunding campaign or brand to the next level.
             </p>
             
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
-              <div>
-                <h3 className="text-sm font-semibold text-white/70 mb-2 uppercase tracking-wider">Phone</h3>
-                <span data-testid="text-phone" className="text-lg text-white">+44 7814607361</span>
+            <div className="space-y-4 mb-8">
+              <div className="flex items-center gap-3 text-white">
+                <Phone className="h-5 w-5 text-secondary" />
+                <span data-testid="text-phone" className="text-lg">+44 7814607361</span>
               </div>
-              <div>
-                <h3 className="text-sm font-semibold text-white/70 mb-2 uppercase tracking-wider">Email</h3>
-                <span data-testid="text-email" className="text-lg text-white">sfoux@cobblefox.co.uk</span>
+              <div className="flex items-center gap-3 text-white">
+                <Mail className="h-5 w-5 text-secondary" />
+                <span data-testid="text-email" className="text-lg">sfoux@cobblefox.co.uk</span>
               </div>
-              <div>
-                <h3 className="text-sm font-semibold text-white/70 mb-2 uppercase tracking-wider">Website</h3>
-                <span className="text-lg text-white">Coming Soon.</span>
-              </div>
-              <div>
-                <h3 className="text-sm font-semibold text-white/70 mb-2 uppercase tracking-wider">Address</h3>
-                <span data-testid="text-address" className="text-lg text-white">
-                  4 Sunny close<br />
-                  NW4 1RS<br />
-                  London
+              <div className="flex items-start gap-3 text-white">
+                <MapPin className="h-5 w-5 text-secondary mt-1" />
+                <span data-testid="text-address" className="text-lg">
+                  4 Sunny Close<br />
+                  NW4 1RS, London
                 </span>
               </div>
             </div>
             
             <Link href="/contact">
               <button 
-                className="cobblefox-button"
+                className="bg-secondary text-black font-semibold px-8 py-4 rounded-lg hover:bg-secondary/90 transition-colors"
                 data-testid="button-contact-us"
               >
                 Get In Touch
