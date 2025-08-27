@@ -9,7 +9,7 @@ export default function Footer() {
           <div>
             <h3 className="text-2xl font-bold mb-4 text-primary">Cobblefox</h3>
             <p className="text-background/70 mb-4">
-              Brand-focused marketing agency specializing in crowdfunding campaigns, D2C, and B2B branding.
+              Brand-focused marketing agency specialising in crowdfunding campaigns, D2C, and B2B branding.
             </p>
             <div className="flex gap-4">
               <a 
@@ -68,11 +68,6 @@ export default function Footer() {
               <li>
                 <Link href="/about" className="hover:text-background transition-colors">
                   About Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/work" className="hover:text-background transition-colors">
-                  Our Work
                 </Link>
               </li>
               <li>

@@ -11,7 +11,6 @@ export default function Navbar() {
   const navigation = [
     { name: "Home", href: "/" },
     { name: "Services", href: "/services" },
-    { name: "Work", href: "/work" },
     { name: "About", href: "/about" },
   ];
 
@@ -21,7 +20,11 @@ export default function Navbar() {
         <div className="flex justify-between items-center h-16">
           <div className="flex-shrink-0 flex items-center">
             <Link href="/" data-testid="link-home">
-              <span className="text-2xl font-bold text-primary">Cobblefox</span>
+              <img 
+                src="/attached_assets/Cobblefox black logo_black logo_1756283794002.png" 
+                alt="Cobblefox" 
+                className="h-8 w-auto"
+              />
             </Link>
           </div>
           

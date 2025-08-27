@@ -88,7 +88,7 @@ export default function Contact() {
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-contact-hero-description">
               Ready to transform your brand or launch your next campaign? Get in touch to discuss your project 
-              and discover how our specialized expertise can help you achieve your goals.
+              and discover how our specialised expertise can help you achieve your goals.
             </p>
           </div>
         </div>

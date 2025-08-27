@@ -29,7 +29,7 @@ export default function About() {
               About <span className="text-primary">Cobblefox</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-about-hero-description">
-              We're a specialized marketing agency that believes in the power of focused expertise, 
+              We're a specialised marketing agency that believes in the power of focused expertise, 
               delivering exceptional results through strategic thinking and creative execution.
             </p>
           </div>
@@ -46,13 +46,13 @@ export default function About() {
               </h2>
               <div className="space-y-6 text-lg text-muted-foreground">
                 <p data-testid="text-story-paragraph-1">
-                  Founded with a vision to revolutionize marketing through focused expertise, 
-                  Cobblefox emerged from the belief that specialized knowledge delivers superior results. 
+                  Founded with a vision to revolutionise marketing through focused expertise, 
+                  Cobblefox emerged from the belief that specialised knowledge delivers superior results. 
                   Rather than spreading ourselves thin across every marketing discipline, we've concentrated 
                   our efforts on three critical areas where we can make the biggest impact.
                 </p>
                 <p data-testid="text-story-paragraph-2">
-                  Our journey began when we recognized that too many agencies tried to be everything 
+                  Our journey began when we recognised that too many agencies tried to be everything 
                   to everyone, leading to mediocre results. We chose a different path - deep expertise 
                   in crowdfunding campaigns, D2C branding, and B2B positioning. This focus has allowed 
                   us to develop unparalleled insights and deliver consistently exceptional outcomes.

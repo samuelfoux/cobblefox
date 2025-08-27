@@ -8,7 +8,7 @@ export default function Services() {
     {
       icon: Rocket,
       title: "Crowdfunding Campaigns",
-      description: "End-to-end campaign management from strategy and creative development to execution and optimization. We've helped raise millions for innovative projects across various platforms.",
+      description: "End-to-end campaign management from strategy and creative development to execution and optimisation. We've helped raise millions for innovative projects across various platforms.",
       features: [
         "Campaign strategy & planning",
         "Creative development & storytelling",
@@ -16,9 +16,9 @@ export default function Services() {
         "Social media activation",
         "Email marketing campaigns",
         "Donor database management",
-        "Performance analytics & optimization"
+        "Performance analytics & optimisation"
       ],
-      linkText: "View Campaign Case Studies",
+      linkText: "Learn More",
       color: "primary" as const
     },
     {
@@ -29,12 +29,12 @@ export default function Services() {
         "Brand identity development",
         "Visual design systems",
         "Digital asset creation",
-        "E-commerce optimization",
+        "E-commerce optimisation",
         "Performance marketing",
         "Customer journey mapping",
-        "Conversion rate optimization"
+        "Conversion rate optimisation"
       ],
-      linkText: "Explore D2C Projects",
+      linkText: "Learn More",
       color: "secondary" as const
     },
     {
@@ -50,7 +50,7 @@ export default function Services() {
         "Trade show & event branding",
         "Digital transformation support"
       ],
-      linkText: "See B2B Solutions",
+      linkText: "Learn More",
       color: "primary" as const
     }
   ];
@@ -69,7 +69,7 @@ export default function Services() {
     {
       icon: Target,
       title: "Performance Analytics",
-      description: "Data-driven insights and optimization strategies to maximize your campaign performance and ROI."
+      description: "Data-driven insights and optimisation strategies to maximise your campaign performance and ROI."
     }
   ];
 
@@ -83,7 +83,7 @@ export default function Services() {
               Our <span className="text-primary">Services</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8" data-testid="text-services-hero-description">
-              We specialize in three core areas that drive brand success and meaningful engagement. 
+              We specialise in three core areas that drive brand success and meaningful engagement. 
               Our focused approach ensures deep expertise and exceptional results.
             </p>
             <Link href="/contact">
@@ -121,11 +121,11 @@ export default function Services() {
                       </div>
                     ))}
                   </div>
-                  <Link href="/work">
+                  <Link href="/contact">
                     <Button 
                       variant="outline" 
                       className="border-border text-foreground hover:bg-muted"
-                      data-testid={`button-${service.title.toLowerCase().replace(/\s+/g, '-')}-work`}
+                      data-testid={`button-${service.title.toLowerCase().replace(/\s+/g, '-')}-contact`}
                     >
                       {service.linkText}
                     </Button>
@@ -231,9 +231,9 @@ export default function Services() {
                 Start Your Project
               </Button>
             </Link>
-            <Link href="/work">
+            <Link href="/contact">
               <Button variant="outline" className="border-border text-foreground hover:bg-muted" data-testid="button-view-work">
-                View Our Work
+                Get Started
               </Button>
             </Link>
           </div>

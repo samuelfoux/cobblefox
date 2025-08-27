@@ -51,7 +51,7 @@ export default function ServiceCard({
             </li>
           ))}
         </ul>
-        <Link href="/work" className="text-primary hover:text-primary/80 font-semibold inline-flex items-center gap-2">
+        <Link href="/services" className="text-primary hover:text-primary/80 font-semibold inline-flex items-center gap-2">
           {linkText}
           <ArrowRight className="h-4 w-4" />
         </Link>
