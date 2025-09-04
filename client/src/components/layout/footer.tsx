@@ -5,13 +5,13 @@ export default function Footer() {
   return (
     <>
       {/* Contact Section with Fox Tail Background */}
-      <section className="relative bg-gradient-to-br from-purple-600 via-purple-700 to-purple-900 overflow-hidden py-20">
+      <section className="relative bg-black overflow-hidden py-20">
         {/* Fox Tail Background */}
         <div className="absolute inset-0 flex items-end justify-end pr-10">
           <img 
             src="/fox-tail.png" 
             alt="" 
-            className="h-full w-auto opacity-30 object-contain translate-y-1/4"
+            className="h-full w-auto opacity-80 object-contain translate-y-1/6"
           />
         </div>
         
