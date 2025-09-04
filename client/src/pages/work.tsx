@@ -102,15 +102,15 @@ export default function Work() {
     : projects.filter(project => project.category === filter);
 
   return (
-    <div className="pt-16">
+    <div className="min-h-screen bg-black">
       {/* Hero Section */}
-      <section className="py-20 hero-gradient">
+      <section className="py-20 bg-primary">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center fade-in">
-            <h1 className="text-5xl lg:text-6xl font-bold text-foreground mb-6" data-testid="text-work-hero-title">
-              Our <span className="text-primary">Work</span>
+            <h1 className="text-5xl lg:text-6xl font-bold text-white mb-6" data-testid="text-work-hero-title">
+              Our Work
             </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-work-hero-description">
+            <p className="text-xl text-white/90 max-w-3xl mx-auto" data-testid="text-work-hero-description">
               Explore our portfolio of successful campaigns and brand transformations that have 
               driven exceptional results for our clients across various industries.
             </p>
@@ -119,7 +119,7 @@ export default function Work() {
       </section>
 
       {/* Filter Section */}
-      <section className="py-8 border-b border-border">
+      <section className="py-8 bg-black border-b border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap justify-center gap-4 fade-in">
             {categories.map((category) => (
@@ -129,8 +129,8 @@ export default function Work() {
                 onClick={() => setFilter(category.value)}
                 className={
                   filter === category.value
-                    ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                    : "border-border text-foreground hover:bg-muted"
+                    ? "bg-primary text-black hover:bg-primary/90"
+                    : "border-gray-700 text-white hover:bg-gray-800"
                 }
                 data-testid={`button-filter-${category.value}`}
               >
@@ -142,7 +142,7 @@ export default function Work() {
       </section>
 
       {/* Projects Grid */}
-      <section className="py-20">
+      <section className="py-20 bg-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredProjects.map((project) => (
@@ -156,7 +156,7 @@ export default function Work() {
           
           {filteredProjects.length === 0 && (
             <div className="text-center py-12">
-              <p className="text-xl text-muted-foreground" data-testid="text-no-projects">
+              <p className="text-xl text-white/70" data-testid="text-no-projects">
                 No projects found for the selected category.
               </p>
             </div>
@@ -165,18 +165,18 @@ export default function Work() {
       </section>
 
       {/* Featured Case Study */}
-      <section className="py-20 bg-muted/30">
+      <section className="py-20 bg-primary">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 fade-in">
-            <h2 className="text-4xl font-bold text-foreground mb-6" data-testid="text-featured-case-title">
+            <h2 className="text-4xl font-bold text-white mb-6" data-testid="text-featured-case-title">
               Featured Case Study
             </h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-featured-case-description">
+            <p className="text-xl text-white/90 max-w-3xl mx-auto" data-testid="text-featured-case-description">
               Deep dive into one of our most successful campaigns and the strategy behind its success
             </p>
           </div>
           
-          <div className="bg-card rounded-2xl p-8 md:p-12 shadow-lg border border-border fade-in stagger-2">
+          <div className="bg-black/20 rounded-2xl p-8 md:p-12 shadow-lg border border-white/10 fade-in stagger-2">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
                 <div className="flex items-center gap-2 mb-6">
@@ -188,11 +188,11 @@ export default function Work() {
                   </Badge>
                 </div>
                 
-                <h3 className="text-3xl font-bold text-card-foreground mb-6" data-testid="text-featured-title">
+                <h3 className="text-3xl font-bold text-white mb-6" data-testid="text-featured-title">
                   JTeen 2026 Campaign: A Complete Success Story
                 </h3>
                 
-                <div className="space-y-4 text-muted-foreground mb-8">
+                <div className="space-y-4 text-white/80 mb-8">
                   <p data-testid="text-featured-description-1">
                     The JTeen 2026 campaign represents the pinnacle of our crowdfunding expertise. 
                     This comprehensive project included everything from initial strategy development 
@@ -208,20 +208,20 @@ export default function Work() {
                 
                 <div className="grid grid-cols-3 gap-6 mb-8">
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-primary mb-1" data-testid="text-featured-stat-1">25+</div>
-                    <div className="text-sm text-muted-foreground">Deliverables</div>
+                    <div className="text-2xl font-bold text-white mb-1" data-testid="text-featured-stat-1">25+</div>
+                    <div className="text-sm text-white/70">Deliverables</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-secondary mb-1" data-testid="text-featured-stat-2">6</div>
-                    <div className="text-sm text-muted-foreground">Campaign Videos</div>
+                    <div className="text-2xl font-bold text-white mb-1" data-testid="text-featured-stat-2">6</div>
+                    <div className="text-sm text-white/70">Campaign Videos</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-primary mb-1" data-testid="text-featured-stat-3">£13.2K</div>
-                    <div className="text-sm text-muted-foreground">Project Value</div>
+                    <div className="text-2xl font-bold text-white mb-1" data-testid="text-featured-stat-3">£13.2K</div>
+                    <div className="text-sm text-white/70">Project Value</div>
                   </div>
                 </div>
                 
-                <Button className="bg-primary text-primary-foreground hover:bg-primary/90" data-testid="button-view-full-case">
+                <Button className="bg-white text-black hover:bg-white/90" data-testid="button-view-full-case">
                   View Full Case Study
                 </Button>
               </div>
@@ -240,13 +240,13 @@ export default function Work() {
       </section>
 
       {/* Results Section */}
-      <section className="py-20">
+      <section className="py-20 bg-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 fade-in">
-            <h2 className="text-4xl font-bold text-foreground mb-6" data-testid="text-results-title">
+            <h2 className="text-4xl font-bold text-white mb-6" data-testid="text-results-title">
               Our Results
             </h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-results-description">
+            <p className="text-xl text-white/70 max-w-3xl mx-auto" data-testid="text-results-description">
               The numbers speak for themselves - consistent results across all our client engagements
             </p>
           </div>
@@ -256,25 +256,25 @@ export default function Work() {
               <div className="text-4xl font-bold text-primary mb-2" data-testid="text-result-campaigns">
                 50+
               </div>
-              <div className="text-muted-foreground">Successful Campaigns</div>
+              <div className="text-white/70">Successful Campaigns</div>
             </div>
             <div className="text-center fade-in stagger-2">
-              <div className="text-4xl font-bold text-secondary mb-2" data-testid="text-result-funds">
+              <div className="text-4xl font-bold text-primary mb-2" data-testid="text-result-funds">
                 £2M+
               </div>
-              <div className="text-muted-foreground">Total Funds Raised</div>
+              <div className="text-white/70">Total Funds Raised</div>
             </div>
             <div className="text-center fade-in stagger-3">
               <div className="text-4xl font-bold text-primary mb-2" data-testid="text-result-brands">
                 25+
               </div>
-              <div className="text-muted-foreground">Brands Transformed</div>
+              <div className="text-white/70">Brands Transformed</div>
             </div>
             <div className="text-center fade-in stagger-4">
-              <div className="text-4xl font-bold text-secondary mb-2" data-testid="text-result-satisfaction">
+              <div className="text-4xl font-bold text-primary mb-2" data-testid="text-result-satisfaction">
                 98%
               </div>
-              <div className="text-muted-foreground">Client Satisfaction</div>
+              <div className="text-white/70">Client Satisfaction</div>
             </div>
           </div>
         </div>

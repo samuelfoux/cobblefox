@@ -11,6 +11,7 @@ export default function Navbar() {
   const navigation = [
     { name: "Home", href: "/" },
     { name: "Services", href: "/services" },
+    { name: "Our Work", href: "/work" },
     { name: "About", href: "/about" },
   ];
 
