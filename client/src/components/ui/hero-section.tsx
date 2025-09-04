@@ -4,11 +4,16 @@ import { Link } from "wouter";
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center bg-gradient-to-br from-black via-gray-900 to-black">
-      {/* Animated Background Pattern */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-br from-black/90 via-gray-900/95 to-black/90"></div>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(138,25,230,0.1),transparent_50%)]"></div>
+    <section className="relative min-h-screen flex items-center bg-gradient-to-br from-primary to-primary/80">
+      {/* Fox Tail Background Element */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        <div className="absolute right-0 top-1/2 -translate-y-1/2 opacity-20">
+          <img 
+            src="/fox-tail.png" 
+            alt="" 
+            className="h-96 w-auto object-contain"
+          />
+        </div>
       </div>
       
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">

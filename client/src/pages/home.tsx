@@ -54,13 +54,13 @@ export default function Home() {
       <HeroSection />
       
       {/* Services Section */}
-      <section className="py-20 bg-muted/30">
+      <section className="py-20 bg-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 fade-in">
-            <h2 className="text-4xl lg:text-5xl font-bold text-foreground mb-6" data-testid="text-services-title">
+            <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-services-title">
               Our Services
             </h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-services-description">
+            <p className="text-xl text-white/70 max-w-3xl mx-auto" data-testid="text-services-description">
               We specialise in three core areas that drive brand success and meaningful engagement
             </p>
           </div>
@@ -75,30 +75,30 @@ export default function Home() {
 
 
       {/* About Section */}
-      <section className="py-20 bg-muted/30">
+      <section className="py-20 bg-primary">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="fade-in">
-              <h2 className="text-4xl lg:text-5xl font-bold text-foreground mb-6" data-testid="text-about-title">
+              <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-about-title">
                 About Cobblefox
               </h2>
-              <p className="text-xl text-muted-foreground mb-8 leading-relaxed" data-testid="text-about-description">
+              <p className="text-xl text-white/90 mb-8 leading-relaxed" data-testid="text-about-description">
                 We're a specialised marketing agency that believes in the power of focused expertise. 
                 Rather than trying to be everything to everyone, we've honed our skills in three critical areas 
                 that drive real business growth.
               </p>
               <div className="grid grid-cols-3 gap-6">
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-primary mb-2" data-testid="text-stat-campaigns">50+</div>
-                  <div className="text-sm text-muted-foreground">Campaigns Launched</div>
+                  <div className="text-3xl font-bold text-white mb-2" data-testid="text-stat-campaigns">50+</div>
+                  <div className="text-sm text-white/70">Campaigns Launched</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-secondary mb-2" data-testid="text-stat-funds">£2M+</div>
-                  <div className="text-sm text-muted-foreground">Funds Raised</div>
+                  <div className="text-3xl font-bold text-white mb-2" data-testid="text-stat-funds">£2M+</div>
+                  <div className="text-sm text-white/70">Funds Raised</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-foreground mb-2" data-testid="text-stat-satisfaction">98%</div>
-                  <div className="text-sm text-muted-foreground">Client Satisfaction</div>
+                  <div className="text-3xl font-bold text-white mb-2" data-testid="text-stat-satisfaction">98%</div>
+                  <div className="text-sm text-white/70">Client Satisfaction</div>
                 </div>
               </div>
             </div>

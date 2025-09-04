@@ -15,7 +15,7 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90 border-b border-gray-200 shadow-sm">
+    <nav className="sticky top-0 z-50 bg-black/95 backdrop-blur supports-[backdrop-filter]:bg-black/90 border-b border-gray-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex-shrink-0 flex items-center">
@@ -38,15 +38,15 @@ export default function Navbar() {
                   className={cn(
                     "text-sm font-medium transition-colors px-3 py-2",
                     location === item.href
-                      ? "text-black"
-                      : "text-gray-600 hover:text-black"
+                      ? "text-secondary"
+                      : "text-white/70 hover:text-white"
                   )}
                 >
                   {item.name}
                 </Link>
               ))}
               <Link href="/contact" data-testid="link-contact">
-                <Button className="bg-black text-white hover:bg-black/90">
+                <Button className="bg-secondary text-secondary-foreground hover:bg-secondary/90">
                   Contact
                 </Button>
               </Link>
@@ -81,15 +81,15 @@ export default function Navbar() {
                   className={cn(
                     "block px-3 py-2 text-base font-medium transition-colors",
                     location === item.href
-                      ? "text-black"
-                      : "text-gray-600 hover:text-black"
+                      ? "text-secondary"
+                      : "text-white/70 hover:text-white"
                   )}
                 >
                   {item.name}
                 </Link>
               ))}
               <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)}>
-                <Button className="w-full mt-2 bg-black text-white hover:bg-black/90">
+                <Button className="w-full mt-2 bg-secondary text-secondary-foreground hover:bg-secondary/90">
                   Contact
                 </Button>
               </Link>
