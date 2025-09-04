@@ -22,7 +22,7 @@ export default function Navbar() {
           <div className="flex-shrink-0 flex items-center">
             <Link href="/" data-testid="link-home">
               <img 
-                src="/cobblefox-logo.jpg" 
+                src="/attached_assets/Purple Cobble_1757011468938.png" 
                 alt="Cobblefox" 
                 className="h-6 sm:h-8 w-auto"
               />
