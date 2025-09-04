@@ -7,12 +7,14 @@ export default function Footer() {
       {/* Contact Section with Fox Tail Background */}
       <section className="relative bg-black overflow-hidden py-20">
         {/* Fox Tail Background */}
-        <div className="absolute inset-0 flex items-end justify-end pr-10">
-          <img 
-            src="/fox-tail.png" 
-            alt="" 
-            className="h-full w-auto opacity-80 object-contain translate-y-1/6"
-          />
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute right-8 bottom-0 translate-y-1/4">
+            <img 
+              src="/fox-tail.png" 
+              alt="" 
+              className="h-80 w-auto opacity-80 object-contain"
+            />
+          </div>
         </div>
         
         {/* Contact Content */}
