@@ -22,13 +22,13 @@ export default function About() {
   return (
     <div className="pt-16">
       {/* Hero Section */}
-      <section className="py-20 hero-gradient">
+      <section className="py-20 bg-gradient-to-br from-purple-600 via-purple-700 to-purple-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center fade-in">
-            <h1 className="text-5xl lg:text-6xl font-bold text-foreground mb-6" data-testid="text-about-hero-title">
-              About <span className="text-primary">Cobblefox</span>
+            <h1 className="text-5xl lg:text-6xl font-bold text-white mb-6" data-testid="text-about-hero-title">
+              About <span className="text-white">Cobblefox</span>
             </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-about-hero-description">
+            <p className="text-xl text-white/90 max-w-3xl mx-auto" data-testid="text-about-hero-description">
               We're a specialised marketing agency that believes in the power of focused expertise, 
               delivering exceptional results through strategic thinking and creative execution.
             </p>
