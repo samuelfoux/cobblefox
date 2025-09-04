@@ -9,83 +9,86 @@ export default function Work() {
   const projects = [
     {
       id: 1,
-      imageUrl: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
-      imageAlt: "JTeen 2026 crowdfunding campaign success celebration",
+      imageUrl: "/fox-tail.png",
+      imageAlt: "JTeen 2024 crowdfunding campaign",
       tags: [
         { text: "Crowdfunding", color: "primary" as const },
-        { text: "Campaign Strategy", color: "secondary" as const }
+        { text: "Email Marketing", color: "secondary" as const }
       ],
-      title: "JTeen 2026 Campaign",
-      description: "Comprehensive campaign strategy including brand identity, video production, social media assets, and donor database management. Delivered end-to-end campaign support with measurable results.",
-      year: "2025",
+      title: "JTeen 2024 Campaign",
+      description: "Comprehensive crowdfunding campaign including fundraising strategies, monthly creative collateral, email marketing, and annual fun run campaign management.",
+      year: "2024",
       category: "crowdfunding",
       delay: "stagger-1"
     },
     {
       id: 2,
-      imageUrl: "https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
-      imageAlt: "Brand transformation project showing before and after designs",
+      imageUrl: "/fox-tail.png",
+      imageAlt: "Clubhouse crowdfunding campaigns",
       tags: [
-        { text: "D2C Branding", color: "primary" as const },
-        { text: "Visual Identity", color: "secondary" as const }
+        { text: "Brand Strategy", color: "primary" as const },
+        { text: "Personal Branding", color: "secondary" as const }
       ],
-      title: "Brand Transformation Project",
-      description: "Complete brand overhaul for a direct-to-consumer startup, including logo design, packaging, digital assets, and brand guidelines that increased customer engagement by 300%.",
-      year: "2024",
-      category: "d2c",
+      title: "Clubhouse Campaigns",
+      description: "Ongoing crowdfunding campaigns with monthly creative collateral, weekly brand strategy, content creation, and personal branding support.",
+      year: "2023-25",
+      category: "crowdfunding",
       delay: "stagger-2"
     },
     {
       id: 3,
-      imageUrl: "https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
-      imageAlt: "Tech startup corporate rebranding materials",
+      imageUrl: "/fox-tail.png",
+      imageAlt: "Hasmonean crowdfunding campaign",
       tags: [
-        { text: "B2B", color: "primary" as const },
-        { text: "Corporate Identity", color: "secondary" as const }
+        { text: "Fundraising", color: "primary" as const },
+        { text: "Education", color: "secondary" as const }
       ],
-      title: "Tech Startup Rebrand",
-      description: "Strategic rebranding for a B2B SaaS company targeting enterprise clients. Developed new visual identity, messaging framework, and sales materials that improved conversion rates by 150%.",
+      title: "Hasmonean Campaign",
+      description: "Strategic fundraising campaign focused on community engagement and donor relationship management for educational institution.",
       year: "2024",
-      category: "b2b",
+      category: "crowdfunding",
       delay: "stagger-3"
     },
     {
       id: 4,
-      imageUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
-      imageAlt: "Innovation campaign crowdfunding success metrics",
-      tags: [{ text: "Crowdfunding", color: "secondary" as const }],
-      title: "Innovation Campaign",
-      description: "Raised $2.5M for a revolutionary product launch through strategic campaign management, creative storytelling, and targeted marketing across multiple channels.",
-      year: "2024",
+      imageUrl: "/fox-tail.png",
+      imageAlt: "CHAZAK crowdfunding campaigns",
+      tags: [
+        { text: "Creative Collateral", color: "primary" as const },
+        { text: "Brand Strategy", color: "secondary" as const }
+      ],
+      title: "CHAZAK Campaigns",
+      description: "Multi-year fundraising campaigns with monthly creative collateral and ongoing brand strategy development for community organisation.",
+      year: "2023-25",
       category: "crowdfunding",
       delay: "stagger-4"
     },
     {
       id: 5,
-      imageUrl: "https://images.unsplash.com/photo-1558655146-d09347e92766?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
-      imageAlt: "E-commerce brand launch for sustainable fashion",
+      imageUrl: "/fox-tail.png",
+      imageAlt: "Heichal Habesht branding project",
       tags: [
-        { text: "D2C", color: "primary" as const },
-        { text: "E-commerce", color: "secondary" as const }
+        { text: "Brand Identity", color: "primary" as const },
+        { text: "Creative Collateral", color: "secondary" as const }
       ],
-      title: "E-commerce Launch",
-      description: "Complete brand and e-commerce platform development for sustainable fashion brand. Created cohesive brand experience that drove 200% increase in online sales within 6 months.",
-      year: "2023",
-      category: "d2c",
+      title: "Heichal Habesht",
+      description: "Complete branding overhaul with monthly creative collateral to maintain consistent brand presence for community organisation.",
+      year: "2024",
+      category: "branding",
       delay: "stagger-1"
     },
     {
       id: 6,
-      imageUrl: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
-      imageAlt: "Professional services firm B2B marketing transformation",
+      imageUrl: "/fox-tail.png",
+      imageAlt: "Hatzola Edgware campaign materials",
       tags: [
-        { text: "B2B", color: "primary" as const },
-        { text: "Professional Services", color: "secondary" as const }
+        { text: "Brochure Design", color: "primary" as const },
+        { text: "Email Marketing", color: "secondary" as const }
       ],
-      title: "Professional Services Transformation",
-      description: "Complete marketing transformation for established consulting firm. Developed thought leadership strategy, LinkedIn content, and sales materials that generated 40% more qualified leads.",
-      year: "2023",
-      category: "b2b",
+      title: "Hatzola Edgware Campaign",
+      description: "Annual Rosh Hashana campaign including professional brochure design and comprehensive email marketing strategy for emergency services organisation.",
+      year: "2024",
+      category: "marketing",
       delay: "stagger-2"
     }
   ];
@@ -93,8 +96,8 @@ export default function Work() {
   const categories = [
     { value: "all", label: "All Projects" },
     { value: "crowdfunding", label: "Crowdfunding" },
-    { value: "d2c", label: "D2C Branding" },
-    { value: "b2b", label: "B2B Branding" }
+    { value: "branding", label: "Branding" },
+    { value: "marketing", label: "Marketing" }
   ];
 
   const filteredProjects = filter === "all" 
@@ -189,35 +192,32 @@ export default function Work() {
                 </div>
                 
                 <h3 className="text-3xl font-bold text-white mb-6" data-testid="text-featured-title">
-                  JTeen 2026 Campaign: A Complete Success Story
+                  JTeen 2024 Campaign
                 </h3>
                 
                 <div className="space-y-4 text-white/80 mb-8">
                   <p data-testid="text-featured-description-1">
-                    The JTeen 2026 campaign represents the pinnacle of our crowdfunding expertise. 
-                    This comprehensive project included everything from initial strategy development 
-                    to post-launch optimization and donor relationship management.
+                    Comprehensive crowdfunding campaign management including fundraising strategies, 
+                    monthly creative collateral, and email marketing campaigns.
                   </p>
                   <p data-testid="text-featured-description-2">
-                    Our team delivered over 25 unique deliverables including campaign videos, 
-                    social media assets, email marketing campaigns, and branded materials. 
-                    The project showcased our ability to manage complex, multi-faceted campaigns 
-                    that require coordination across multiple channels and stakeholders.
+                    We also managed their annual fun run campaign and provided ongoing brand strategy 
+                    and content support throughout the year.
                   </p>
                 </div>
                 
                 <div className="grid grid-cols-3 gap-6 mb-8">
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-white mb-1" data-testid="text-featured-stat-1">25+</div>
-                    <div className="text-sm text-white/70">Deliverables</div>
+                    <div className="text-2xl font-bold text-white mb-1" data-testid="text-featured-stat-1">12</div>
+                    <div className="text-sm text-white/70">Months Campaign</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-white mb-1" data-testid="text-featured-stat-2">6</div>
-                    <div className="text-sm text-white/70">Campaign Videos</div>
+                    <div className="text-2xl font-bold text-white mb-1" data-testid="text-featured-stat-2">4</div>
+                    <div className="text-sm text-white/70">Core Services</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-white mb-1" data-testid="text-featured-stat-3">£13.2K</div>
-                    <div className="text-sm text-white/70">Project Value</div>
+                    <div className="text-2xl font-bold text-white mb-1" data-testid="text-featured-stat-3">1</div>
+                    <div className="text-sm text-white/70">Annual Event</div>
                   </div>
                 </div>
                 
@@ -227,12 +227,14 @@ export default function Work() {
               </div>
               
               <div>
-                <img 
-                  src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
-                  alt="JTeen campaign team celebrating successful launch" 
-                  className="rounded-xl shadow-lg w-full h-auto"
-                  data-testid="img-featured-case"
-                />
+                <div className="bg-gradient-to-br from-primary/20 to-black rounded-xl shadow-lg w-full h-80 flex items-center justify-center">
+                  <img 
+                    src="/fox-tail.png" 
+                    alt="JTeen campaign branding" 
+                    className="h-32 w-auto opacity-50"
+                    data-testid="img-featured-case"
+                  />
+                </div>
               </div>
             </div>
           </div>
