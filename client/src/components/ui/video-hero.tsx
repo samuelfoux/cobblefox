@@ -3,13 +3,14 @@ export default function VideoHero() {
     <section className="relative h-screen w-full overflow-hidden">
       {/* Video Background */}
       <video
-        className="absolute inset-0 w-full h-full object-cover video-flash"
+        className="absolute inset-0 w-full h-full object-cover video-effects"
         autoPlay
         muted
         loop
         playsInline
         style={{ 
-          filter: 'brightness(0.9) contrast(1.1)'
+          filter: 'brightness(0.9) contrast(1.1)',
+          transform: 'scale(1.05)'
         }}
         ref={(video) => {
           if (video) {
