@@ -207,6 +207,23 @@
     width: 60%;
   }
   
+  .nav-logo-glow {
+    filter: brightness(110%) drop-shadow(0 0 8px rgba(255,255,255,0.8)) drop-shadow(0 0 15px rgba(139,92,246,0.6));
+    animation: logoGlowNav 4s ease-in-out infinite;
+  }
+  
+  @keyframes logoGlowNav {
+    0% { 
+      filter: brightness(110%) drop-shadow(0 0 8px rgba(255,255,255,0.8)) drop-shadow(0 0 15px rgba(139,92,246,0.6));
+    }
+    50% { 
+      filter: brightness(120%) drop-shadow(0 0 12px rgba(255,255,255,1)) drop-shadow(0 0 25px rgba(139,92,246,0.8));
+    }
+    100% { 
+      filter: brightness(110%) drop-shadow(0 0 8px rgba(255,255,255,0.8)) drop-shadow(0 0 15px rgba(139,92,246,0.6));
+    }
+  }
+  
   .logo-flash {
     animation: logoFlash 0.4s infinite;
   }
