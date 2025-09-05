@@ -16,7 +16,7 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="absolute top-0 left-0 right-0 z-50 bg-black/20 backdrop-blur-sm border-b border-white/10 nav-glow">
+    <nav className="absolute top-0 left-0 right-0 z-50 bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex-shrink-0 flex items-center">
@@ -24,7 +24,7 @@ export default function Navbar() {
               <img 
                 src="/cobblefox-logo.png" 
                 alt="Cobblefox" 
-                className="h-6 sm:h-8 w-auto"
+                className="h-6 sm:h-8 w-auto nav-logo-glow"
               />
             </Link>
           </div>
@@ -37,10 +37,10 @@ export default function Navbar() {
                   href={item.href}
                   data-testid={`link-${item.name.toLowerCase()}`}
                   className={cn(
-                    "text-sm font-medium transition-colors px-3 py-2",
+                    "text-sm font-medium transition-colors px-3 py-2 nav-text-glow",
                     location === item.href
                       ? "text-secondary"
-                      : "text-white/70 hover:text-white"
+                      : "text-white hover:text-white"
                   )}
                 >
                   {item.name}
@@ -80,10 +80,10 @@ export default function Navbar() {
                   href={item.href}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={cn(
-                    "block px-3 py-2 text-base font-medium transition-colors",
+                    "block px-3 py-2 text-base font-medium transition-colors nav-text-glow",
                     location === item.href
                       ? "text-secondary"
-                      : "text-white/70 hover:text-white"
+                      : "text-white hover:text-white"
                   )}
                 >
                   {item.name}
