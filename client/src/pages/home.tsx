@@ -53,6 +53,7 @@ export default function Home() {
   return (
     <div className="-mt-16">
       <VideoHero />
+      <HeroSection />
       
       {/* Services Section */}
       <section className="py-20 bg-black">

@@ -1,6 +1,6 @@
 export default function VideoHero() {
   return (
-    <section className="relative h-screen w-full overflow-hidden">
+    <section className="relative h-screen w-full overflow-hidden z-10">
       {/* Video Background */}
       <video
         className="absolute inset-0 w-full h-full object-cover video-effects"
