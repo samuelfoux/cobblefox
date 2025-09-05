@@ -28,14 +28,17 @@ export default function VideoHero() {
         Your browser does not support the video tag.
       </video>
       
-      {/* Dark overlay for overall darkening */}
+      {/* Dark overlay with logo area masked out */}
       <div style={{
         position: 'fixed',
         top: 0,
         left: 0,
         width: '100vw',
         height: '100vh',
-        background: 'linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.15) 60%, rgba(0,0,0,0.35) 100%)',
+        background: `
+          linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.15) 60%, rgba(0,0,0,0.35) 100%),
+          radial-gradient(ellipse 650px 100px at 50% 50%, transparent 45%, rgba(0,0,0,0.8) 70%)
+        `,
         zIndex: 1,
         pointerEvents: 'none'
       }} />
@@ -56,8 +59,7 @@ export default function VideoHero() {
             width: '720px',
             height: 'auto',
             transform: 'scale(1.3)',
-            mixBlendMode: 'screen',
-            filter: 'brightness(1.2)'
+            filter: 'brightness(1.1) drop-shadow(0 0 10px rgba(255,255,255,0.3))'
           }}
         />
       </div>
