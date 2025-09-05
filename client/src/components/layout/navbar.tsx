@@ -19,9 +19,9 @@ export default function Navbar() {
   return (
     <nav className="absolute top-0 left-0 right-0 z-50 bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Left Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+        <div className="flex items-center justify-center h-16 relative">
+          {/* Left Navigation - closer to logo */}
+          <div className="hidden md:flex items-center mr-12">
             {leftNavigation.map((item) => (
               <Link
                 key={item.name}
@@ -41,7 +41,7 @@ export default function Navbar() {
           </div>
           
           {/* Center Logo */}
-          <div className="flex-shrink-0 flex items-center">
+          <div className="flex-shrink-0 flex items-center z-10">
             <Link href="/" data-testid="link-home">
               <img 
                 src="/cobblefox-logo.png" 
@@ -51,8 +51,8 @@ export default function Navbar() {
             </Link>
           </div>
           
-          {/* Right Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          {/* Right Navigation - closer to logo */}
+          <div className="hidden md:flex items-center ml-12">
             {rightNavigation.map((item) => (
               <Link
                 key={item.name}
@@ -60,7 +60,7 @@ export default function Navbar() {
                 data-testid={`link-${item.name.toLowerCase()}`}
                 data-active={location === item.href}
                 className={cn(
-                  "text-sm font-medium transition-all duration-300 px-3 py-2 relative nav-link",
+                  "text-sm font-medium transition-all duration-300 px-3 py-2 relative nav-link mr-6",
                   location === item.href
                     ? "text-white"
                     : "text-white/90 hover:text-white"
@@ -76,7 +76,8 @@ export default function Navbar() {
             </Link>
           </div>
           
-          <div className="md:hidden">
+          {/* Mobile menu button positioned on the right */}
+          <div className="md:hidden absolute right-0">
             <Button
               variant="ghost"
               size="icon"
