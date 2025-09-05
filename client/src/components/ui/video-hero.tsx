@@ -1,6 +1,6 @@
 export default function VideoHero() {
   return (
-    <section className="relative h-screen w-full overflow-hidden z-10">
+    <section className="relative w-full overflow-hidden z-10" style={{ height: '100vh' }}>
       {/* Video Background */}
       <video
         className="absolute top-0 left-0 w-full h-full object-cover video-effects"
@@ -10,8 +10,9 @@ export default function VideoHero() {
         playsInline
         style={{ 
           filter: 'brightness(0.9) contrast(1.1)',
-          minWidth: '100%',
-          minHeight: '100%'
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover'
         }}
         ref={(video) => {
           if (video) {
