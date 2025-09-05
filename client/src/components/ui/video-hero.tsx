@@ -28,20 +28,38 @@ export default function VideoHero() {
         Your browser does not support the video tag.
       </video>
       
-      {/* Dark overlay with logo cutout mask */}
+      {/* Dark overlay for overall darkening */}
       <div style={{
         position: 'fixed',
         top: 0,
         left: 0,
         width: '100vw',
         height: '100vh',
-        background: `
-          radial-gradient(ellipse 55vw 12vh at 50% 50%, transparent 30%, rgba(0,0,0,0.5) 75%),
-          linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0.4) 100%)
-        `,
+        background: 'linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.15) 60%, rgba(0,0,0,0.35) 100%)',
         zIndex: 1,
         pointerEvents: 'none'
       }} />
+      
+      {/* COBBLEFOX Logo Overlay */}
+      <div style={{
+        position: 'fixed',
+        top: '50%',
+        left: '50%',
+        transform: 'translate(-50%, -50%)',
+        zIndex: 2,
+        pointerEvents: 'none'
+      }}>
+        <img 
+          src="/cobblefox-overlay-logo.png" 
+          alt="COBBLEFOX" 
+          style={{
+            width: '50vw',
+            maxWidth: '600px',
+            minWidth: '300px',
+            height: 'auto'
+          }}
+        />
+      </div>
       
     </section>
   );
