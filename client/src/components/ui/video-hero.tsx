@@ -9,13 +9,13 @@ export default function VideoHero() {
         loop
         playsInline
         style={{ 
-          position: 'absolute',
-          top: '-2%',
-          left: '-2%',
-          width: '104%',
-          height: '104%',
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: '100vw',
+          height: '100vh',
           objectFit: 'cover',
-          objectPosition: 'center center'
+          zIndex: -1
         }}
         ref={(video) => {
           if (video) {
@@ -30,13 +30,13 @@ export default function VideoHero() {
       
       {/* Dark overlay with logo cutout mask */}
       <div style={{
-        position: 'absolute',
+        position: 'fixed',
         top: 0,
         left: 0,
-        width: '100%',
-        height: '100%',
+        width: '100vw',
+        height: '100vh',
         background: `
-          radial-gradient(ellipse 60vw 15vh at 50% 40%, transparent 35%, rgba(0,0,0,0.4) 70%),
+          radial-gradient(ellipse 55vw 12vh at 50% 50%, transparent 30%, rgba(0,0,0,0.5) 75%),
           linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0.4) 100%)
         `,
         zIndex: 1,
