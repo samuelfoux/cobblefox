@@ -51,7 +51,7 @@ export default function Home() {
 
 
   return (
-    <div>
+    <div className="-mt-16">
       <VideoHero />
       <HeroSection />
       
