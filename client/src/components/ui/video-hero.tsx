@@ -53,9 +53,9 @@ export default function VideoHero() {
           src="/cobblefox-overlay-logo.png" 
           alt="COBBLEFOX" 
           style={{
-            width: '50vw',
-            maxWidth: '600px',
-            minWidth: '300px',
+            width: '65vw',
+            maxWidth: '800px',
+            minWidth: '400px',
             height: 'auto'
           }}
         />
