@@ -3,17 +3,19 @@ export default function VideoHero() {
     <section className="relative h-screen w-full overflow-hidden">
       {/* Video Background */}
       <video
-        className="absolute inset-0 w-full h-full object-cover"
+        className="absolute inset-0 w-full h-full object-cover video-flash"
         autoPlay
         muted
         loop
         playsInline
         style={{ 
-          filter: 'brightness(0.8) contrast(1.2)',
-          animationPlayState: 'running',
-          playbackRate: 2
+          filter: 'brightness(0.9) contrast(1.1)'
         }}
-        className="video-flash"
+        ref={(video) => {
+          if (video) {
+            video.playbackRate = 2.0;
+          }
+        }}
         data-testid="hero-video"
       >
         <source src="/hero-video.mp4" type="video/mp4" />
