@@ -52,6 +52,28 @@ export default function VideoHero() {
         pointerEvents: 'none'
       }} />
       
+      {/* COBBLEFOX Logo Overlay */}
+      <div style={{
+        position: 'fixed',
+        top: '50%',
+        left: '50%',
+        transform: 'translate(-50%, -50%)',
+        zIndex: 2,
+        pointerEvents: 'none'
+      }}>
+        <img 
+          src="/cobblefox-white-logo.png" 
+          alt="COBBLEFOX" 
+          className="hero-logo-glow"
+          style={{
+            width: '60vw',
+            maxWidth: '800px',
+            minWidth: '300px',
+            height: 'auto'
+          }}
+        />
+      </div>
+      
       
     </section>
   );

@@ -224,6 +224,26 @@
     }
   }
   
+  .hero-logo-glow {
+    filter: drop-shadow(0 0 20px rgba(255,255,255,0.8)) drop-shadow(0 0 40px rgba(139,92,246,0.6)) drop-shadow(0 0 60px rgba(139,92,246,0.4));
+    animation: heroLogoGlow 4s ease-in-out infinite;
+  }
+  
+  @keyframes heroLogoGlow {
+    0% { 
+      filter: drop-shadow(0 0 20px rgba(255,255,255,0.8)) drop-shadow(0 0 40px rgba(139,92,246,0.6)) drop-shadow(0 0 60px rgba(139,92,246,0.4));
+      transform: scale(1);
+    }
+    50% { 
+      filter: drop-shadow(0 0 30px rgba(255,255,255,1)) drop-shadow(0 0 60px rgba(139,92,246,0.8)) drop-shadow(0 0 90px rgba(139,92,246,0.6));
+      transform: scale(1.02);
+    }
+    100% { 
+      filter: drop-shadow(0 0 20px rgba(255,255,255,0.8)) drop-shadow(0 0 40px rgba(139,92,246,0.6)) drop-shadow(0 0 60px rgba(139,92,246,0.4));
+      transform: scale(1);
+    }
+  }
+  
   .logo-flash {
     animation: logoFlash 0.4s infinite;
   }
