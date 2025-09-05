@@ -1,6 +1,6 @@
 export default function VideoHero() {
   return (
-    <section className="relative w-full z-10" style={{ height: '100vh' }}>
+    <section className="relative w-full" style={{ height: '100vh' }}>
       {/* Video Background */}
       <video
         className="video-effects"
@@ -9,13 +9,12 @@ export default function VideoHero() {
         loop
         playsInline
         style={{ 
-          position: 'fixed',
+          position: 'absolute',
           top: 0,
           left: 0,
-          width: '100vw',
-          height: '100vh',
+          width: '100%',
+          height: '100%',
           objectFit: 'cover',
-          zIndex: -1,
           filter: 'brightness(0.9) contrast(1.1)'
         }}
         ref={(video) => {
@@ -31,16 +30,15 @@ export default function VideoHero() {
       
       {/* Gradient overlay for navigation readability starting at 40% from top */}
       <div style={{ 
-        position: 'fixed', 
+        position: 'absolute', 
         top: 0, 
         left: 0, 
-        width: '100vw', 
-        height: '100vh', 
+        width: '100%', 
+        height: '100%', 
         background: 'linear-gradient(to bottom, rgba(0,0,0,0.0) 40%, rgba(0,0,0,0.25) 100%)', 
         zIndex: 1,
         pointerEvents: 'none'
       }} />
-      
       
     </section>
   );
