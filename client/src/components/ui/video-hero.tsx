@@ -55,7 +55,7 @@ export default function VideoHero() {
           style={{
             width: '720px',
             height: 'auto',
-            transform: 'scale(0.8)'
+            transform: 'scale(1.3)'
           }}
         />
       </div>
