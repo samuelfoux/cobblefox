@@ -43,12 +43,13 @@ export default function VideoHero() {
       {/* Top gradient overlay for navigation visibility */}
       <div style={{ 
         position: 'fixed', 
-        top: '4rem', 
+        top: 0, 
         left: 0, 
         right: 0, 
-        height: '10rem', 
-        background: 'linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.4), transparent)', 
-        zIndex: 0 
+        height: '8rem', 
+        background: 'linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.2), transparent)', 
+        zIndex: 1,
+        pointerEvents: 'none'
       }} />
       
       
