@@ -25,17 +25,6 @@ export default function VideoHero() {
       {/* Dark overlay for better text readability */}
       <div className="absolute inset-0 bg-black/30" />
       
-      {/* Content overlay */}
-      <div className="relative z-10 flex items-center justify-center h-full">
-        <div className="text-center text-white px-4">
-          <h1 className="text-4xl sm:text-6xl lg:text-8xl font-bold mb-4 logo-flash">
-            COBBLEFOX
-          </h1>
-          <p className="text-xl sm:text-2xl font-light">
-            Brand-Focused Marketing Agency
-          </p>
-        </div>
-      </div>
       
     </section>
   );
