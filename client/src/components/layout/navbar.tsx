@@ -24,7 +24,7 @@ export default function Navbar() {
               <img 
                 src="/cobblefox-logo.png" 
                 alt="Cobblefox" 
-                className="h-6 sm:h-8 w-auto nav-logo-glow"
+                className="h-6 sm:h-8 w-auto filter brightness-110"
               />
             </Link>
           </div>
@@ -36,11 +36,12 @@ export default function Navbar() {
                   key={item.name}
                   href={item.href}
                   data-testid={`link-${item.name.toLowerCase()}`}
+                  data-active={location === item.href}
                   className={cn(
-                    "text-sm font-medium transition-colors px-3 py-2 nav-text-glow",
+                    "text-sm font-medium transition-all duration-300 px-3 py-2 relative nav-link",
                     location === item.href
-                      ? "text-secondary"
-                      : "text-white hover:text-white"
+                      ? "text-white"
+                      : "text-white/90 hover:text-white"
                   )}
                 >
                   {item.name}
@@ -80,10 +81,10 @@ export default function Navbar() {
                   href={item.href}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={cn(
-                    "block px-3 py-2 text-base font-medium transition-colors nav-text-glow",
+                    "block px-3 py-2 text-base font-medium transition-all duration-300 relative nav-link",
                     location === item.href
-                      ? "text-secondary"
-                      : "text-white hover:text-white"
+                      ? "text-white"
+                      : "text-white/90 hover:text-white"
                   )}
                 >
                   {item.name}
