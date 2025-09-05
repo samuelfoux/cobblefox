@@ -10,7 +10,7 @@ export default function VideoHero() {
         playsInline
         style={{ 
           filter: 'brightness(0.9) contrast(1.1)',
-          transform: 'scale(1.25)'
+          transform: 'scale(1.4)'
         }}
         ref={(video) => {
           if (video) {
@@ -27,7 +27,7 @@ export default function VideoHero() {
       <div className="absolute inset-0 bg-black/10" />
       
       {/* Top gradient overlay for navigation visibility */}
-      <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-black/40 via-black/20 to-transparent" />
+      <div className="absolute top-16 left-0 right-0 h-40 bg-gradient-to-b from-black/70 via-black/40 to-transparent" />
       
       
     </section>
