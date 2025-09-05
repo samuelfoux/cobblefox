@@ -8,17 +8,39 @@ export default function Navbar() {
   const [location] = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const navigation = [
-    { name: "Home", href: "/" },
+  const leftNavigation = [
     { name: "Services", href: "/services" },
+  ];
+  
+  const rightNavigation = [
     { name: "Our Work", href: "/work" },
-    { name: "About", href: "/about" },
   ];
 
   return (
     <nav className="absolute top-0 left-0 right-0 z-50 bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
+          {/* Left Navigation */}
+          <div className="hidden md:flex items-center space-x-8">
+            {leftNavigation.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                data-testid={`link-${item.name.toLowerCase()}`}
+                data-active={location === item.href}
+                className={cn(
+                  "text-sm font-medium transition-all duration-300 px-3 py-2 relative nav-link",
+                  location === item.href
+                    ? "text-white"
+                    : "text-white/90 hover:text-white"
+                )}
+              >
+                {item.name}
+              </Link>
+            ))}
+          </div>
+          
+          {/* Center Logo */}
           <div className="flex-shrink-0 flex items-center">
             <Link href="/" data-testid="link-home">
               <img 
@@ -29,30 +51,29 @@ export default function Navbar() {
             </Link>
           </div>
           
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-8">
-              {navigation.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  data-testid={`link-${item.name.toLowerCase()}`}
-                  data-active={location === item.href}
-                  className={cn(
-                    "text-sm font-medium transition-all duration-300 px-3 py-2 relative nav-link",
-                    location === item.href
-                      ? "text-white"
-                      : "text-white/90 hover:text-white"
-                  )}
-                >
-                  {item.name}
-                </Link>
-              ))}
-              <Link href="/contact" data-testid="link-contact">
-                <Button className="bg-secondary text-secondary-foreground hover:bg-secondary/90">
-                  Contact
-                </Button>
+          {/* Right Navigation */}
+          <div className="hidden md:flex items-center space-x-8">
+            {rightNavigation.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                data-testid={`link-${item.name.toLowerCase()}`}
+                data-active={location === item.href}
+                className={cn(
+                  "text-sm font-medium transition-all duration-300 px-3 py-2 relative nav-link",
+                  location === item.href
+                    ? "text-white"
+                    : "text-white/90 hover:text-white"
+                )}
+              >
+                {item.name}
               </Link>
-            </div>
+            ))}
+            <Link href="/contact" data-testid="link-contact">
+              <Button className="bg-secondary text-secondary-foreground hover:bg-secondary/90">
+                Contact
+              </Button>
+            </Link>
           </div>
           
           <div className="md:hidden">
@@ -75,7 +96,7 @@ export default function Navbar() {
         {isMobileMenuOpen && (
           <div className="md:hidden" data-testid="mobile-menu">
             <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 border-t border-border">
-              {navigation.map((item) => (
+              {[...leftNavigation, ...rightNavigation].map((item) => (
                 <Link
                   key={item.name}
                   href={item.href}

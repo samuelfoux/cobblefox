@@ -10,7 +10,7 @@ export default function VideoHero() {
         playsInline
         style={{ 
           filter: 'brightness(0.9) contrast(1.1)',
-          transform: 'scale(1.05)'
+          transform: 'scale(1.15)'
         }}
         ref={(video) => {
           if (video) {
