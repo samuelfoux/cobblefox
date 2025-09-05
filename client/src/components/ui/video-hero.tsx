@@ -10,9 +10,11 @@ export default function VideoHero() {
         playsInline
         style={{ 
           filter: 'brightness(0.9) contrast(1.1)',
-          width: '100vw',
-          height: '100vh',
-          objectFit: 'cover'
+          width: '120vw',
+          height: '120vh',
+          objectFit: 'cover',
+          left: '-10vw',
+          top: '-10vh'
         }}
         ref={(video) => {
           if (video) {
