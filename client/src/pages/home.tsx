@@ -1,4 +1,5 @@
 import { Rocket, Store, Building } from "lucide-react";
+import VideoHero from "@/components/ui/video-hero";
 import HeroSection from "@/components/ui/hero-section";
 import ServiceCard from "@/components/ui/service-card";
 
@@ -51,6 +52,7 @@ export default function Home() {
 
   return (
     <div>
+      <VideoHero />
       <HeroSection />
       
       {/* Services Section */}
