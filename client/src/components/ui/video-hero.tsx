@@ -1,18 +1,22 @@
 export default function VideoHero() {
   return (
-    <section className="relative w-full overflow-hidden z-10" style={{ height: '100vh' }}>
+    <section className="relative w-full z-10" style={{ height: '100vh' }}>
       {/* Video Background */}
       <video
-        className="absolute top-0 left-0 w-full h-full object-cover video-effects"
+        className="video-effects"
         autoPlay
         muted
         loop
         playsInline
         style={{ 
-          filter: 'brightness(0.9) contrast(1.1)',
-          width: '100%',
-          height: '100%',
-          objectFit: 'cover'
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: '100vw',
+          height: '100vh',
+          objectFit: 'cover',
+          zIndex: -1,
+          filter: 'brightness(0.9) contrast(1.1)'
         }}
         ref={(video) => {
           if (video) {
@@ -26,10 +30,26 @@ export default function VideoHero() {
       </video>
       
       {/* Subtle overlay for video enhancement */}
-      <div className="absolute inset-0 bg-black/10" />
+      <div style={{ 
+        position: 'fixed', 
+        top: 0, 
+        left: 0, 
+        width: '100vw', 
+        height: '100vh', 
+        backgroundColor: 'rgba(0,0,0,0.1)', 
+        zIndex: -1 
+      }} />
       
       {/* Top gradient overlay for navigation visibility */}
-      <div className="absolute top-16 left-0 right-0 h-40 bg-gradient-to-b from-black/70 via-black/40 to-transparent" />
+      <div style={{ 
+        position: 'fixed', 
+        top: '4rem', 
+        left: 0, 
+        right: 0, 
+        height: '10rem', 
+        background: 'linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.4), transparent)', 
+        zIndex: 0 
+      }} />
       
       
     </section>
