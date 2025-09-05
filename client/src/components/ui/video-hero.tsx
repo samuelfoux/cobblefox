@@ -55,7 +55,9 @@ export default function VideoHero() {
           style={{
             width: '720px',
             height: 'auto',
-            transform: 'scale(1.3)'
+            transform: 'scale(1.3)',
+            mixBlendMode: 'screen',
+            filter: 'brightness(1.2)'
           }}
         />
       </div>
