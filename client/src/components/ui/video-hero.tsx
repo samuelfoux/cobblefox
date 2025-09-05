@@ -14,7 +14,7 @@ export default function VideoHero() {
         }}
         ref={(video) => {
           if (video) {
-            video.playbackRate = 4.0;
+            video.playbackRate = 3.0;
           }
         }}
         data-testid="hero-video"

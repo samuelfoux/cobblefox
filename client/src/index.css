@@ -134,25 +134,24 @@
 
   /* Video hero animations */
   .video-effects {
-    animation: videoZoomPulse 4s ease-in-out infinite, videoColorShift 6s linear infinite;
+    animation: videoZoomPulse 8s ease-in-out infinite, videoColorShift 12s ease-in-out infinite;
   }
   
   @keyframes videoZoomPulse {
-    0% { transform: scale(1.05) rotate(0deg); }
-    25% { transform: scale(1.1) rotate(0.5deg); }
-    50% { transform: scale(1.08) rotate(-0.3deg); }
-    75% { transform: scale(1.12) rotate(0.2deg); }
-    100% { transform: scale(1.05) rotate(0deg); }
+    0% { transform: scale(1.02) rotate(0deg); }
+    25% { transform: scale(1.06) rotate(0.2deg); }
+    50% { transform: scale(1.04) rotate(-0.1deg); }
+    75% { transform: scale(1.08) rotate(0.1deg); }
+    100% { transform: scale(1.02) rotate(0deg); }
   }
   
   @keyframes videoColorShift {
-    0% { filter: brightness(0.9) contrast(1.1) hue-rotate(0deg) saturate(1.1); }
-    16% { filter: brightness(1.0) contrast(1.15) hue-rotate(10deg) saturate(1.2); }
-    33% { filter: brightness(0.85) contrast(1.2) hue-rotate(20deg) saturate(0.9); }
-    50% { filter: brightness(1.1) contrast(1.1) hue-rotate(15deg) saturate(1.3); }
-    66% { filter: brightness(0.95) contrast(1.25) hue-rotate(25deg) saturate(1.0); }
-    83% { filter: brightness(1.05) contrast(1.05) hue-rotate(5deg) saturate(1.15); }
-    100% { filter: brightness(0.9) contrast(1.1) hue-rotate(0deg) saturate(1.1); }
+    0% { filter: brightness(0.95) contrast(1.05) hue-rotate(0deg) saturate(1.05); }
+    20% { filter: brightness(1.0) contrast(1.1) hue-rotate(8deg) saturate(1.1); }
+    40% { filter: brightness(0.9) contrast(1.15) hue-rotate(15deg) saturate(0.95); }
+    60% { filter: brightness(1.05) contrast(1.05) hue-rotate(12deg) saturate(1.15); }
+    80% { filter: brightness(0.98) contrast(1.12) hue-rotate(20deg) saturate(1.0); }
+    100% { filter: brightness(0.95) contrast(1.05) hue-rotate(0deg) saturate(1.05); }
   }
   
   .logo-flash {
