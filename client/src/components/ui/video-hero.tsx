@@ -29,15 +29,29 @@ export default function VideoHero() {
         Your browser does not support the video tag.
       </video>
       
-      {/* Subtle overlay for video enhancement */}
+      {/* Subtle overlay for video enhancement with logo cutout */}
       <div style={{ 
         position: 'fixed', 
         top: 0, 
         left: 0, 
         width: '100vw', 
         height: '100vh', 
-        backgroundColor: 'rgba(0,0,0,0.1)', 
+        backgroundColor: 'rgba(0,0,0,0.15)', 
         zIndex: -1 
+      }} />
+      
+      {/* Bright spotlight effect for logo area */}
+      <div style={{
+        position: 'fixed',
+        top: '40%',
+        left: '50%',
+        transform: 'translate(-50%, -50%)',
+        width: '55vw',
+        maxWidth: '700px',
+        height: '15vh',
+        background: 'radial-gradient(ellipse, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 50%, transparent 70%)',
+        zIndex: 0,
+        pointerEvents: 'none'
       }} />
       
       {/* Top gradient overlay for navigation visibility */}
