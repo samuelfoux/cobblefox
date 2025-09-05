@@ -207,39 +207,6 @@
     width: 60%;
   }
   
-  .nav-logo-glow {
-    filter: brightness(110%) drop-shadow(0 0 8px rgba(255,255,255,0.8)) drop-shadow(0 0 15px rgba(139,92,246,0.6));
-    animation: logoGlowNav 4s ease-in-out infinite;
-  }
-  
-  @keyframes logoGlowNav {
-    0% { 
-      filter: brightness(110%) drop-shadow(0 0 8px rgba(255,255,255,0.8)) drop-shadow(0 0 15px rgba(139,92,246,0.6));
-    }
-    50% { 
-      filter: brightness(120%) drop-shadow(0 0 12px rgba(255,255,255,1)) drop-shadow(0 0 25px rgba(139,92,246,0.8));
-    }
-    100% { 
-      filter: brightness(110%) drop-shadow(0 0 8px rgba(255,255,255,0.8)) drop-shadow(0 0 15px rgba(139,92,246,0.6));
-    }
-  }
-  
-  .hero-logo-glow {
-    filter: drop-shadow(0 0 8px rgba(255,255,255,0.6)) drop-shadow(0 0 16px rgba(139,92,246,0.4));
-    animation: heroLogoGlow 6s ease-in-out infinite;
-  }
-  
-  @keyframes heroLogoGlow {
-    0% { 
-      filter: drop-shadow(0 0 8px rgba(255,255,255,0.6)) drop-shadow(0 0 16px rgba(139,92,246,0.4));
-    }
-    50% { 
-      filter: drop-shadow(0 0 12px rgba(255,255,255,0.8)) drop-shadow(0 0 24px rgba(139,92,246,0.5));
-    }
-    100% { 
-      filter: drop-shadow(0 0 8px rgba(255,255,255,0.6)) drop-shadow(0 0 16px rgba(139,92,246,0.4));
-    }
-  }
   
   .logo-flash {
     animation: logoFlash 0.4s infinite;

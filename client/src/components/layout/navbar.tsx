@@ -46,7 +46,7 @@ export default function Navbar() {
               <img 
                 src="/cobblefox-logo.png" 
                 alt="Cobblefox" 
-                className="h-6 sm:h-8 w-auto nav-logo-glow"
+                className="h-6 sm:h-8 w-auto filter brightness-110"
               />
             </Link>
           </div>
