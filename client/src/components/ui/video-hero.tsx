@@ -1,6 +1,6 @@
 export default function VideoHero() {
   return (
-    <section className="relative w-full overflow-hidden z-10" style={{ height: '100vh', backgroundColor: 'black' }}>
+    <section className="relative w-full overflow-hidden z-10" style={{ height: '105vh' }}>
       {/* Video Background */}
       <video
         className="video-effects"
@@ -11,10 +11,10 @@ export default function VideoHero() {
         preload="auto"
         style={{ 
           position: 'absolute',
-          top: '-5%',
-          left: '-5%',
-          width: '110%',
-          height: '110%',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
           objectFit: 'cover',
           zIndex: 1,
           filter: 'brightness(0.9) contrast(1.1)'
