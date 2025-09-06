@@ -8,19 +8,20 @@ export default function VideoHero() {
         muted
         loop
         playsInline
+        preload="auto"
         style={{ 
-          position: 'fixed',
+          position: 'absolute',
           top: 0,
           left: 0,
-          width: '100vw',
-          height: '100vh',
+          width: '100%',
+          height: '100%',
           objectFit: 'cover',
-          zIndex: -1,
+          zIndex: 1,
           filter: 'brightness(0.9) contrast(1.1)'
         }}
         ref={(video) => {
           if (video) {
-            video.playbackRate = 3.0;
+            video.playbackRate = 1.5;
           }
         }}
         data-testid="hero-video"
@@ -31,24 +32,46 @@ export default function VideoHero() {
       
       {/* Subtle overlay for video enhancement */}
       <div style={{ 
-        position: 'fixed', 
+        position: 'absolute', 
         top: 0, 
         left: 0, 
-        width: '100vw', 
-        height: '100vh', 
+        width: '100%', 
+        height: '100%', 
         backgroundColor: 'rgba(0,0,0,0.1)', 
-        zIndex: -1 
+        zIndex: 2 
       }} />
+      
+      {/* Large Cobblefox Logo Overlay */}
+      <div style={{
+        position: 'absolute',
+        top: '50%',
+        left: '50%',
+        transform: 'translate(-50%, -50%)',
+        zIndex: 3
+      }}>
+        <img 
+          src="/cobblefox-white-logo.png" 
+          alt="Cobblefox" 
+          style={{
+            width: '60vw',
+            maxWidth: '800px',
+            minWidth: '400px',
+            height: 'auto',
+            opacity: 0.9
+          }}
+          data-testid="hero-logo-large"
+        />
+      </div>
       
       {/* Top gradient overlay for navigation visibility */}
       <div style={{ 
-        position: 'fixed', 
+        position: 'absolute', 
         top: 0, 
         left: 0, 
         right: 0, 
         height: '8rem', 
         background: 'linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.2), transparent)', 
-        zIndex: 1,
+        zIndex: 4,
         pointerEvents: 'none'
       }} />
       
