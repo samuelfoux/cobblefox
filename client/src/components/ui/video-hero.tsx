@@ -1,6 +1,6 @@
 export default function VideoHero() {
   return (
-    <section className="relative w-full overflow-hidden" style={{ height: '100vh' }}>
+    <section className="relative w-full overflow-hidden" style={{ height: '100vh', backgroundColor: 'black' }}>
       {/* Video Background */}
       <video
         className="video-effects"
@@ -10,10 +10,10 @@ export default function VideoHero() {
         playsInline
         style={{ 
           position: 'fixed',
-          top: 0,
-          left: 0,
-          width: '100vw',
-          height: '100vh',
+          top: '-5px',
+          left: '-5px',
+          width: 'calc(100vw + 10px)',
+          height: 'calc(100vh + 10px)',
           objectFit: 'cover',
           objectPosition: 'center center',
           zIndex: -2
