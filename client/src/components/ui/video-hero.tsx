@@ -40,7 +40,7 @@ export default function VideoHero() {
         pointerEvents: 'none'
       }} />
       
-      {/* COBBLEFOX Logo Overlay */}
+      {/* COBBLEFOX Logo Overlay - Perfectly positioned to cover video logo */}
       <div style={{
         position: 'fixed',
         top: '50%',
@@ -56,7 +56,10 @@ export default function VideoHero() {
             width: '62vw',
             maxWidth: '750px',
             minWidth: '380px',
-            height: 'auto'
+            height: 'auto',
+            position: 'relative',
+            top: '0px',
+            left: '0px'
           }}
         />
       </div>
