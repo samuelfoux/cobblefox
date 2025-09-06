@@ -1,6 +1,6 @@
 export default function VideoHero() {
   return (
-    <section className="relative w-full z-10" style={{ height: '100vh' }}>
+    <section className="relative w-full overflow-hidden z-10" style={{ height: '100vh' }}>
       {/* Video Background */}
       <video
         className="video-effects"
@@ -17,7 +17,9 @@ export default function VideoHero() {
           height: '100%',
           objectFit: 'cover',
           zIndex: 1,
-          filter: 'brightness(0.9) contrast(1.1)'
+          filter: 'brightness(0.9) contrast(1.1)',
+          minWidth: '100%',
+          minHeight: '100%'
         }}
         ref={(video) => {
           if (video) {
@@ -57,7 +59,7 @@ export default function VideoHero() {
             maxWidth: '800px',
             minWidth: '400px',
             height: 'auto',
-            opacity: 0.9
+            opacity: 1
           }}
           data-testid="hero-logo-large"
         />
