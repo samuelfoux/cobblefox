@@ -207,31 +207,8 @@
     width: 60%;
   }
   
-  
   .logo-flash {
     animation: logoFlash 0.4s infinite;
-  }
-  
-  .logo-float {
-    animation: logoFloat 4s ease-in-out infinite;
-  }
-  
-  @keyframes logoFloat {
-    0% { 
-      transform: translate(0px, 0px) scale(1);
-    }
-    25% { 
-      transform: translate(1px, -1px) scale(1.002);
-    }
-    50% { 
-      transform: translate(-1px, 1px) scale(1);
-    }
-    75% { 
-      transform: translate(1px, 0px) scale(0.998);
-    }
-    100% { 
-      transform: translate(0px, 0px) scale(1);
-    }
   }
   
   @keyframes logoFlash {
