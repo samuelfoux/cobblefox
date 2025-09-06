@@ -11,15 +11,13 @@ export default function VideoHero() {
         preload="auto"
         style={{ 
           position: 'absolute',
-          top: 0,
+          top: '-10vh',
           left: 0,
-          width: '100%',
-          height: '100%',
+          width: '100vw',
+          height: '120vh',
           objectFit: 'cover',
           zIndex: 1,
-          filter: 'brightness(0.9) contrast(1.1)',
-          transform: 'scale(1.3)',
-          transformOrigin: 'center center'
+          filter: 'brightness(0.9) contrast(1.1)'
         }}
         ref={(video) => {
           if (video) {
