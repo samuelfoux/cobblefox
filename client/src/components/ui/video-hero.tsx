@@ -35,7 +35,7 @@ export default function VideoHero() {
         left: 0,
         width: '100vw',
         height: '100vh',
-        background: 'linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.1) 60%, rgba(0,0,0,0.4) 100%)',
+        background: 'linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.6) 40%, rgba(0,0,0,0.7) 60%, rgba(0,0,0,0.5) 100%)',
         zIndex: 1,
         pointerEvents: 'none'
       }} />
@@ -53,13 +53,11 @@ export default function VideoHero() {
           src="/cobblefox-overlay-logo.png" 
           alt="COBBLEFOX" 
           style={{
-            width: '62vw',
-            maxWidth: '750px',
-            minWidth: '380px',
+            width: '65vw',
+            maxWidth: '800px',
+            minWidth: '400px',
             height: 'auto',
-            position: 'relative',
-            top: '0px',
-            left: '0px'
+            filter: 'brightness(1.3) drop-shadow(0 0 15px rgba(255,255,255,0.8))'
           }}
         />
       </div>
