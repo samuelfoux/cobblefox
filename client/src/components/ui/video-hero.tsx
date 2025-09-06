@@ -10,10 +10,10 @@ export default function VideoHero() {
         playsInline
         style={{ 
           position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
+          top: '-2px',
+          left: '-2px',
+          width: 'calc(100% + 4px)',
+          height: 'calc(100% + 4px)',
           objectFit: 'cover',
           objectPosition: 'center center',
           zIndex: -2
