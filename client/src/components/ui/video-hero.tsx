@@ -11,13 +11,14 @@ export default function VideoHero() {
         preload="auto"
         style={{ 
           position: 'absolute',
-          top: 0,
-          left: 0,
+          top: '50%',
+          left: '50%',
           width: '100%',
-          height: '100%',
+          height: '120%',
           objectFit: 'cover',
           zIndex: 1,
           filter: 'brightness(0.9) contrast(1.1)',
+          transform: 'translate(-50%, -50%) scale(1.2)',
           minWidth: '100%',
           minHeight: '100%'
         }}
