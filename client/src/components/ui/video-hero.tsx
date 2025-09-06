@@ -52,6 +52,7 @@ export default function VideoHero() {
         <img 
           src="/cobblefox-overlay-logo.png" 
           alt="COBBLEFOX" 
+          className="logo-float"
           style={{
             width: '68vw',
             maxWidth: '850px',
