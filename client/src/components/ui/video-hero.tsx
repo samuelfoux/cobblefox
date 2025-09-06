@@ -1,6 +1,6 @@
 export default function VideoHero() {
   return (
-    <section className="relative w-full" style={{ height: '100vh' }}>
+    <section className="relative w-full overflow-hidden" style={{ height: '100vh' }}>
       {/* Video Background */}
       <video
         className="video-effects"
@@ -9,13 +9,11 @@ export default function VideoHero() {
         loop
         playsInline
         style={{ 
-          position: 'fixed',
+          position: 'absolute',
           top: 0,
           left: 0,
-          right: 0,
-          bottom: 0,
-          width: '100vw',
-          height: '100vh',
+          width: '100%',
+          height: '100%',
           objectFit: 'cover',
           objectPosition: 'center center',
           zIndex: -2
@@ -38,14 +36,14 @@ export default function VideoHero() {
         left: 0,
         width: '100vw',
         height: '100vh',
-        background: 'linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.6) 40%, rgba(0,0,0,0.7) 60%, rgba(0,0,0,0.5) 100%)',
+        background: 'linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.2) 100%)',
         zIndex: 1,
         pointerEvents: 'none'
       }} />
       
-      {/* COBBLEFOX Logo Overlay - Perfectly positioned to cover video logo */}
+      {/* COBBLEFOX Logo Overlay - Anchored to video, not viewport */}
       <div style={{
-        position: 'fixed',
+        position: 'absolute',
         top: '49%',
         left: '50%',
         transform: 'translate(-50%, -50%)',
