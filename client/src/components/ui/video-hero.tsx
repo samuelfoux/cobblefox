@@ -43,7 +43,7 @@ export default function VideoHero() {
       {/* COBBLEFOX Logo Overlay - Perfectly positioned to cover video logo */}
       <div style={{
         position: 'fixed',
-        top: '50%',
+        top: '49%',
         left: '50%',
         transform: 'translate(-50%, -50%)',
         zIndex: 2,
@@ -53,11 +53,11 @@ export default function VideoHero() {
           src="/cobblefox-overlay-logo.png" 
           alt="COBBLEFOX" 
           style={{
-            width: '65vw',
-            maxWidth: '800px',
-            minWidth: '400px',
+            width: '68vw',
+            maxWidth: '850px',
+            minWidth: '420px',
             height: 'auto',
-            filter: 'brightness(1.3) drop-shadow(0 0 15px rgba(255,255,255,0.8))'
+            filter: 'brightness(1.05)'
           }}
         />
       </div>
