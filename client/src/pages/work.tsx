@@ -107,7 +107,7 @@ export default function Work() {
   return (
     <div className="min-h-screen bg-black">
       {/* Hero Section */}
-      <section className="py-20 bg-primary">
+      <section className="py-20 bg-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center fade-in">
             <h1 className="text-5xl lg:text-6xl font-bold text-white mb-6" data-testid="text-work-hero-title">
@@ -168,7 +168,7 @@ export default function Work() {
       </section>
 
       {/* Featured Case Study */}
-      <section className="py-20 bg-primary">
+      <section className="py-20 bg-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 fade-in">
             <h2 className="text-4xl font-bold text-white mb-6" data-testid="text-featured-case-title">
