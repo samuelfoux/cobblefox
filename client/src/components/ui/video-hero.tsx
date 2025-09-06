@@ -18,7 +18,7 @@ export default function VideoHero() {
           objectFit: 'cover',
           zIndex: 1,
           filter: 'brightness(0.9) contrast(1.1)',
-          transform: 'scale(1.15)',
+          transform: 'scale(1.3)',
           transformOrigin: 'center center'
         }}
         ref={(video) => {
