@@ -21,6 +21,12 @@ export default function VideoHero() {
         ref={(video) => {
           if (video) {
             video.playbackRate = 1.6;
+            video.addEventListener('loadeddata', () => {
+              console.log('Video loaded successfully');
+            });
+            video.addEventListener('error', (e) => {
+              console.error('Video error:', e);
+            });
           }
         }}
         data-testid="hero-video"
