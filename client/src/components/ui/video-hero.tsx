@@ -9,11 +9,11 @@ export default function VideoHero() {
         loop
         playsInline
         style={{ 
-          position: 'absolute',
-          top: '-2px',
-          left: '-2px',
-          width: 'calc(100% + 4px)',
-          height: 'calc(100% + 4px)',
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: '100vw',
+          height: '100vh',
           objectFit: 'cover',
           objectPosition: 'center center',
           zIndex: -2
@@ -31,11 +31,11 @@ export default function VideoHero() {
       
       {/* Simple dark overlay for navigation readability */}
       <div style={{
-        position: 'fixed',
+        position: 'absolute',
         top: 0,
         left: 0,
-        width: '100vw',
-        height: '100vh',
+        width: '100%',
+        height: '100%',
         background: 'linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.2) 100%)',
         zIndex: 1,
         pointerEvents: 'none'
