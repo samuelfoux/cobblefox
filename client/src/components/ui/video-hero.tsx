@@ -63,14 +63,14 @@ export default function VideoHero() {
         />
       </div>
       
-      {/* Professional gradient overlay for logo visibility */}
+      {/* Professional gradient overlay for navigation and logo visibility */}
       <div style={{ 
         position: 'absolute', 
-        top: '15%', 
+        top: 0, 
         left: 0, 
         right: 0, 
-        height: '50%', 
-        background: 'linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.4) 30%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0.05) 85%, transparent 100%)', 
+        height: '60%', 
+        background: 'linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.4) 40%, rgba(0,0,0,0.2) 70%, rgba(0,0,0,0.05) 90%, transparent 100%)', 
         zIndex: 4,
         pointerEvents: 'none'
       }} />
