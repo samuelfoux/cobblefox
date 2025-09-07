@@ -83,8 +83,7 @@ export default function Services() {
               Our <span className="text-primary">Services</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8" data-testid="text-services-hero-description">
-              We specialise in three core areas that drive brand success and meaningful engagement. 
-              Our focused approach ensures deep expertise and exceptional results.
+              Ready to get ahead? We stay on the cultural pulse to create work that's one step ahead. Whether it's a brand activation or a strategy that shifts perception, we'll help you lead the conversation.
             </p>
             <Link href="/contact">
               <Button className="bg-primary text-primary-foreground hover:bg-primary/90" data-testid="button-get-started">
