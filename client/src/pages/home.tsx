@@ -63,7 +63,7 @@ export default function Home() {
               Our Services
             </h2>
             <p className="text-xl text-white/70 max-w-3xl mx-auto" data-testid="text-services-description">
-              Ready to get ahead? We stay on the cultural pulse to create work that's one step ahead. Whether it's a brand activation or a strategy that shifts perception, we'll help you lead the conversation.
+              We stay on the cultural pulse to create work that's one step ahead. Whether it's a brand activation or a strategy that changes the way your audience think and feel about your brand, our integrated methodology will help you lead the conversation.
             </p>
           </div>
           
