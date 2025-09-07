@@ -87,8 +87,7 @@ export default function Contact() {
               Let's Work <span className="text-primary">Together</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-contact-hero-description">
-              Ready to transform your brand or launch your next campaign? Get in touch to discuss your project 
-              and discover how our specialised expertise can help you achieve your goals.
+              If you're as passionate as we are about making a tangible impact, we should work together. Get in touch and let's start a conversation.
             </p>
           </div>
         </div>

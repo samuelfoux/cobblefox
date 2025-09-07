@@ -21,10 +21,10 @@ export default function Footer() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
-              Ready to Transform Your Brand?
+              If you're as passionate as we are about making a tangible impact, we should work together.
             </h2>
             <p className="text-xl text-white/90 mb-8">
-              Let's discuss how we can help elevate your crowdfunding campaign or brand to the next level.
+              Get in touch and let's start a conversation.
             </p>
             
             <div className="space-y-4 mb-8">
