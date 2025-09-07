@@ -11,7 +11,7 @@ export default function HeroSection() {
           <img 
             src="/fox-tail.png" 
             alt="" 
-            className="h-[40vh] w-auto object-contain"
+            className="h-[60vh] w-auto object-contain"
           />
         </div>
       </div>
