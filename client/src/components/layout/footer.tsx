@@ -12,7 +12,7 @@ export default function Footer() {
             <img 
               src="/fox-tail.png" 
               alt="" 
-              className="h-80 w-auto opacity-80 object-contain"
+              className="h-[40vh] w-auto opacity-80 object-contain"
             />
           </div>
         </div>
