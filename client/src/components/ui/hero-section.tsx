@@ -11,12 +11,13 @@ export default function HeroSection() {
         muted 
         loop 
         playsInline
-        className="absolute top-0 left-0 w-full h-full object-cover opacity-20 z-0"
+        className="absolute top-0 left-0 w-full h-full object-cover opacity-60 z-0"
         data-testid="video-background"
       >
         <source src="/attached_assets/vid2_1757369408192.mp4" type="video/mp4" />
         Your browser does not support the video tag.
       </video>
+      <div className="absolute inset-0 bg-purple-900/40 z-0" />
       
       {/* Fox Tail Background Element */}
       <div className="absolute inset-0 z-0 overflow-hidden">

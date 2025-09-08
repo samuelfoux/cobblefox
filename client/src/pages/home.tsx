@@ -5,9 +5,9 @@ import ServiceCard from "@/components/ui/service-card";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 
 export default function Home() {
-  const service1 = useIntersectionObserver({ threshold: 0.5, triggerOnce: false });
-  const service2 = useIntersectionObserver({ threshold: 0.5, triggerOnce: false });
-  const service3 = useIntersectionObserver({ threshold: 0.5, triggerOnce: false });
+  const service1 = useIntersectionObserver({ threshold: 0.7, triggerOnce: false, rootMargin: '-10% 0px -10% 0px' });
+  const service2 = useIntersectionObserver({ threshold: 0.7, triggerOnce: false, rootMargin: '-10% 0px -10% 0px' });
+  const service3 = useIntersectionObserver({ threshold: 0.7, triggerOnce: false, rootMargin: '-10% 0px -10% 0px' });
   
   const services = [
     {
