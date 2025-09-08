@@ -6,22 +6,6 @@ import { Link } from "wouter";
 export default function Services() {
   const mainServices = [
     {
-      icon: Rocket,
-      title: "Crowdfunding Campaigns",
-      description: "End-to-end campaign management from strategy and creative development to execution and optimisation. We've helped raise millions for innovative projects across various platforms.",
-      features: [
-        "Campaign strategy & planning",
-        "Creative development & storytelling",
-        "Video production & animation",
-        "Social media activation",
-        "Email marketing campaigns",
-        "Donor database management",
-        "Performance analytics & optimisation"
-      ],
-      linkText: "Learn More",
-      color: "primary" as const
-    },
-    {
       icon: Store,
       title: "D2C Branding",
       description: "Direct-to-consumer brand development that creates authentic connections with your audience. From visual identity to digital experiences that convert browsers into loyal customers.",
@@ -49,6 +33,22 @@ export default function Services() {
         "Sales enablement materials",
         "Trade show & event branding",
         "Digital transformation support"
+      ],
+      linkText: "Learn More",
+      color: "primary" as const
+    },
+    {
+      icon: Rocket,
+      title: "Crowdfunding Campaigns",
+      description: "End-to-end campaign management from strategy and creative development to execution and optimisation. We've helped raise millions for innovative projects across various platforms.",
+      features: [
+        "Campaign strategy & planning",
+        "Creative development & storytelling",
+        "Video production & animation",
+        "Social media activation",
+        "Email marketing campaigns",
+        "Donor database management",
+        "Performance analytics & optimisation"
       ],
       linkText: "Learn More",
       color: "primary" as const

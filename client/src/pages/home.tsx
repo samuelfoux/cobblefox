@@ -6,20 +6,6 @@ import ServiceCard from "@/components/ui/service-card";
 export default function Home() {
   const services = [
     {
-      icon: Rocket,
-      title: "Crowdfunding Campaigns",
-      description: "End-to-end campaign management from strategy and creative development to execution and optimisation. We've helped raise millions for innovative projects.",
-      features: [
-        "Campaign strategy & planning",
-        "Video production & storytelling",
-        "Social media activation",
-        "Donor database management"
-      ],
-      linkText: "Learn More",
-      delay: "stagger-1",
-      color: "primary" as const
-    },
-    {
       icon: Store,
       title: "D2C Branding",
       description: "Direct-to-consumer brand development that creates authentic connections. From visual identity to digital experiences that convert browsers into loyal customers.",
@@ -30,7 +16,7 @@ export default function Home() {
         "Performance marketing"
       ],
       linkText: "Learn More",
-      delay: "stagger-2",
+      delay: "stagger-1",
       color: "secondary" as const
     },
     {
@@ -42,6 +28,20 @@ export default function Home() {
         "Marketing collateral design",
         "LinkedIn content strategy",
         "Thought leadership campaigns"
+      ],
+      linkText: "Learn More",
+      delay: "stagger-2",
+      color: "primary" as const
+    },
+    {
+      icon: Rocket,
+      title: "Crowdfunding Campaigns",
+      description: "End-to-end campaign management from strategy and creative development to execution and optimisation. We've helped raise millions for innovative projects.",
+      features: [
+        "Campaign strategy & planning",
+        "Video production & storytelling",
+        "Social media activation",
+        "Donor database management"
       ],
       linkText: "Learn More",
       delay: "stagger-3",
