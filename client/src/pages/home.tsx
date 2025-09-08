@@ -5,7 +5,9 @@ import ServiceCard from "@/components/ui/service-card";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 
 export default function Home() {
-  const servicesSection = useIntersectionObserver({ threshold: 0.2, triggerOnce: true });
+  const service1 = useIntersectionObserver({ threshold: 0.3, triggerOnce: true });
+  const service2 = useIntersectionObserver({ threshold: 0.3, triggerOnce: true });
+  const service3 = useIntersectionObserver({ threshold: 0.3, triggerOnce: true });
   
   const services = [
     {
@@ -57,8 +59,8 @@ export default function Home() {
     <div className="-mt-16">
       <VideoHero />
       <HeroSection />
-      {/* Services Section */}
-      <section className="py-20 bg-black" ref={servicesSection.ref}>
+      {/* Services Section Header */}
+      <section className="py-20 bg-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 fade-in">
             <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-services-title">
@@ -66,13 +68,89 @@ export default function Home() {
             </h2>
             <p className="text-xl text-white/70 max-w-3xl mx-auto" data-testid="text-services-description">We stay on the cultural pulse to create work that's one step ahead. Whether it's a brand activation or a strategy that changes the way your audience think and feel about you, our integrated methodology will help you lead the conversation.</p>
           </div>
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            {services.map((service, index) => (
-              <div key={index} className={`scale-in ${servicesSection.isVisible ? 'animate' : ''} stagger-${index + 1}`}>
-                <ServiceCard {...service} />
-              </div>
-            ))}
+        </div>
+      </section>
+
+      {/* Service 1: D2C Branding */}
+      <section className="min-h-screen bg-black flex items-center relative" ref={service1.ref}>
+        <div className="absolute top-8 left-8">
+          <span className="text-6xl font-bold text-white/20">01</span>
+        </div>
+        <div className={`max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 ${service1.isVisible ? 'scale-in animate' : 'scale-in'}`}>
+          <div className="text-center">
+            <div className="w-20 h-20 bg-secondary/10 rounded-xl flex items-center justify-center mx-auto mb-8">
+              <Store className="h-10 w-10 text-secondary" />
+            </div>
+            <h2 className="text-5xl lg:text-6xl font-bold text-white mb-8" data-testid="text-d2c-branding-title">
+              D2C Branding
+            </h2>
+            <p className="text-xl text-white/80 max-w-2xl mx-auto mb-12 leading-relaxed" data-testid="text-d2c-branding-description">
+              Direct-to-consumer brand development that creates authentic connections. From visual identity to digital experiences that convert browsers into loyal customers.
+            </p>
+            <div className="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+              {services[0].features.map((feature, index) => (
+                <div key={index} className="flex items-center justify-center gap-3 text-white/70">
+                  <div className="w-2 h-2 rounded-full bg-secondary" />
+                  <span>{feature}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Service 2: B2B Branding */}
+      <section className="min-h-screen bg-black flex items-center relative" ref={service2.ref}>
+        <div className="absolute top-8 left-8">
+          <span className="text-6xl font-bold text-white/20">02</span>
+        </div>
+        <div className={`max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 ${service2.isVisible ? 'scale-in animate' : 'scale-in'}`}>
+          <div className="text-center">
+            <div className="w-20 h-20 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-8">
+              <Building className="h-10 w-10 text-primary" />
+            </div>
+            <h2 className="text-5xl lg:text-6xl font-bold text-white mb-8" data-testid="text-b2b-branding-title">
+              B2B Branding
+            </h2>
+            <p className="text-xl text-white/80 max-w-2xl mx-auto mb-12 leading-relaxed" data-testid="text-b2b-branding-description">
+              Strategic brand positioning for business markets. We develop compelling narratives and professional identities that resonate with decision-makers.
+            </p>
+            <div className="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+              {services[1].features.map((feature, index) => (
+                <div key={index} className="flex items-center justify-center gap-3 text-white/70">
+                  <div className="w-2 h-2 rounded-full bg-primary" />
+                  <span>{feature}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Service 3: Crowdfunding Campaigns */}
+      <section className="min-h-screen bg-black flex items-center relative" ref={service3.ref}>
+        <div className="absolute top-8 left-8">
+          <span className="text-6xl font-bold text-white/20">03</span>
+        </div>
+        <div className={`max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 ${service3.isVisible ? 'scale-in animate' : 'scale-in'}`}>
+          <div className="text-center">
+            <div className="w-20 h-20 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-8">
+              <Rocket className="h-10 w-10 text-primary" />
+            </div>
+            <h2 className="text-5xl lg:text-6xl font-bold text-white mb-8" data-testid="text-crowdfunding-campaigns-title">
+              Crowdfunding Campaigns
+            </h2>
+            <p className="text-xl text-white/80 max-w-2xl mx-auto mb-12 leading-relaxed" data-testid="text-crowdfunding-campaigns-description">
+              End-to-end campaign management from strategy and creative development to execution and optimisation. We've helped raise millions for innovative projects.
+            </p>
+            <div className="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+              {services[2].features.map((feature, index) => (
+                <div key={index} className="flex items-center justify-center gap-3 text-white/70">
+                  <div className="w-2 h-2 rounded-full bg-primary" />
+                  <span>{feature}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
