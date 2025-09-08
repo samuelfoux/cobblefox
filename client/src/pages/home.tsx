@@ -58,6 +58,9 @@ export default function Home() {
       <HeroSection />
       {/* Services Section - T&P Style */}
       <section className="py-32 bg-black relative overflow-hidden">
+        {/* Parallax Background */}
+        <div className="parallax-bg"></div>
+        
         {/* Animated Neon Background */}
         <div className="neon-bg">
           <div className="neon-orb"></div>
@@ -65,9 +68,10 @@ export default function Home() {
           <div className="neon-orb"></div>
         </div>
         
-        {/* Geometric Shapes */}
-        <div className="geometric-shape triangle absolute top-20 right-20 opacity-30"></div>
-        <div className="geometric-shape w-16 h-16 rounded-lg absolute bottom-40 left-10 opacity-20"></div>
+        {/* Morphing Shapes */}
+        <div className="morph-shape absolute top-20 right-20 w-32 h-32 opacity-40"></div>
+        <div className="morph-shape absolute bottom-40 left-10 w-24 h-24 opacity-30" style={{animationDelay: '4s'}}></div>
+        <div className="geometric-shape triangle absolute top-1/2 right-1/3 opacity-20"></div>
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <ScrollAnimate animation="fade-in" className="text-center mb-20">
@@ -126,11 +130,19 @@ export default function Home() {
         {/* Large Section Number */}
         <div className="section-number">02</div>
         
+        {/* Parallax Background */}
+        <div className="parallax-bg"></div>
+        
         {/* Animated Neon Background */}
         <div className="neon-bg">
           <div className="neon-orb"></div>
           <div className="neon-orb"></div>
+          <div className="neon-orb"></div>
         </div>
+        
+        {/* Morphing Shapes */}
+        <div className="morph-shape absolute top-32 left-20 w-40 h-40 opacity-30" style={{animationDelay: '2s'}}></div>
+        <div className="morph-shape absolute bottom-20 right-32 w-28 h-28 opacity-25" style={{animationDelay: '6s'}}></div>
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid lg:grid-cols-2 gap-20 items-center">
