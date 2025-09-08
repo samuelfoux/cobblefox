@@ -75,7 +75,7 @@ export default function Home() {
       <section className="py-20 bg-primary">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className="fade-in">
+            <div className="scale-in">
               <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-about-title">
                 About Cobblefox
               </h2>
@@ -100,7 +100,7 @@ export default function Home() {
               </div>
             </div>
             
-            <div className="fade-in stagger-2">
+            <div className="scale-in stagger-2">
               <img 
                 src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
                 alt="Marketing agency team working collaboratively on strategy" 
