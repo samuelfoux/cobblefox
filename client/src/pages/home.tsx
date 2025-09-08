@@ -2,8 +2,6 @@ import { Rocket, Store, Building } from "lucide-react";
 import VideoHero from "@/components/ui/video-hero";
 import HeroSection from "@/components/ui/hero-section";
 import ServiceCard from "@/components/ui/service-card";
-import ScrollAnimate from "@/components/ui/scroll-animate";
-import ServiceNumber from "@/components/ui/service-number";
 
 export default function Home() {
   const services = [
@@ -56,111 +54,60 @@ export default function Home() {
     <div className="-mt-16">
       <VideoHero />
       <HeroSection />
-      {/* Services Section - T&P Style */}
-      <section className="py-32 bg-black relative overflow-hidden min-h-screen">
-        {/* Simplified background for testing */}
-        <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 to-pink-900/20"></div>
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <ScrollAnimate animation="fade-in" className="text-center mb-20">
-            <h2 className="text-5xl lg:text-7xl font-bold text-white mb-8" data-testid="text-services-title">
-              Our <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">Services</span>
+      {/* Services Section */}
+      <section className="py-20 bg-black">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16 fade-in">
+            <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-services-title">
+              Our Services
             </h2>
-            <p className="text-2xl text-white/80 max-w-4xl mx-auto leading-relaxed" data-testid="text-services-description">
-              We stay on the cultural pulse to create work that's one step ahead. Whether it's a brand activation or a strategy that changes the way your audience think and feel about you, our integrated methodology will help you lead the conversation.
-            </p>
-          </ScrollAnimate>
+            <p className="text-xl text-white/70 max-w-3xl mx-auto" data-testid="text-services-description">We stay on the cultural pulse to create work that's one step ahead. Whether it's a brand activation or a strategy that changes the way your audience think and feel about you, our integrated methodology will help you lead the conversation.</p>
+          </div>
           
-          <div className="grid md:grid-cols-3 gap-8 relative">
+          <div className="grid md:grid-cols-3 gap-8">
             {services.map((service, index) => (
-              <ScrollAnimate 
-                key={index} 
-                animation="scale-up" 
-                delay={index * 300}
-                className="relative"
-              >
-                <div className="bg-gray-900/80 backdrop-blur-lg border border-purple-500/30 rounded-3xl p-8 hover:bg-gray-800/80 transition-all duration-500 hover:scale-105 hover:border-purple-400/50">
-                  <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white font-bold text-xl mb-6">
-                    {String(index + 1).padStart(2, '0')}
-                  </div>
-                  
-                  <service.icon className="h-12 w-12 text-purple-400 mb-6" />
-                  <h3 className="text-2xl font-bold text-white mb-4" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-title`}>
-                    {service.title}
-                  </h3>
-                  <p className="text-gray-300 mb-8 leading-relaxed" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-description`}>
-                    {service.description}
-                  </p>
-                  
-                  <div className="space-y-3 mb-8">
-                    {service.features.map((feature, featureIndex) => (
-                      <div key={featureIndex} className="flex items-center gap-3">
-                        <div className="w-2 h-2 bg-purple-400 rounded-full"></div>
-                        <span className="text-gray-300 text-sm" data-testid={`text-feature-${featureIndex}`}>
-                          {feature}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                  
-                  <button className="text-purple-400 hover:text-pink-400 font-semibold flex items-center gap-2 transition-all duration-300 hover:gap-4">
-                    Learn More
-                    <span className="transition-transform duration-300">→</span>
-                  </button>
-                </div>
-              </ScrollAnimate>
+              <ServiceCard key={index} {...service} />
             ))}
           </div>
         </div>
       </section>
-      {/* About Section - Simplified for Testing */}
-      <section className="py-32 bg-purple-900 relative overflow-hidden min-h-screen">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-20 items-center">
-            <ScrollAnimate animation="slide-left" delay={200}>
-              <div className="space-y-8">
-                <h2 className="text-6xl lg:text-7xl font-black text-white mb-8" data-testid="text-about-title">
-                  About <span className="text-pink-400">Cobblefox</span>
-                </h2>
-                <p className="text-2xl text-white/90 leading-relaxed" data-testid="text-about-description">
-                  We're a specialised marketing agency that believes in the power of focused expertise. 
-                  Rather than trying to be everything to everyone, we've honed our skills in three critical areas 
-                  that drive real business growth.
-                </p>
-                
-                <div className="grid grid-cols-3 gap-8 mt-12">
-                  <ScrollAnimate animation="scale-up" delay={400}>
-                    <div className="text-center p-6 bg-white/10 rounded-2xl backdrop-blur-sm">
-                      <div className="text-5xl font-black text-pink-400 mb-2" data-testid="text-stat-campaigns">50+</div>
-                      <div className="text-white/70 font-medium">Campaigns</div>
-                    </div>
-                  </ScrollAnimate>
-                  <ScrollAnimate animation="scale-up" delay={500}>
-                    <div className="text-center p-6 bg-white/10 rounded-2xl backdrop-blur-sm">
-                      <div className="text-5xl font-black text-pink-400 mb-2" data-testid="text-stat-funds">£2M+</div>
-                      <div className="text-white/70 font-medium">Funds Raised</div>
-                    </div>
-                  </ScrollAnimate>
-                  <ScrollAnimate animation="scale-up" delay={600}>
-                    <div className="text-center p-6 bg-white/10 rounded-2xl backdrop-blur-sm">
-                      <div className="text-5xl font-black text-pink-400 mb-2" data-testid="text-stat-satisfaction">98%</div>
-                      <div className="text-white/70 font-medium">Satisfaction</div>
-                    </div>
-                  </ScrollAnimate>
+      {/* About Section */}
+      <section className="py-20 bg-primary">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div className="fade-in">
+              <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-about-title">
+                About Cobblefox
+              </h2>
+              <p className="text-xl text-white/90 mb-8 leading-relaxed" data-testid="text-about-description">
+                We're a specialised marketing agency that believes in the power of focused expertise. 
+                Rather than trying to be everything to everyone, we've honed our skills in three critical areas 
+                that drive real business growth.
+              </p>
+              <div className="grid grid-cols-3 gap-6">
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-white mb-2" data-testid="text-stat-campaigns">50+</div>
+                  <div className="text-sm text-white/70">Campaigns Launched</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-white mb-2" data-testid="text-stat-funds">£2M+</div>
+                  <div className="text-sm text-white/70">Funds Raised</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-white mb-2" data-testid="text-stat-satisfaction">98%</div>
+                  <div className="text-sm text-white/70">Client Satisfaction</div>
                 </div>
               </div>
-            </ScrollAnimate>
+            </div>
             
-            <ScrollAnimate animation="slide-right" delay={400}>
-              <div className="bg-white/10 backdrop-blur-lg rounded-3xl p-8">
-                <img 
-                  src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
-                  alt="Marketing agency team working collaboratively on strategy" 
-                  className="rounded-2xl w-full h-auto"
-                  data-testid="img-about"
-                />
-              </div>
-            </ScrollAnimate>
+            <div className="fade-in stagger-2">
+              <img 
+                src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                alt="Marketing agency team working collaboratively on strategy" 
+                className="rounded-2xl shadow-2xl w-full h-auto"
+                data-testid="img-about"
+              />
+            </div>
           </div>
         </div>
       </section>

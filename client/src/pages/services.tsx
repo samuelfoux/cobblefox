@@ -2,8 +2,6 @@ import { Rocket, Store, Building, Video, Mail, Target } from "lucide-react";
 import ServiceCard from "@/components/ui/service-card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import ScrollAnimate from "@/components/ui/scroll-animate";
-import ServiceNumber from "@/components/ui/service-number";
 
 export default function Services() {
   const mainServices = [
@@ -78,109 +76,74 @@ export default function Services() {
   return (
     <div className="pt-16">
       {/* Hero Section */}
-      <section className="py-32 bg-black relative overflow-hidden">
-        {/* Large Section Number */}
-        <div className="section-number">01</div>
-        
-        {/* Animated Neon Background */}
-        <div className="neon-bg">
-          <div className="neon-orb"></div>
-          <div className="neon-orb"></div>
-          <div className="neon-orb"></div>
-        </div>
-        
-        {/* Geometric Shapes */}
-        <div className="geometric-shape triangle absolute top-32 right-32 opacity-20"></div>
-        <div className="geometric-shape w-20 h-20 rounded-full absolute bottom-20 left-20 opacity-30"></div>
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <ScrollAnimate animation="fade-in" className="text-center">
-            <h1 className="text-6xl lg:text-8xl font-black text-white mb-8" data-testid="text-services-hero-title">
-              Our <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">Services</span>
+      <section className="py-20 hero-gradient">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center fade-in">
+            <h1 className="text-5xl lg:text-6xl font-bold text-foreground mb-6" data-testid="text-services-hero-title">
+              Our <span className="text-primary">Services</span>
             </h1>
-            <p className="text-2xl text-white/80 max-w-4xl mx-auto mb-12 leading-relaxed" data-testid="text-services-hero-description">
-              We stay on the cultural pulse to create work that's one step ahead. Whether it's a brand activation or a strategy that changes the way your audience think and feel about you, our integrated methodology will help you lead the conversation.
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8" data-testid="text-services-hero-description">
+              We stay on the cultural pulse to create work that's one step ahead. Whether it's a brand activation or a strategy that changes the way your audience think and feel about your brand, our integrated methodology will help you lead the conversation.
             </p>
             <Link href="/contact">
-              <Button className="enhanced-button bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-4 text-xl hover:scale-105 transition-all duration-300" data-testid="button-get-started">
+              <Button className="bg-primary text-primary-foreground hover:bg-primary/90" data-testid="button-get-started">
                 Get Started Today
               </Button>
             </Link>
-          </ScrollAnimate>
+          </div>
         </div>
       </section>
 
-      {/* Main Services - Dramatic Layout */}
-      <section className="py-32 relative overflow-hidden">
-        {/* Large Section Number */}
-        <div className="section-number">02</div>
-        
-        {/* Animated Neon Background */}
-        <div className="neon-bg">
-          <div className="neon-orb"></div>
-          <div className="neon-orb"></div>
-        </div>
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="space-y-32">
+      {/* Main Services */}
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="space-y-16">
             {mainServices.map((service, index) => (
-              <div key={index} className="relative">
-                {/* Service in T&P style horizontal card layout */}
-                <ScrollAnimate animation="fade-in" delay={200}>
-                  <div className="tp-service-card mx-auto max-w-5xl">
-                    <div className="tp-service-number">{String(index + 1).padStart(2, '0')}</div>
-                    
-                    <div className="grid lg:grid-cols-3 gap-12 items-start mt-8">
-                      {/* Content */}
-                      <div className="lg:col-span-2">
-                        <div className="flex items-center gap-4 mb-6">
-                          <service.icon className="h-16 w-16 text-purple-400" />
-                          <h2 className="text-4xl font-bold text-white" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-title`}>
-                            {service.title}
-                          </h2>
-                        </div>
-                        <p className="text-xl text-gray-300 mb-8 leading-relaxed" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-description`}>
-                          {service.description}
-                        </p>
-                        
-                        {/* Features in T&P style */}
-                        <div className="grid md:grid-cols-2 gap-4 mb-8">
-                          {service.features.map((feature, featureIndex) => (
-                            <div key={featureIndex} className="flex items-center gap-4">
-                              <div className="tp-feature-bullet"></div>
-                              <span className="text-gray-300" data-testid={`text-feature-${featureIndex}`}>
-                                {feature}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                        
-                        <Link href="/contact">
-                          <button className="text-purple-400 hover:text-pink-400 font-semibold flex items-center gap-2 transition-all duration-300 hover:gap-4 text-lg">
-                            {service.linkText}
-                            <span className="transition-transform duration-300 hover:translate-x-1">→</span>
-                          </button>
-                        </Link>
-                      </div>
-                      
-                      {/* Image */}
-                      <div className="relative">
-                        <div className="absolute inset-0 bg-gradient-to-br from-purple-600/20 to-pink-600/20 rounded-2xl blur-2xl"></div>
-                        <img 
-                          src={index === 0 
-                            ? "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
-                            : index === 1
-                            ? "https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
-                            : "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
-                          }
-                          alt={`${service.title} service illustration`}
-                          className="relative rounded-2xl w-full h-auto transition-all duration-500 hover:scale-105"
-                          data-testid={`img-${service.title.toLowerCase().replace(/\s+/g, '-')}`}
-                        />
-                      </div>
-                    </div>
+              <div key={index} className={`grid lg:grid-cols-2 gap-12 items-center ${index % 2 === 1 ? 'lg:grid-flow-col-dense' : ''}`}>
+                <div className={`fade-in ${index % 2 === 1 ? 'lg:col-start-2' : ''}`}>
+                  <div className={`w-16 h-16 rounded-xl flex items-center justify-center mb-6 ${service.color === 'primary' ? 'bg-primary/10' : 'bg-secondary/10'}`}>
+                    <service.icon className={`h-8 w-8 ${service.color === 'primary' ? 'text-primary' : 'text-secondary'}`} />
                   </div>
-                </ScrollAnimate>
+                  <h2 className="text-4xl font-bold text-foreground mb-6" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-title`}>
+                    {service.title}
+                  </h2>
+                  <p className="text-lg text-muted-foreground mb-8" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-description`}>
+                    {service.description}
+                  </p>
+                  <div className="grid md:grid-cols-2 gap-4 mb-8">
+                    {service.features.map((feature, featureIndex) => (
+                      <div key={featureIndex} className="flex items-center gap-3">
+                        <div className={`w-2 h-2 rounded-full ${service.color === 'primary' ? 'bg-primary' : 'bg-secondary'}`} />
+                        <span className="text-sm text-muted-foreground" data-testid={`text-feature-${featureIndex}`}>
+                          {feature}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                  <Link href="/contact">
+                    <Button 
+                      variant="outline" 
+                      className="border-border text-foreground hover:bg-muted"
+                      data-testid={`button-${service.title.toLowerCase().replace(/\s+/g, '-')}-contact`}
+                    >
+                      {service.linkText}
+                    </Button>
+                  </Link>
+                </div>
+                
+                <div className={`fade-in stagger-2 ${index % 2 === 1 ? 'lg:col-start-1 lg:row-start-1' : ''}`}>
+                  <img 
+                    src={index === 0 
+                      ? "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+                      : index === 1
+                      ? "https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+                      : "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+                    }
+                    alt={`${service.title} service illustration`}
+                    className="rounded-2xl shadow-2xl w-full h-auto"
+                    data-testid={`img-${service.title.toLowerCase().replace(/\s+/g, '-')}`}
+                  />
+                </div>
               </div>
             ))}
           </div>
@@ -188,49 +151,30 @@ export default function Services() {
       </section>
 
       {/* Additional Services */}
-      <section className="py-32 bg-black relative overflow-hidden">
-        {/* Large Section Number */}
-        <div className="section-number">03</div>
-        
-        {/* Animated Neon Background */}
-        <div className="neon-bg">
-          <div className="neon-orb"></div>
-          <div className="neon-orb"></div>
-          <div className="neon-orb"></div>
-        </div>
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <ScrollAnimate animation="fade-in" className="text-center mb-20">
-            <h2 className="text-5xl lg:text-6xl font-black text-white mb-8" data-testid="text-additional-services-title">
-              Additional <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">Services</span>
+      <section className="py-20 bg-muted/30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16 fade-in">
+            <h2 className="text-4xl font-bold text-foreground mb-6" data-testid="text-additional-services-title">
+              Additional Services
             </h2>
-            <p className="text-2xl text-white/80 max-w-4xl mx-auto leading-relaxed" data-testid="text-additional-services-description">
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-additional-services-description">
               Supporting services that complement our core offerings and ensure comprehensive campaign success
             </p>
-          </ScrollAnimate>
+          </div>
           
           <div className="grid md:grid-cols-3 gap-8">
             {additionalServices.map((service, index) => (
-              <ScrollAnimate 
-                key={index} 
-                animation="scale-up" 
-                delay={index * 150}
-                className="relative"
-              >
-                <div className="tp-service-card group text-center">
-                  <div className="tp-service-number">{String(index + 4).padStart(2, '0')}</div>
-                  
-                  <div className="mt-8">
-                    <service.icon className="h-12 w-12 text-purple-400 mx-auto mb-6 group-hover:scale-110 transition-transform duration-300" />
-                    <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-purple-400 transition-colors duration-300" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-title`}>
-                      {service.title}
-                    </h3>
-                    <p className="text-gray-300" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-description`}>
-                      {service.description}
-                    </p>
-                  </div>
+              <div key={index} className={`bg-card rounded-2xl p-8 shadow-lg border border-border text-center fade-in stagger-${index + 1}`}>
+                <div className="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-6">
+                  <service.icon className="h-8 w-8 text-primary" />
                 </div>
-              </ScrollAnimate>
+                <h3 className="text-xl font-bold text-card-foreground mb-4" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-title`}>
+                  {service.title}
+                </h3>
+                <p className="text-muted-foreground" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-description`}>
+                  {service.description}
+                </p>
+              </div>
             ))}
           </div>
         </div>
