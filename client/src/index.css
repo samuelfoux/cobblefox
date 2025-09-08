@@ -223,6 +223,59 @@
     background: radial-gradient(ellipse at center, hsl(271 91% 65% / 0.1) 0%, transparent 60%),
                 radial-gradient(ellipse at top, hsl(8 100% 56% / 0.05) 0%, transparent 40%);
   }
+
+  /* Enhanced hover effects */
+  .work-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 25px 60px rgba(139, 92, 246, 0.25);
+  }
+
+  /* Stat counter animation */
+  .stat-counter {
+    position: relative;
+    background: linear-gradient(45deg, #ffffff, #ffffff, rgba(139, 92, 246, 0.8));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: statGlow 3s ease-in-out infinite;
+  }
+
+  @keyframes statGlow {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  /* Enhanced button hover effects */
+  .enhanced-button {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .enhanced-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .enhanced-button:hover::before {
+    left: 100%;
+  }
+
+  .enhanced-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+  }
   
   .work-card {
     transition: all 0.3s ease;

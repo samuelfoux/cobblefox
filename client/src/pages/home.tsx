@@ -82,10 +82,10 @@ export default function Home() {
         </div>
       </section>
       {/* About Section */}
-      <section className="py-20 bg-primary">
+      <section className="py-20 bg-primary gradient-bg-3 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className="fade-in">
+            <ScrollAnimate animation="slide-left" delay={200}>
               <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-about-title">
                 About Cobblefox
               </h2>
@@ -95,29 +95,32 @@ export default function Home() {
                 that drive real business growth.
               </p>
               <div className="grid grid-cols-3 gap-6">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-white mb-2" data-testid="text-stat-campaigns">50+</div>
+                <ScrollAnimate animation="scale-up" delay={400} className="text-center">
+                  <div className="stat-counter text-3xl font-bold text-white mb-2" data-testid="text-stat-campaigns">50+</div>
                   <div className="text-sm text-white/70">Campaigns Launched</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-white mb-2" data-testid="text-stat-funds">£2M+</div>
+                </ScrollAnimate>
+                <ScrollAnimate animation="scale-up" delay={500} className="text-center">
+                  <div className="stat-counter text-3xl font-bold text-white mb-2" data-testid="text-stat-funds">£2M+</div>
                   <div className="text-sm text-white/70">Funds Raised</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-white mb-2" data-testid="text-stat-satisfaction">98%</div>
+                </ScrollAnimate>
+                <ScrollAnimate animation="scale-up" delay={600} className="text-center">
+                  <div className="stat-counter text-3xl font-bold text-white mb-2" data-testid="text-stat-satisfaction">98%</div>
                   <div className="text-sm text-white/70">Client Satisfaction</div>
-                </div>
+                </ScrollAnimate>
               </div>
-            </div>
+            </ScrollAnimate>
             
-            <div className="fade-in stagger-2">
-              <img 
-                src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
-                alt="Marketing agency team working collaboratively on strategy" 
-                className="rounded-2xl shadow-2xl w-full h-auto"
-                data-testid="img-about"
-              />
-            </div>
+            <ScrollAnimate animation="slide-right" delay={400}>
+              <div className="relative group">
+                <img 
+                  src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                  alt="Marketing agency team working collaboratively on strategy" 
+                  className="rounded-2xl shadow-2xl w-full h-auto transition-all duration-500 group-hover:scale-105 group-hover:shadow-[0_25px_60px_rgba(139,92,246,0.3)]"
+                  data-testid="img-about"
+                />
+                <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              </div>
+            </ScrollAnimate>
           </div>
         </div>
       </section>

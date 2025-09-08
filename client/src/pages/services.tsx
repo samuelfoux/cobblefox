@@ -78,9 +78,9 @@ export default function Services() {
   return (
     <div className="pt-16">
       {/* Hero Section */}
-      <section className="py-20 hero-gradient">
+      <section className="py-20 hero-gradient gradient-bg-1 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center fade-in">
+          <ScrollAnimate animation="fade-in" className="text-center">
             <h1 className="text-5xl lg:text-6xl font-bold text-foreground mb-6" data-testid="text-services-hero-title">
               Our <span className="text-primary">Services</span>
             </h1>
@@ -88,11 +88,11 @@ export default function Services() {
               We stay on the cultural pulse to create work that's one step ahead. Whether it's a brand activation or a strategy that changes the way your audience think and feel about your brand, our integrated methodology will help you lead the conversation.
             </p>
             <Link href="/contact">
-              <Button className="bg-primary text-primary-foreground hover:bg-primary/90" data-testid="button-get-started">
+              <Button className="enhanced-button bg-primary text-primary-foreground hover:bg-primary/90" data-testid="button-get-started">
                 Get Started Today
               </Button>
             </Link>
-          </div>
+          </ScrollAnimate>
         </div>
       </section>
 
@@ -169,30 +169,37 @@ export default function Services() {
       </section>
 
       {/* Additional Services */}
-      <section className="py-20 bg-muted/30">
+      <section className="py-20 bg-muted/30 gradient-bg-3 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16 fade-in">
+          <ScrollAnimate animation="fade-in" className="text-center mb-16">
             <h2 className="text-4xl font-bold text-foreground mb-6" data-testid="text-additional-services-title">
               Additional Services
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-additional-services-description">
               Supporting services that complement our core offerings and ensure comprehensive campaign success
             </p>
-          </div>
+          </ScrollAnimate>
           
           <div className="grid md:grid-cols-3 gap-8">
             {additionalServices.map((service, index) => (
-              <div key={index} className={`bg-card rounded-2xl p-8 shadow-lg border border-border text-center fade-in stagger-${index + 1}`}>
-                <div className="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-6">
-                  <service.icon className="h-8 w-8 text-primary" />
+              <ScrollAnimate 
+                key={index} 
+                animation="scale-up" 
+                delay={index * 150}
+                className="group"
+              >
+                <div className="bg-card rounded-2xl p-8 shadow-lg border border-border text-center transition-all duration-300 hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-2">
+                  <div className="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-6 group-hover:bg-primary/20 transition-colors duration-300">
+                    <service.icon className="h-8 w-8 text-primary group-hover:scale-110 transition-transform duration-300" />
+                  </div>
+                  <h3 className="text-xl font-bold text-card-foreground mb-4 group-hover:text-primary transition-colors duration-300" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-title`}>
+                    {service.title}
+                  </h3>
+                  <p className="text-muted-foreground" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-description`}>
+                    {service.description}
+                  </p>
                 </div>
-                <h3 className="text-xl font-bold text-card-foreground mb-4" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-title`}>
-                  {service.title}
-                </h3>
-                <p className="text-muted-foreground" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-description`}>
-                  {service.description}
-                </p>
-              </div>
+              </ScrollAnimate>
             ))}
           </div>
         </div>
