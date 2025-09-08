@@ -17,7 +17,7 @@ export default function VideoHero() {
           height: '100%',
           objectFit: 'cover',
           zIndex: 1,
-          filter: 'brightness(0.7) contrast(1.1)'
+          filter: 'brightness(0.5) contrast(1.1)'
         }}
         ref={(video) => {
           if (video) {
