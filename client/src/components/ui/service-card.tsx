@@ -46,7 +46,7 @@ export default function ServiceCard({
         <ul className="space-y-2 mb-6">
           {features.map((feature, index) => (
             <li key={index} className="flex items-center text-sm">
-              <div className="w-3 h-3 rounded-full bg-primary mr-3 flex-shrink-0" />
+              <div className="w-2 h-2 rounded-full bg-primary mr-3 flex-shrink-0" />
               <span data-testid={`text-feature-${index}`}>{feature}</span>
             </li>
           ))}
