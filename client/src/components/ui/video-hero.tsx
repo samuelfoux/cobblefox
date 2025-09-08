@@ -47,7 +47,10 @@ export default function VideoHero() {
         top: '50%',
         left: '50%',
         transform: 'translate(-50%, -50%)',
-        zIndex: 3
+        zIndex: 3,
+        backgroundColor: 'rgba(255, 255, 255, 0.9)',
+        padding: '40px',
+        borderRadius: '20px'
       }}>
         <img 
           src="/cobblefox-white-logo.png" 
@@ -57,8 +60,7 @@ export default function VideoHero() {
             maxWidth: '800px',
             minWidth: '400px',
             height: 'auto',
-            opacity: 1,
-            filter: 'brightness(3) contrast(2) saturate(0)'
+            opacity: 1
           }}
           data-testid="hero-logo-large"
         />
