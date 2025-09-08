@@ -10,7 +10,7 @@ export const useScrollAnimation = (options: ScrollAnimationOptions = {}) => {
   const ref = useRef(null);
   
   const isInView = useInView(ref, {
-    threshold: options.threshold || 0.1,
+    amount: options.threshold || 0.1,
     once: options.triggerOnce !== false
   });
 

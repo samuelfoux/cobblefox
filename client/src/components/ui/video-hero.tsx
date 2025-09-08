@@ -1,4 +1,9 @@
+import { motion } from "framer-motion";
+import { useScrollAnimation, scaleUp, slideInLeft } from "@/hooks/use-scroll-animation";
+
 export default function VideoHero() {
+  const { ref, isInView } = useScrollAnimation();
+
   return (
     <section className="relative w-full overflow-hidden z-10" style={{ height: '110vh' }}>
       {/* Video Background */}
@@ -42,13 +47,19 @@ export default function VideoHero() {
       }} />
       
       {/* Large Cobblefox Logo Overlay */}
-      <div style={{
-        position: 'absolute',
-        top: '50%',
-        left: '50%',
-        transform: 'translate(-50%, -50%)',
-        zIndex: 3
-      }}>
+      <motion.div 
+        ref={ref}
+        initial="hidden"
+        animate={isInView ? "visible" : "hidden"}
+        variants={scaleUp}
+        style={{
+          position: 'absolute',
+          top: '50%',
+          left: '50%',
+          transform: 'translate(-50%, -50%)',
+          zIndex: 3
+        }}
+      >
         <img 
           src="/cobblefox-white-logo.png" 
           alt="Cobblefox" 
@@ -61,7 +72,7 @@ export default function VideoHero() {
           }}
           data-testid="hero-logo-large"
         />
-      </div>
+      </motion.div>
       
       {/* Professional gradient overlay for navigation and logo visibility */}
       <div style={{ 
