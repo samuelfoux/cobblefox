@@ -5,7 +5,7 @@ import ServiceCard from "@/components/ui/service-card";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 
 export default function Home() {
-  const aboutSection = useIntersectionObserver({ threshold: 0.2, triggerOnce: true });
+  const servicesSection = useIntersectionObserver({ threshold: 0.2, triggerOnce: true });
   
   const services = [
     {
@@ -58,7 +58,7 @@ export default function Home() {
       <VideoHero />
       <HeroSection />
       {/* Services Section */}
-      <section className="py-20 bg-black">
+      <section className="py-20 bg-black" ref={servicesSection.ref}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 fade-in">
             <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-services-title">
@@ -69,16 +69,18 @@ export default function Home() {
           
           <div className="grid md:grid-cols-3 gap-8">
             {services.map((service, index) => (
-              <ServiceCard key={index} {...service} />
+              <div key={index} className={`scale-in ${servicesSection.isVisible ? 'animate' : ''} stagger-${index + 1}`}>
+                <ServiceCard {...service} />
+              </div>
             ))}
           </div>
         </div>
       </section>
       {/* About Section */}
-      <section className="py-20 bg-primary" ref={aboutSection.ref}>
+      <section className="py-20 bg-primary">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className={`scale-in ${aboutSection.isVisible ? 'animate' : ''}`}>
+            <div className="fade-in">
               <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-about-title">
                 About Cobblefox
               </h2>
@@ -103,7 +105,7 @@ export default function Home() {
               </div>
             </div>
             
-            <div className={`scale-in stagger-2 ${aboutSection.isVisible ? 'animate' : ''}`}>
+            <div className="fade-in stagger-2">
               <img 
                 src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
                 alt="Marketing agency team working collaboratively on strategy" 
