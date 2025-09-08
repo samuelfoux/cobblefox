@@ -58,22 +58,25 @@ export default function Home() {
   return (
     <div className="-mt-16">
       <VideoHero />
-      <HeroSection />
       
-      {/* Video Section */}
-      <section className="relative w-full h-screen overflow-hidden bg-black">
+      {/* Enhanced Hero Section with Video Background */}
+      <section className="relative min-h-screen bg-black overflow-hidden">
         <video 
           autoPlay 
           muted 
           loop 
           playsInline
-          className="absolute top-0 left-0 w-full h-full object-cover"
+          className="absolute top-0 left-0 w-full h-full object-cover opacity-30"
           data-testid="video-background"
         >
           <source src="/attached_assets/vid2_1757369408192.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
-        <div className="absolute inset-0 bg-black/20" />
+        <div className="absolute inset-0 bg-black/60" />
+        
+        <div className="relative z-10">
+          <HeroSection />
+        </div>
       </section>
       {/* Services Section Header */}
       <section className="py-20 bg-black">
