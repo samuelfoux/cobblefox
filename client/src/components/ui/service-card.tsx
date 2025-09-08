@@ -47,7 +47,7 @@ export default function ServiceCard({
           {features.map((feature, index) => (
             <li key={index} className="flex items-center text-sm">
               <img 
-                src="@assets/image_1757362454165.png" 
+                src="/fox-tail-bullet.png" 
                 alt="" 
                 className="w-4 h-4 mr-3 flex-shrink-0"
               />

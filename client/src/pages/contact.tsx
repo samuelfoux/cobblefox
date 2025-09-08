@@ -292,11 +292,7 @@ export default function Contact() {
                   <ul className="space-y-3">
                     {helpItems.map((item, index) => (
                       <li key={index} className="flex items-center gap-3">
-                        <img 
-                          src="@assets/image_1757362454165.png" 
-                          alt="" 
-                          className="w-4 h-4 flex-shrink-0"
-                        />
+                        <CheckCircle className="h-5 w-5 text-primary flex-shrink-0" />
                         <span className="text-muted-foreground" data-testid={`text-help-item-${index}`}>
                           {item}
                         </span>

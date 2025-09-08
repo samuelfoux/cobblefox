@@ -113,11 +113,7 @@ export default function Services() {
                   <div className="grid md:grid-cols-2 gap-4 mb-8">
                     {service.features.map((feature, featureIndex) => (
                       <div key={featureIndex} className="flex items-center gap-3">
-                        <img 
-                          src="@assets/image_1757362454165.png" 
-                          alt="" 
-                          className="w-4 h-4 flex-shrink-0"
-                        />
+                        <div className={`w-2 h-2 rounded-full ${service.color === 'primary' ? 'bg-primary' : 'bg-secondary'}`} />
                         <span className="text-sm text-muted-foreground" data-testid={`text-feature-${featureIndex}`}>
                           {feature}
                         </span>
