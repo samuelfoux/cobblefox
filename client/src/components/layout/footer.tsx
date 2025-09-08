@@ -20,9 +20,7 @@ export default function Footer() {
         {/* Contact Content */}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
-              If you're as passionate as we are about making a tangible impact, we should work together.
-            </h2>
+            <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">If you're as passionate as we are about making tangible impact, we should work together.</h2>
             <p className="text-xl text-white/90 mb-8">
               Get in touch and let's start a conversation.
             </p>
@@ -56,7 +54,6 @@ export default function Footer() {
           </div>
         </div>
       </section>
-
       {/* Simple Footer */}
       <footer className="bg-gray-900 text-white py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
