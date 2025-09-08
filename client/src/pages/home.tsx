@@ -2,6 +2,8 @@ import { Rocket, Store, Building } from "lucide-react";
 import VideoHero from "@/components/ui/video-hero";
 import HeroSection from "@/components/ui/hero-section";
 import ServiceCard from "@/components/ui/service-card";
+import ScrollAnimate from "@/components/ui/scroll-animate";
+import ServiceNumber from "@/components/ui/service-number";
 
 export default function Home() {
   const services = [
@@ -55,18 +57,26 @@ export default function Home() {
       <VideoHero />
       <HeroSection />
       {/* Services Section */}
-      <section className="py-20 bg-black">
+      <section className="py-20 bg-black gradient-bg-1 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16 fade-in">
+          <ScrollAnimate animation="fade-in" className="text-center mb-16">
             <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-services-title">
               Our Services
             </h2>
             <p className="text-xl text-white/70 max-w-3xl mx-auto" data-testid="text-services-description">We stay on the cultural pulse to create work that's one step ahead. Whether it's a brand activation or a strategy that changes the way your audience think and feel about you, our integrated methodology will help you lead the conversation.</p>
-          </div>
+          </ScrollAnimate>
           
           <div className="grid md:grid-cols-3 gap-8">
             {services.map((service, index) => (
-              <ServiceCard key={index} {...service} />
+              <ScrollAnimate 
+                key={index} 
+                animation="scale-up" 
+                delay={index * 200}
+                className="flex flex-col items-center"
+              >
+                <ServiceNumber number={String(index + 1).padStart(2, '0')} />
+                <ServiceCard {...service} />
+              </ScrollAnimate>
             ))}
           </div>
         </div>

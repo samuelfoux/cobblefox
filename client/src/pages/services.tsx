@@ -2,6 +2,8 @@ import { Rocket, Store, Building, Video, Mail, Target } from "lucide-react";
 import ServiceCard from "@/components/ui/service-card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import ScrollAnimate from "@/components/ui/scroll-animate";
+import ServiceNumber from "@/components/ui/service-number";
 
 export default function Services() {
   const mainServices = [
@@ -95,55 +97,71 @@ export default function Services() {
       </section>
 
       {/* Main Services */}
-      <section className="py-20">
+      <section className="py-20 gradient-bg-2 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="space-y-16">
+          <div className="space-y-24">
             {mainServices.map((service, index) => (
               <div key={index} className={`grid lg:grid-cols-2 gap-12 items-center ${index % 2 === 1 ? 'lg:grid-flow-col-dense' : ''}`}>
-                <div className={`fade-in ${index % 2 === 1 ? 'lg:col-start-2' : ''}`}>
-                  <div className={`w-16 h-16 rounded-xl flex items-center justify-center mb-6 ${service.color === 'primary' ? 'bg-primary/10' : 'bg-secondary/10'}`}>
-                    <service.icon className={`h-8 w-8 ${service.color === 'primary' ? 'text-primary' : 'text-secondary'}`} />
-                  </div>
-                  <h2 className="text-4xl font-bold text-foreground mb-6" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-title`}>
-                    {service.title}
-                  </h2>
-                  <p className="text-lg text-muted-foreground mb-8" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-description`}>
-                    {service.description}
-                  </p>
-                  <div className="grid md:grid-cols-2 gap-4 mb-8">
-                    {service.features.map((feature, featureIndex) => (
-                      <div key={featureIndex} className="flex items-center gap-3">
-                        <div className={`w-2 h-2 rounded-full ${service.color === 'primary' ? 'bg-primary' : 'bg-secondary'}`} />
-                        <span className="text-sm text-muted-foreground" data-testid={`text-feature-${featureIndex}`}>
-                          {feature}
-                        </span>
+                <ScrollAnimate 
+                  animation={index % 2 === 0 ? "slide-left" : "slide-right"}
+                  delay={200}
+                  className={index % 2 === 1 ? 'lg:col-start-2' : ''}
+                >
+                  <div className="flex items-start gap-6">
+                    <ServiceNumber number={String(index + 1).padStart(2, '0')} />
+                    <div className="flex-1">
+                      <div className={`w-16 h-16 rounded-xl flex items-center justify-center mb-6 ${service.color === 'primary' ? 'bg-primary/10' : 'bg-secondary/10'}`}>
+                        <service.icon className={`h-8 w-8 ${service.color === 'primary' ? 'text-primary' : 'text-secondary'}`} />
                       </div>
-                    ))}
+                      <h2 className="text-4xl font-bold text-foreground mb-6" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-title`}>
+                        {service.title}
+                      </h2>
+                      <p className="text-lg text-muted-foreground mb-8" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-description`}>
+                        {service.description}
+                      </p>
+                      <div className="grid md:grid-cols-2 gap-4 mb-8">
+                        {service.features.map((feature, featureIndex) => (
+                          <div key={featureIndex} className="flex items-center gap-3">
+                            <div className={`w-2 h-2 rounded-full ${service.color === 'primary' ? 'bg-primary' : 'bg-secondary'}`} />
+                            <span className="text-sm text-muted-foreground" data-testid={`text-feature-${featureIndex}`}>
+                              {feature}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                      <Link href="/contact">
+                        <Button 
+                          variant="outline" 
+                          className="border-border text-foreground hover:bg-muted"
+                          data-testid={`button-${service.title.toLowerCase().replace(/\s+/g, '-')}-contact`}
+                        >
+                          {service.linkText}
+                        </Button>
+                      </Link>
+                    </div>
                   </div>
-                  <Link href="/contact">
-                    <Button 
-                      variant="outline" 
-                      className="border-border text-foreground hover:bg-muted"
-                      data-testid={`button-${service.title.toLowerCase().replace(/\s+/g, '-')}-contact`}
-                    >
-                      {service.linkText}
-                    </Button>
-                  </Link>
-                </div>
+                </ScrollAnimate>
                 
-                <div className={`fade-in stagger-2 ${index % 2 === 1 ? 'lg:col-start-1 lg:row-start-1' : ''}`}>
-                  <img 
-                    src={index === 0 
-                      ? "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
-                      : index === 1
-                      ? "https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
-                      : "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
-                    }
-                    alt={`${service.title} service illustration`}
-                    className="rounded-2xl shadow-2xl w-full h-auto"
-                    data-testid={`img-${service.title.toLowerCase().replace(/\s+/g, '-')}`}
-                  />
-                </div>
+                <ScrollAnimate 
+                  animation={index % 2 === 0 ? "slide-right" : "slide-left"}
+                  delay={400}
+                  className={index % 2 === 1 ? 'lg:col-start-1 lg:row-start-1' : ''}
+                >
+                  <div className="relative">
+                    <img 
+                      src={index === 0 
+                        ? "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+                        : index === 1
+                        ? "https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+                        : "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+                      }
+                      alt={`${service.title} service illustration`}
+                      className="rounded-2xl shadow-2xl w-full h-auto transition-transform duration-300 hover:scale-105"
+                      data-testid={`img-${service.title.toLowerCase().replace(/\s+/g, '-')}`}
+                    />
+                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-primary/10 to-transparent"></div>
+                  </div>
+                </ScrollAnimate>
               </div>
             ))}
           </div>
