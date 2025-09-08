@@ -135,24 +135,39 @@
   .scale-in.animate.stagger-3 { transition-delay: 0.5s; }
   
   .service-section {
-    height: 20vh;
-    transition: height 0.8s ease, opacity 0.8s ease;
+    height: 100px;
+    transition: height 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
     overflow: hidden;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
   }
   
   .service-section.expanded {
     height: 100vh;
   }
   
-  .service-content {
-    opacity: 0.3;
-    transform: scale(0.7);
-    transition: opacity 0.8s ease, transform 0.8s ease;
+  .service-header {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    padding: 0 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
   }
   
-  .service-content.active {
+  .service-header:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  
+  .service-full-content {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
+    padding: 2rem;
+  }
+  
+  .service-section.expanded .service-full-content {
     opacity: 1;
-    transform: scale(1);
+    transform: translateY(0);
   }
   
   .stagger-1 { animation-delay: 0.1s; }
