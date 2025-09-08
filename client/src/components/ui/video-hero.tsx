@@ -37,7 +37,7 @@ export default function VideoHero() {
         left: 0, 
         width: '100%', 
         height: '100%', 
-        backgroundColor: 'rgba(0,0,0,0.1)', 
+        backgroundColor: 'rgba(255,255,255,0.1)', 
         zIndex: 2 
       }} />
       
@@ -70,7 +70,7 @@ export default function VideoHero() {
         left: 0, 
         right: 0, 
         height: '60%', 
-        background: 'linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.4) 40%, rgba(0,0,0,0.2) 70%, rgba(0,0,0,0.05) 90%, transparent 100%)', 
+        background: 'linear-gradient(to bottom, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.4) 40%, rgba(255,255,255,0.2) 70%, rgba(255,255,255,0.05) 90%, transparent 100%)', 
         zIndex: 4,
         pointerEvents: 'none'
       }} />
