@@ -134,6 +134,27 @@
   .scale-in.animate.stagger-2 { transition-delay: 0.3s; }
   .scale-in.animate.stagger-3 { transition-delay: 0.5s; }
   
+  .service-section {
+    height: 20vh;
+    transition: height 0.8s ease, opacity 0.8s ease;
+    overflow: hidden;
+  }
+  
+  .service-section.expanded {
+    height: 100vh;
+  }
+  
+  .service-content {
+    opacity: 0.3;
+    transform: scale(0.7);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  
+  .service-content.active {
+    opacity: 1;
+    transform: scale(1);
+  }
+  
   .stagger-1 { animation-delay: 0.1s; }
   .stagger-2 { animation-delay: 0.2s; }
   .stagger-3 { animation-delay: 0.3s; }

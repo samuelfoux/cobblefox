@@ -72,11 +72,11 @@ export default function Home() {
       </section>
 
       {/* Service 1: D2C Branding */}
-      <section className="min-h-screen bg-black flex items-center relative" ref={service1.ref}>
+      <section className={`service-section bg-black flex items-center relative ${service1.isVisible ? 'expanded' : ''}`} ref={service1.ref}>
         <div className="absolute top-8 left-8">
           <span className="text-6xl font-bold text-white/20">01</span>
         </div>
-        <div className={`max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 ${service1.isVisible ? 'scale-in animate' : 'scale-in'}`}>
+        <div className={`service-content max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 ${service1.isVisible ? 'active' : ''}`}>
           <div className="text-center">
             <div className="w-20 h-20 bg-secondary/10 rounded-xl flex items-center justify-center mx-auto mb-8">
               <Store className="h-10 w-10 text-secondary" />
@@ -100,11 +100,11 @@ export default function Home() {
       </section>
 
       {/* Service 2: B2B Branding */}
-      <section className="min-h-screen bg-black flex items-center relative" ref={service2.ref}>
+      <section className={`service-section bg-black flex items-center relative ${service2.isVisible ? 'expanded' : ''}`} ref={service2.ref}>
         <div className="absolute top-8 left-8">
           <span className="text-6xl font-bold text-white/20">02</span>
         </div>
-        <div className={`max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 ${service2.isVisible ? 'scale-in animate' : 'scale-in'}`}>
+        <div className={`service-content max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 ${service2.isVisible ? 'active' : ''}`}>
           <div className="text-center">
             <div className="w-20 h-20 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-8">
               <Building className="h-10 w-10 text-primary" />
@@ -128,11 +128,11 @@ export default function Home() {
       </section>
 
       {/* Service 3: Crowdfunding Campaigns */}
-      <section className="min-h-screen bg-black flex items-center relative" ref={service3.ref}>
+      <section className={`service-section bg-black flex items-center relative ${service3.isVisible ? 'expanded' : ''}`} ref={service3.ref}>
         <div className="absolute top-8 left-8">
           <span className="text-6xl font-bold text-white/20">03</span>
         </div>
-        <div className={`max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 ${service3.isVisible ? 'scale-in animate' : 'scale-in'}`}>
+        <div className={`service-content max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 ${service3.isVisible ? 'active' : ''}`}>
           <div className="text-center">
             <div className="w-20 h-20 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-8">
               <Rocket className="h-10 w-10 text-primary" />
