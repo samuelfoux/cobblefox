@@ -1,6 +1,7 @@
 import { ArrowRight, LucideIcon } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
+import BrandedBullet from "@/components/ui/branded-bullet";
 
 interface ServiceCardProps {
   icon: LucideIcon;
@@ -46,11 +47,7 @@ export default function ServiceCard({
         <ul className="space-y-2 mb-6">
           {features.map((feature, index) => (
             <li key={index} className="flex items-center text-sm">
-              <img 
-                src="/fox-tail-bullet.png" 
-                alt="" 
-                className="w-4 h-4 mr-3 flex-shrink-0"
-              />
+              <BrandedBullet className="mr-3" />
               <span data-testid={`text-feature-${index}`}>{feature}</span>
             </li>
           ))}
