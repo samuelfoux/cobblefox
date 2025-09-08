@@ -2,7 +2,6 @@ import { Rocket, Store, Building, Video, Mail, Target } from "lucide-react";
 import ServiceCard from "@/components/ui/service-card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import BrandedBullet from "@/components/ui/branded-bullet";
 
 export default function Services() {
   const mainServices = [
@@ -114,7 +113,7 @@ export default function Services() {
                   <div className="grid md:grid-cols-2 gap-4 mb-8">
                     {service.features.map((feature, featureIndex) => (
                       <div key={featureIndex} className="flex items-center gap-3">
-                        <BrandedBullet />
+                        <div className={`w-2 h-2 rounded-full ${service.color === 'primary' ? 'bg-primary' : 'bg-secondary'}`} />
                         <span className="text-sm text-muted-foreground" data-testid={`text-feature-${featureIndex}`}>
                           {feature}
                         </span>
