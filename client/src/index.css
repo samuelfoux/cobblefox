@@ -276,6 +276,182 @@
     transform: translateY(-2px);
     box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
   }
+
+  /* T&P Style Service Cards */
+  .tp-service-card {
+    background: rgba(20, 20, 25, 0.9);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 24px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    backdrop-filter: blur(20px);
+  }
+
+  .tp-service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .tp-service-card:hover::before {
+    opacity: 1;
+  }
+
+  .tp-service-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(139, 92, 246, 0.4);
+    box-shadow: 0 25px 60px rgba(139, 92, 246, 0.25);
+  }
+
+  /* Glowing service number badges */
+  .tp-service-number {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #EC4899, #8B5CF6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0 0 30px rgba(236, 72, 153, 0.6);
+    animation: serviceGlow 3s ease-in-out infinite;
+  }
+
+  @keyframes serviceGlow {
+    0%, 100% {
+      box-shadow: 0 0 30px rgba(236, 72, 153, 0.6);
+    }
+    50% {
+      box-shadow: 0 0 50px rgba(236, 72, 153, 0.9);
+    }
+  }
+
+  /* Feature bullets */
+  .tp-feature-bullet {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8B5CF6, #EC4899);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .tp-feature-bullet::before {
+    content: '✓';
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+  }
+
+  /* Large section numbers */
+  .section-number {
+    position: absolute;
+    top: 20px;
+    left: 40px;
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(139, 92, 246, 0.1);
+    z-index: 1;
+    pointer-events: none;
+    font-family: 'Arial Black', sans-serif;
+  }
+
+  /* Animated neon background */
+  .neon-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .neon-orb {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.4) 0%, transparent 70%);
+    animation: floatNeon 8s ease-in-out infinite;
+    filter: blur(1px);
+  }
+
+  .neon-orb:nth-child(1) {
+    width: 200px;
+    height: 200px;
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+  }
+
+  .neon-orb:nth-child(2) {
+    width: 150px;
+    height: 150px;
+    top: 60%;
+    right: 20%;
+    animation-delay: 2s;
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.3) 0%, transparent 70%);
+  }
+
+  .neon-orb:nth-child(3) {
+    width: 100px;
+    height: 100px;
+    bottom: 20%;
+    left: 60%;
+    animation-delay: 4s;
+  }
+
+  @keyframes floatNeon {
+    0%, 100% {
+      transform: translateY(0px) translateX(0px) scale(1);
+    }
+    25% {
+      transform: translateY(-20px) translateX(10px) scale(1.1);
+    }
+    50% {
+      transform: translateY(-10px) translateX(-15px) scale(0.9);
+    }
+    75% {
+      transform: translateY(-30px) translateX(5px) scale(1.05);
+    }
+  }
+
+  /* Geometric shapes */
+  .geometric-shape {
+    position: absolute;
+    background: linear-gradient(45deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1));
+    animation: rotateShape 15s linear infinite;
+  }
+
+  .triangle {
+    width: 0;
+    height: 0;
+    border-left: 50px solid transparent;
+    border-right: 50px solid transparent;
+    border-bottom: 86px solid rgba(139, 92, 246, 0.1);
+  }
+
+  @keyframes rotateShape {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
   
   .work-card {
     transition: all 0.3s ease;
