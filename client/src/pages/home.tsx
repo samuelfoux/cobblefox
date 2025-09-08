@@ -57,21 +57,9 @@ export default function Home() {
       <VideoHero />
       <HeroSection />
       {/* Services Section - T&P Style */}
-      <section className="py-32 bg-black relative overflow-hidden">
-        {/* Parallax Background */}
-        <div className="parallax-bg"></div>
-        
-        {/* Animated Neon Background */}
-        <div className="neon-bg">
-          <div className="neon-orb"></div>
-          <div className="neon-orb"></div>
-          <div className="neon-orb"></div>
-        </div>
-        
-        {/* Morphing Shapes */}
-        <div className="morph-shape absolute top-20 right-20 w-32 h-32 opacity-40"></div>
-        <div className="morph-shape absolute bottom-40 left-10 w-24 h-24 opacity-30" style={{animationDelay: '4s'}}></div>
-        <div className="geometric-shape triangle absolute top-1/2 right-1/3 opacity-20"></div>
+      <section className="py-32 bg-black relative overflow-hidden min-h-screen">
+        {/* Simplified background for testing */}
+        <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 to-pink-900/20"></div>
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <ScrollAnimate animation="fade-in" className="text-center mb-20">
@@ -88,26 +76,26 @@ export default function Home() {
               <ScrollAnimate 
                 key={index} 
                 animation="scale-up" 
-                delay={index * 200}
+                delay={index * 300}
                 className="relative"
               >
-                <div className="tp-service-card group">
-                  <div className="tp-service-number">{String(index + 1).padStart(2, '0')}</div>
-                  
-                  <div className="mt-8 mb-6">
-                    <service.icon className="h-12 w-12 text-purple-400 mb-6" />
-                    <h3 className="text-2xl font-bold text-white mb-4" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-title`}>
-                      {service.title}
-                    </h3>
-                    <p className="text-gray-300 mb-8 leading-relaxed" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-description`}>
-                      {service.description}
-                    </p>
+                <div className="bg-gray-900/80 backdrop-blur-lg border border-purple-500/30 rounded-3xl p-8 hover:bg-gray-800/80 transition-all duration-500 hover:scale-105 hover:border-purple-400/50">
+                  <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white font-bold text-xl mb-6">
+                    {String(index + 1).padStart(2, '0')}
                   </div>
                   
-                  <div className="space-y-4 mb-8">
+                  <service.icon className="h-12 w-12 text-purple-400 mb-6" />
+                  <h3 className="text-2xl font-bold text-white mb-4" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-title`}>
+                    {service.title}
+                  </h3>
+                  <p className="text-gray-300 mb-8 leading-relaxed" data-testid={`text-${service.title.toLowerCase().replace(/\s+/g, '-')}-description`}>
+                    {service.description}
+                  </p>
+                  
+                  <div className="space-y-3 mb-8">
                     {service.features.map((feature, featureIndex) => (
-                      <div key={featureIndex} className="flex items-center gap-4">
-                        <div className="tp-feature-bullet"></div>
+                      <div key={featureIndex} className="flex items-center gap-3">
+                        <div className="w-2 h-2 bg-purple-400 rounded-full"></div>
                         <span className="text-gray-300 text-sm" data-testid={`text-feature-${featureIndex}`}>
                           {feature}
                         </span>
@@ -115,9 +103,9 @@ export default function Home() {
                     ))}
                   </div>
                   
-                  <button className="text-purple-400 hover:text-pink-400 font-semibold flex items-center gap-2 transition-colors duration-300 group-hover:gap-4">
+                  <button className="text-purple-400 hover:text-pink-400 font-semibold flex items-center gap-2 transition-all duration-300 hover:gap-4">
                     Learn More
-                    <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                    <span className="transition-transform duration-300">→</span>
                   </button>
                 </div>
               </ScrollAnimate>
@@ -125,31 +113,14 @@ export default function Home() {
           </div>
         </div>
       </section>
-      {/* About Section - Dramatic T&P Style */}
-      <section className="py-32 bg-gradient-to-br from-purple-900/20 to-pink-900/20 relative overflow-hidden">
-        {/* Large Section Number */}
-        <div className="section-number">02</div>
-        
-        {/* Parallax Background */}
-        <div className="parallax-bg"></div>
-        
-        {/* Animated Neon Background */}
-        <div className="neon-bg">
-          <div className="neon-orb"></div>
-          <div className="neon-orb"></div>
-          <div className="neon-orb"></div>
-        </div>
-        
-        {/* Morphing Shapes */}
-        <div className="morph-shape absolute top-32 left-20 w-40 h-40 opacity-30" style={{animationDelay: '2s'}}></div>
-        <div className="morph-shape absolute bottom-20 right-32 w-28 h-28 opacity-25" style={{animationDelay: '6s'}}></div>
-        
+      {/* About Section - Simplified for Testing */}
+      <section className="py-32 bg-purple-900 relative overflow-hidden min-h-screen">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid lg:grid-cols-2 gap-20 items-center">
             <ScrollAnimate animation="slide-left" delay={200}>
               <div className="space-y-8">
                 <h2 className="text-6xl lg:text-7xl font-black text-white mb-8" data-testid="text-about-title">
-                  About <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">Cobblefox</span>
+                  About <span className="text-pink-400">Cobblefox</span>
                 </h2>
                 <p className="text-2xl text-white/90 leading-relaxed" data-testid="text-about-description">
                   We're a specialised marketing agency that believes in the power of focused expertise. 
@@ -157,24 +128,23 @@ export default function Home() {
                   that drive real business growth.
                 </p>
                 
-                {/* Enhanced Stats */}
                 <div className="grid grid-cols-3 gap-8 mt-12">
                   <ScrollAnimate animation="scale-up" delay={400}>
-                    <div className="text-center p-6 bg-black/30 rounded-2xl backdrop-blur-sm border border-purple-500/20">
-                      <div className="text-5xl font-black bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-2" data-testid="text-stat-campaigns">50+</div>
-                      <div className="text-white/70 font-medium">Campaigns Launched</div>
+                    <div className="text-center p-6 bg-white/10 rounded-2xl backdrop-blur-sm">
+                      <div className="text-5xl font-black text-pink-400 mb-2" data-testid="text-stat-campaigns">50+</div>
+                      <div className="text-white/70 font-medium">Campaigns</div>
                     </div>
                   </ScrollAnimate>
                   <ScrollAnimate animation="scale-up" delay={500}>
-                    <div className="text-center p-6 bg-black/30 rounded-2xl backdrop-blur-sm border border-purple-500/20">
-                      <div className="text-5xl font-black bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-2" data-testid="text-stat-funds">£2M+</div>
+                    <div className="text-center p-6 bg-white/10 rounded-2xl backdrop-blur-sm">
+                      <div className="text-5xl font-black text-pink-400 mb-2" data-testid="text-stat-funds">£2M+</div>
                       <div className="text-white/70 font-medium">Funds Raised</div>
                     </div>
                   </ScrollAnimate>
                   <ScrollAnimate animation="scale-up" delay={600}>
-                    <div className="text-center p-6 bg-black/30 rounded-2xl backdrop-blur-sm border border-purple-500/20">
-                      <div className="text-5xl font-black bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-2" data-testid="text-stat-satisfaction">98%</div>
-                      <div className="text-white/70 font-medium">Client Satisfaction</div>
+                    <div className="text-center p-6 bg-white/10 rounded-2xl backdrop-blur-sm">
+                      <div className="text-5xl font-black text-pink-400 mb-2" data-testid="text-stat-satisfaction">98%</div>
+                      <div className="text-white/70 font-medium">Satisfaction</div>
                     </div>
                   </ScrollAnimate>
                 </div>
@@ -182,17 +152,13 @@ export default function Home() {
             </ScrollAnimate>
             
             <ScrollAnimate animation="slide-right" delay={400}>
-              <div className="relative">
-                {/* Abstract geometric background */}
-                <div className="absolute inset-0 bg-gradient-to-br from-purple-600/30 to-pink-600/30 rounded-3xl blur-3xl"></div>
-                <div className="relative bg-black/40 backdrop-blur-2xl border border-purple-500/30 rounded-3xl p-8">
-                  <img 
-                    src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
-                    alt="Marketing agency team working collaboratively on strategy" 
-                    className="rounded-2xl w-full h-auto transition-all duration-500 hover:scale-105"
-                    data-testid="img-about"
-                  />
-                </div>
+              <div className="bg-white/10 backdrop-blur-lg rounded-3xl p-8">
+                <img 
+                  src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                  alt="Marketing agency team working collaboratively on strategy" 
+                  className="rounded-2xl w-full h-auto"
+                  data-testid="img-about"
+                />
               </div>
             </ScrollAnimate>
           </div>
