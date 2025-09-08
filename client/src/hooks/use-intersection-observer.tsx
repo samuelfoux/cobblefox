@@ -21,9 +21,14 @@ export function useIntersectionObserver(
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsIntersecting(entry.isIntersecting);
-        if (entry.isIntersecting && !hasIntersected) {
-          setHasIntersected(true);
+        if (entry.isIntersecting) {
+          setIsIntersecting(true);
+          if (!hasIntersected) {
+            setHasIntersected(true);
+          }
+        } else {
+          // Add a small delay before setting to false to reduce glitchiness
+          setTimeout(() => setIsIntersecting(false), 150);
         }
       },
       { threshold, rootMargin }

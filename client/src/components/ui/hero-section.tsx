@@ -5,6 +5,19 @@ import { Link } from "wouter";
 export default function HeroSection() {
   return (
     <section className="relative min-h-screen flex items-center bg-gradient-to-br from-purple-600 via-purple-700 to-purple-900 overflow-hidden">
+      {/* Video Background */}
+      <video 
+        autoPlay 
+        muted 
+        loop 
+        playsInline
+        className="absolute top-0 left-0 w-full h-full object-cover opacity-20 z-0"
+        data-testid="video-background"
+      >
+        <source src="/attached_assets/vid2_1757369408192.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      
       {/* Fox Tail Background Element */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <div className="absolute right-0 bottom-0 translate-y-1/3 opacity-25">
