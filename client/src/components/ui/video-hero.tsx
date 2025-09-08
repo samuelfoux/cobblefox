@@ -58,7 +58,7 @@ export default function VideoHero() {
             minWidth: '400px',
             height: 'auto',
             opacity: 1,
-            filter: 'brightness(2) contrast(1.2)'
+            filter: 'brightness(3) contrast(2) saturate(0)'
           }}
           data-testid="hero-logo-large"
         />
