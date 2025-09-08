@@ -5,9 +5,9 @@ import ServiceCard from "@/components/ui/service-card";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 
 export default function Home() {
-  const service1 = useIntersectionObserver({ threshold: 0.3, triggerOnce: true });
-  const service2 = useIntersectionObserver({ threshold: 0.3, triggerOnce: true });
-  const service3 = useIntersectionObserver({ threshold: 0.3, triggerOnce: true });
+  const service1 = useIntersectionObserver({ threshold: 0.3, triggerOnce: false });
+  const service2 = useIntersectionObserver({ threshold: 0.3, triggerOnce: false });
+  const service3 = useIntersectionObserver({ threshold: 0.3, triggerOnce: false });
   
   const services = [
     {
@@ -59,6 +59,22 @@ export default function Home() {
     <div className="-mt-16">
       <VideoHero />
       <HeroSection />
+      
+      {/* Video Section */}
+      <section className="relative w-full h-screen overflow-hidden bg-black">
+        <video 
+          autoPlay 
+          muted 
+          loop 
+          playsInline
+          className="absolute top-0 left-0 w-full h-full object-cover"
+          data-testid="video-background"
+        >
+          <source src="/attached_assets/vid2_1757369408192.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+        <div className="absolute inset-0 bg-black/20" />
+      </section>
       {/* Services Section Header */}
       <section className="py-20 bg-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -72,7 +88,9 @@ export default function Home() {
       </section>
 
       {/* Service 1: D2C Branding */}
-      <section className={`service-section bg-black ${service1.isVisible ? 'expanded' : ''}`} ref={service1.ref}>
+      <section className={`service-section bg-black ${
+        service1.isVisible ? 'expanded' : (service2.isVisible || service3.isVisible ? 'collapsed' : '')
+      }`} ref={service1.ref}>
         <div className="service-header">
           <span className="text-4xl font-bold text-white/30 mr-8">01</span>
           <div className="flex items-center gap-4">
@@ -114,7 +132,9 @@ export default function Home() {
       </section>
 
       {/* Service 2: B2B Branding */}
-      <section className={`service-section bg-black ${service2.isVisible ? 'expanded' : ''}`} ref={service2.ref}>
+      <section className={`service-section bg-black ${
+        service2.isVisible ? 'expanded' : (service3.isVisible ? 'collapsed' : '')
+      }`} ref={service2.ref}>
         <div className="service-header">
           <span className="text-4xl font-bold text-white/30 mr-8">02</span>
           <div className="flex items-center gap-4">

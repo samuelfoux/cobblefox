@@ -139,10 +139,15 @@
     transition: height 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
     overflow: hidden;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
   }
   
   .service-section.expanded {
     height: 100vh;
+  }
+  
+  .service-section.collapsed {
+    height: 100px;
   }
   
   .service-header {
