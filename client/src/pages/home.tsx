@@ -2,6 +2,8 @@ import { Rocket, Store, Building } from "lucide-react";
 import VideoHero from "@/components/ui/video-hero";
 import HeroSection from "@/components/ui/hero-section";
 import ServiceCard from "@/components/ui/service-card";
+import { motion } from "framer-motion";
+import { useScrollAnimation, scrollVariants, staggerContainer } from "@/hooks/use-scroll-animation";
 
 export default function Home() {
   const services = [
