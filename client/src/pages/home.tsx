@@ -68,6 +68,7 @@ export default function Home() {
       <div className="relative overflow-hidden" style={{ minHeight: '100vh', backgroundColor: '#8a00ff' }}>
         {/* Background video */}
         <video 
+          className="video-effects"
           autoPlay 
           loop 
           muted 
@@ -77,12 +78,16 @@ export default function Home() {
             position: 'absolute',
             top: 0,
             left: 0,
-            width: '100vw',
-            height: '100vh',
+            width: '100%',
+            height: '100%',
             objectFit: 'cover',
             zIndex: 0,
-            filter: 'brightness(1.5) contrast(1.1)',
-            transform: 'scale(1.02)'
+            filter: 'brightness(1.5) contrast(1.1)'
+          }}
+          ref={(video) => {
+            if (video) {
+              video.playbackRate = 1.0;
+            }
           }}
         >
           <source src={backgroundVideo} type="video/mp4" />

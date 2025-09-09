@@ -51,6 +51,7 @@ export default function Services() {
       <div className="relative overflow-hidden" style={{ minHeight: '100vh' }}>
         {/* Background video */}
         <video 
+          className="video-effects"
           autoPlay 
           loop 
           muted 
@@ -64,9 +65,12 @@ export default function Services() {
             height: '100%',
             objectFit: 'cover',
             zIndex: 0,
-            filter: 'brightness(1.5) contrast(1.1)',
-            minHeight: '100%',
-            minWidth: '100%'
+            filter: 'brightness(1.5) contrast(1.1)'
+          }}
+          ref={(video) => {
+            if (video) {
+              video.playbackRate = 1.0;
+            }
           }}
         >
           <source src={backgroundVideo} type="video/mp4" />
