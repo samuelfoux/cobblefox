@@ -100,7 +100,7 @@ export default function Services() {
         </div>
         
         <div className="service-full-content">
-          <p className="text-white/90 mb-4 text-[20px] text-left" data-testid="text-d2c-branding-description">Brand development that creates authentic connections. From building lasting identity to developing performance strategy that raise brand equity and make your brand unforgettable.</p>
+          <p className="text-white/90 mb-4 text-[20px] text-left" data-testid="text-d2c-branding-description">Brand development that creates authentic connections. From building lasting identities to developing performance strategies that raise brand equity and make your brand unforgettable.</p>
         </div>
       </section>
           </div>
