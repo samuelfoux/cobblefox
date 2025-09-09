@@ -69,7 +69,7 @@ export default function Home() {
       <div className="relative">
         {/* Background video */}
         <video 
-          className="absolute inset-0 w-full h-full object-cover z-0"
+          className="absolute inset-0 w-full h-full object-cover z-0 brightness-150"
           autoPlay 
           loop 
           muted 
@@ -81,7 +81,7 @@ export default function Home() {
         {/* Content overlay */}
         <div className="relative z-10">
           {/* Services Section Header */}
-          <section className="py-20 bg-black/5">
+          <section className="py-20">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center mb-16 fade-in">
                 <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-services-title">
