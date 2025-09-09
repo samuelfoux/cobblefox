@@ -102,9 +102,7 @@ export default function Home() {
         </div>
         
         <div className="service-full-content">
-          <p className="text-white/90 mb-4 text-[20px] text-left" data-testid="text-d2c-branding-description">
-            Direct-to-consumer brand development that creates authentic connections. From visual identity to digital experiences that convert browsers into loyal customers.
-          </p>
+          <p className="text-white/90 mb-4 text-[20px] text-left" data-testid="text-d2c-branding-description">Brand development that creates authentic connections. From building lasting identity to developing performance strategy that raise brand equity and make your brand unforgettable.</p>
         </div>
       </section>
 
