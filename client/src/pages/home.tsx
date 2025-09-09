@@ -85,7 +85,7 @@ export default function Home() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center mb-16 fade-in">
                 <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-services-title">We stay on the cultural pulse to create work that's one step ahead.</h2>
-                <p className="text-xl text-white/70 max-w-3xl mx-auto" data-testid="text-services-description">We stay on the cultural pulse to create work that's one step ahead. Whether it's a brand activation or a strategy that changes the way your audience think and feel about you, our integrated methodology will help you lead the conversation.</p>
+                <p className="text-xl text-white/70 max-w-3xl mx-auto" data-testid="text-services-description">Whether it's a brand activation or a strategy that changes the way your audience think and feel about you, our integrated methodology will help you lead the conversation.</p>
               </div>
             </div>
           </section>
