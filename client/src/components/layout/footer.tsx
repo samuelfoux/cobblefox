@@ -62,7 +62,9 @@ export default function Footer() {
               <span className="text-xl font-bold">Cobblefox</span>
               <div className="flex gap-4">
                 <a 
-                  href="#" 
+                  href="https://www.linkedin.com/company/cobblefox/about/" 
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-white/70 hover:text-white transition-colors"
                   data-testid="link-linkedin"
                 >
