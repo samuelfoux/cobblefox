@@ -102,6 +102,7 @@ export default function Home() {
             </div>
           </section>
 
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <section className={`service-section bg-transparent mb-6 ${
         expandedService === 0 ? 'expanded' : (expandedService !== null ? 'collapsed' : '')
       }`}>
@@ -119,8 +120,10 @@ export default function Home() {
           <p className="text-white/90 mb-4 text-[20px] text-left" data-testid="text-d2c-branding-description">Brand development that creates authentic connections. From building lasting identity to developing performance strategy that raise brand equity and make your brand unforgettable.</p>
         </div>
       </section>
+          </div>
 
           {/* Service 2: B2B Branding */}
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <section className={`service-section bg-transparent mb-6 ${
         expandedService === 1 ? 'expanded' : (expandedService !== null ? 'collapsed' : '')
       }`}>
@@ -140,8 +143,10 @@ export default function Home() {
           </p>
         </div>
       </section>
+          </div>
 
           {/* Service 3: Crowdfunding Campaigns */}
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <section className={`service-section bg-transparent mb-8 ${
         expandedService === 2 ? 'expanded' : (expandedService !== null ? 'collapsed' : '')
       }`}>
@@ -159,6 +164,7 @@ export default function Home() {
           <p className="text-white/90 mb-4 text-[20px] text-left" data-testid="text-crowdfunding-campaigns-description">From strategy to execution, we build campaigns that defy the expected, make an impact with the right audience, and inspire people to join your cause.</p>
         </div>
           </section>
+          </div>
         </div>
       </div>
       {/* About Section */}
