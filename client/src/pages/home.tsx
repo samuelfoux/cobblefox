@@ -74,8 +74,14 @@ export default function Home() {
           loop 
           muted 
           playsInline
+          preload="auto"
+          onError={(e) => console.error('Video error:', e)}
+          onLoadStart={() => console.log('Video loading started')}
+          onCanPlay={() => console.log('Video can play')}
+          style={{ minHeight: '100vh' }}
         >
           <source src={backgroundVideo} type="video/mp4" />
+          Your browser does not support the video tag.
         </video>
         
         {/* Content overlay */}
