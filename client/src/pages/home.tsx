@@ -149,7 +149,7 @@ export default function Home() {
         
         <div className="service-full-content">
           <div className="max-w-4xl mx-auto">
-            <p className="text-2xl text-white/90 mb-4 leading-relaxed" data-testid="text-crowdfunding-campaigns-description">
+            <p className="text-white/90 mb-4 text-[20px]" data-testid="text-crowdfunding-campaigns-description">
               End-to-end campaign management from strategy and creative development to execution and optimisation. We've helped raise millions for innovative projects.
             </p>
           </div>
