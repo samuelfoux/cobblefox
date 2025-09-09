@@ -92,9 +92,6 @@ export default function Home() {
         <div className="service-full-content">
           <div className="max-w-4xl mx-auto">
             <div>
-              <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6" data-testid="text-d2c-branding-title">
-                D2C Branding
-              </h2>
               <p className="text-lg text-white/80 mb-8 leading-relaxed" data-testid="text-d2c-branding-description">
                 Direct-to-consumer brand development that creates authentic connections. From visual identity to digital experiences that convert browsers into loyal customers.
               </p>
@@ -128,9 +125,6 @@ export default function Home() {
         <div className="service-full-content">
           <div className="max-w-4xl mx-auto">
             <div>
-              <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6" data-testid="text-b2b-branding-title">
-                B2B Branding
-              </h2>
               <p className="text-lg text-white/80 mb-8 leading-relaxed" data-testid="text-b2b-branding-description">
                 Strategic brand positioning for business markets. We develop compelling narratives and professional identities that resonate with decision-makers.
               </p>
@@ -164,9 +158,6 @@ export default function Home() {
         <div className="service-full-content">
           <div className="max-w-4xl mx-auto">
             <div>
-              <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6" data-testid="text-crowdfunding-campaigns-title">
-                Crowdfunding Campaigns
-              </h2>
               <p className="text-lg text-white/80 mb-8 leading-relaxed" data-testid="text-crowdfunding-campaigns-description">
                 End-to-end campaign management from strategy and creative development to execution and optimisation. We've helped raise millions for innovative projects.
               </p>
