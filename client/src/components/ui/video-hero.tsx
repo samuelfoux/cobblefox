@@ -41,6 +41,27 @@ export default function VideoHero() {
         zIndex: 2 
       }} />
       
+      {/* Large Cobblefox Logo Overlay */}
+      <div style={{
+        position: 'absolute',
+        top: '50%',
+        left: '50%',
+        transform: 'translate(-50%, -50%)',
+        zIndex: 3
+      }}>
+        <img 
+          src="/cobblefox-white-logo.png" 
+          alt="Cobblefox" 
+          style={{
+            width: '60vw',
+            maxWidth: '800px',
+            minWidth: '400px',
+            height: 'auto',
+            opacity: 1
+          }}
+          data-testid="hero-logo-large"
+        />
+      </div>
       
       {/* Professional gradient overlay for navigation and logo visibility */}
       <div style={{ 

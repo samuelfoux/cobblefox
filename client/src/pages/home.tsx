@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Rocket, Store, Building, ChevronDown } from "lucide-react";
 import VideoHero from "@/components/ui/video-hero";
 import HeroSection from "@/components/ui/hero-section";
-import AnimatedLogo from "@/components/ui/animated-logo";
 import ServiceCard from "@/components/ui/service-card";
 import bulletPoint from "@assets/Cobblefox Charity Portfolio_20250909_140828_0000_1757423361051.png";
 import backgroundVideo from "@assets/Purple_20250909_142024_0001_1757424050674.mp4";
@@ -64,7 +63,6 @@ export default function Home() {
 
   return (
     <div className="-mt-16">
-      <AnimatedLogo />
       <VideoHero />
       
       <HeroSection />
