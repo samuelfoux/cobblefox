@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import heroBackgroundVideo from "@assets/Purple_20250909_142749_0002_1757424505140.mp4";
 
 export default function HeroSection() {
   return (
@@ -14,7 +15,7 @@ export default function HeroSection() {
         className="absolute top-0 left-0 w-full h-full object-cover opacity-60 z-0"
         data-testid="video-background"
       >
-        <source src="/attached_assets/vid2_1757369408192.mp4" type="video/mp4" />
+        <source src={heroBackgroundVideo} type="video/mp4" />
         Your browser does not support the video tag.
       </video>
       <div className="absolute inset-0 bg-purple-900/40 z-0" />
