@@ -48,7 +48,7 @@ export default function Services() {
   return (
     <div>
       {/* Services Section - with background video */}
-      <div className="relative overflow-hidden" style={{ minHeight: '100vh', backgroundColor: '#1a1a1a' }}>
+      <div className="relative overflow-hidden" style={{ minHeight: '100vh' }}>
         {/* Background video */}
         <video 
           autoPlay 
@@ -60,12 +60,13 @@ export default function Services() {
             position: 'absolute',
             top: 0,
             left: 0,
-            width: '100vw',
-            height: '100vh',
+            width: '100%',
+            height: '100%',
             objectFit: 'cover',
             zIndex: 0,
             filter: 'brightness(1.5) contrast(1.1)',
-            transform: 'scale(1.02)'
+            minHeight: '100%',
+            minWidth: '100%'
           }}
         >
           <source src={backgroundVideo} type="video/mp4" />
