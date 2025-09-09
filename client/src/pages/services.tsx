@@ -80,7 +80,7 @@ export default function Services() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-left mb-8 fade-in">
                 <h2 className="text-4xl lg:text-5xl font-bold text-white mb-10" data-testid="text-services-title">We stay on the cultural pulse to create work that's one step ahead.</h2>
-                <p className="text-xl text-white/70 max-w-3xl" data-testid="text-services-description">We stay on the cultural pulse to create work that's one step ahead. Whether it's a brand activation or a strategy that changes the way your audience think and feel about you, our integrated methodology will help you lead the conversation.</p>
+                <p className="text-xl text-white/70 max-w-3xl" data-testid="text-services-description">Whether it's a brand activation or a strategy that changes the way your audience think and feel about you, our integrated methodology will help you lead the conversation.</p>
               </div>
             </div>
           </section>
@@ -150,24 +150,6 @@ export default function Services() {
           </div>
         </div>
       </div>
-      {/* CTA Section */}
-      <section className="py-20" style={{backgroundColor: '#8a00ff'}}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left fade-in">
-          <h2 className="text-4xl font-bold text-white mb-6" data-testid="text-cta-title">
-            Ready to Get Started?
-          </h2>
-          <p className="text-xl text-white/90 mb-8 max-w-2xl" data-testid="text-cta-description">
-            Let's discuss your project and explore how our expertise can help you achieve your goals.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-start">
-            <Link href="/contact">
-              <Button className="bg-primary text-primary-foreground hover:bg-primary/90" data-testid="button-start-project">
-                Start Your Project
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
