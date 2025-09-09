@@ -134,7 +134,7 @@ export default function Home() {
         <div className="service-header" onClick={() => toggleService(2)} data-testid="button-service-3">
           <span className="text-2xl font-bold text-white/40 mr-6">03</span>
           <div className="flex items-center gap-3 flex-1">
-            <h3 className="text-lg font-semibold text-white">With a Charitable Heart</h3>
+            <h3 className="text-lg font-semibold text-white">A Charitable Heart</h3>
           </div>
           <ChevronDown className={`h-5 w-5 text-white/40 transition-transform duration-300 ${
             expandedService === 2 ? 'rotate-180' : ''
