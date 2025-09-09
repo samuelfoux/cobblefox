@@ -79,7 +79,7 @@ export default function Services() {
           <section className="pt-48 pb-16">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-left mb-8 fade-in">
-                <h2 className="text-4xl lg:text-5xl font-bold text-white mb-10" data-testid="text-services-title">Our Services</h2>
+                <h2 className="text-4xl lg:text-5xl font-bold text-white mb-10" data-testid="text-services-title">We stay on the cultural pulse to create work that's one step ahead.</h2>
                 <p className="text-xl text-white/70 max-w-3xl" data-testid="text-services-description">We stay on the cultural pulse to create work that's one step ahead. Whether it's a brand activation or a strategy that changes the way your audience think and feel about you, our integrated methodology will help you lead the conversation.</p>
               </div>
             </div>
@@ -150,7 +150,6 @@ export default function Services() {
           </div>
         </div>
       </div>
-
       {/* CTA Section */}
       <section className="py-20" style={{backgroundColor: '#8a00ff'}}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left fade-in">
