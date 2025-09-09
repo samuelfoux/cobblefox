@@ -70,12 +70,14 @@ export default function Navbar() {
                 {item.name}
               </Link>
             ))}
-            <ThemeToggle />
-            <Link href="/contact" data-testid="link-contact">
-              <Button className="bg-secondary text-secondary-foreground hover:bg-secondary/90">
-                Contact
-              </Button>
-            </Link>
+            <div className="flex items-center gap-3">
+              <ThemeToggle />
+              <Link href="/contact" data-testid="link-contact">
+                <Button className="bg-secondary text-secondary-foreground hover:bg-secondary/90">
+                  Contact
+                </Button>
+              </Link>
+            </div>
           </div>
           
           {/* Mobile menu button positioned on the right */}

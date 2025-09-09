@@ -11,7 +11,7 @@ export function ThemeToggle() {
       size="icon"
       onClick={toggleTheme}
       data-testid="button-theme-toggle"
-      className="transition-all duration-300 hover:bg-muted"
+      className="transition-all duration-300 hover:bg-muted text-white hover:text-foreground border border-white/20 hover:border-muted"
     >
       {theme === "light" ? (
         <Moon className="h-5 w-5" />
