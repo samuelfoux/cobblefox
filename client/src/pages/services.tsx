@@ -166,11 +166,6 @@ export default function Services() {
                 Start Your Project
               </Button>
             </Link>
-            <Link href="/contact">
-              <Button variant="outline" className="border-border text-foreground hover:bg-muted" data-testid="button-view-work">
-                Get Started
-              </Button>
-            </Link>
           </div>
         </div>
       </section>
