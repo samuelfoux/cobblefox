@@ -75,10 +75,6 @@ export default function Home() {
           muted 
           playsInline
           preload="auto"
-          onError={(e) => console.error('Video error:', e)}
-          onLoadStart={() => console.log('Video loading started')}
-          onCanPlay={() => console.log('Video can play')}
-          style={{ minHeight: '100vh' }}
         >
           <source src={backgroundVideo} type="video/mp4" />
           Your browser does not support the video tag.
@@ -153,6 +149,9 @@ export default function Home() {
           </section>
         </div>
       </div>
+      
+      {/* Spacing between sections */}
+      <div className="h-16"></div>
       {/* About Section */}
       <div style={{backgroundColor: '#8a00ff'}}>
           <section className="py-20">
