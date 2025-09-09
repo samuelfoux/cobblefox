@@ -91,7 +91,7 @@ export default function Home() {
         </video>
         
         {/* Content overlay */}
-        <div className="relative z-10">
+        <div className="relative z-10 pb-20">
           {/* Services Section Header */}
           <section className="pt-32 pb-16">
               <div className="text-left mb-8 fade-in px-8">
