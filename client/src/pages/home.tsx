@@ -91,7 +91,7 @@ export default function Home() {
         </div>
         
         <div className="service-full-content">
-          <div className="max-w-5xl mx-auto grid lg:grid-cols-2 gap-8 items-center">
+          <div className="max-w-4xl mx-auto">
             <div>
               <div className="w-16 h-16 bg-secondary/10 rounded-xl flex items-center justify-center mb-6">
                 <Store className="h-8 w-8 text-secondary" />
@@ -110,13 +110,6 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-            </div>
-            <div>
-              <img 
-                src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&h=500" 
-                alt="D2C Branding illustration" 
-                className="rounded-xl shadow-xl w-full h-auto"
-              />
             </div>
           </div>
         </div>
@@ -138,7 +131,7 @@ export default function Home() {
         </div>
         
         <div className="service-full-content">
-          <div className="max-w-5xl mx-auto grid lg:grid-cols-2 gap-8 items-center">
+          <div className="max-w-4xl mx-auto">
             <div>
               <div className="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
                 <Building className="h-8 w-8 text-primary" />
@@ -157,13 +150,6 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-            </div>
-            <div>
-              <img 
-                src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&h=500" 
-                alt="B2B Branding illustration" 
-                className="rounded-xl shadow-xl w-full h-auto"
-              />
             </div>
           </div>
         </div>
@@ -185,7 +171,7 @@ export default function Home() {
         </div>
         
         <div className="service-full-content">
-          <div className="max-w-5xl mx-auto grid lg:grid-cols-2 gap-8 items-center">
+          <div className="max-w-4xl mx-auto">
             <div>
               <div className="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
                 <Rocket className="h-8 w-8 text-primary" />
@@ -204,13 +190,6 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-            </div>
-            <div>
-              <img 
-                src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&h=500" 
-                alt="Crowdfunding Campaigns illustration" 
-                className="rounded-xl shadow-xl w-full h-auto"
-              />
             </div>
           </div>
         </div>
