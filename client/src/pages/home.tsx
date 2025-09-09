@@ -6,6 +6,7 @@ import ServiceCard from "@/components/ui/service-card";
 import bulletPoint from "@assets/Cobblefox Charity Portfolio_20250909_140828_0000_1757423361051.png";
 import backgroundVideo from "@assets/Purple_20250909_142024_0001_1757424050674.mp4";
 import aboutBackgroundVideo from "@assets/Purple_20250909_142749_0002_1757424505140.mp4";
+import aboutImage from "@assets/image_1757434572518.png";
 
 export default function Home() {
   const [expandedService, setExpandedService] = useState<number | null>(null);
@@ -237,7 +238,7 @@ export default function Home() {
                 
                 <div className="fade-in stagger-2">
                   <img 
-                    src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                    src={aboutImage} 
                     alt="Marketing agency team working collaboratively on strategy" 
                     className="rounded-2xl shadow-2xl w-full h-auto"
                     data-testid="img-about"
