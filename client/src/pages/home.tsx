@@ -66,7 +66,7 @@ export default function Home() {
       <VideoHero />
       <HeroSection />
       {/* Services Section - with background video */}
-      <div className="relative">
+      <div className="relative min-h-screen bg-gray-900">
         {/* Background video */}
         <video 
           className="absolute inset-0 w-full h-full object-cover z-0 brightness-150"
