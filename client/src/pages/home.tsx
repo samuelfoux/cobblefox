@@ -179,11 +179,7 @@ export default function Home() {
               <div className="grid lg:grid-cols-2 gap-16 items-center">
                 <div className="fade-in">
                   <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-about-title">We believe great marketing is both an art and a science.</h2>
-                  <p className="text-xl text-white/90 mb-8 leading-relaxed" data-testid="text-about-description">
-                    We believe great marketing is both an art and a science. It's why we bring our full creative 
-                    and strategic expertise to every project, making audience insights something tangible and 
-                    crafting campaigns that resonate with consumers and businesses alike.
-                  </p>
+                  <p className="text-xl text-white/90 mb-8 leading-relaxed" data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, making audience insights something tangible and crafting campaigns that resonate with consumers and businesses alike.</p>
                 </div>
                 
                 <div className="fade-in stagger-2">
