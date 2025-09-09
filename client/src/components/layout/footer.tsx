@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Linkedin, Twitter, Instagram, Mail, Phone, MapPin } from "lucide-react";
+import { Linkedin, Instagram, Mail, Phone, MapPin } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -67,13 +67,6 @@ export default function Footer() {
                   data-testid="link-linkedin"
                 >
                   <Linkedin className="h-5 w-5" />
-                </a>
-                <a 
-                  href="#" 
-                  className="text-white/70 hover:text-white transition-colors"
-                  data-testid="link-twitter"
-                >
-                  <Twitter className="h-5 w-5" />
                 </a>
                 <a 
                   href="#" 
