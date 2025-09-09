@@ -47,25 +47,6 @@ export default function Services() {
 
   return (
     <div className="pt-16">
-      {/* Hero Section */}
-      <section className="py-20 hero-gradient">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center fade-in">
-            <h1 className="text-5xl lg:text-6xl font-bold text-foreground mb-6" data-testid="text-services-hero-title">
-              Our <span className="text-primary">Services</span>
-            </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8" data-testid="text-services-hero-description">
-              We stay on the cultural pulse to create work that's one step ahead. Whether it's a brand activation or a strategy that changes the way your audience think and feel about your brand, our integrated methodology will help you lead the conversation.
-            </p>
-            <Link href="/contact">
-              <Button className="bg-primary text-primary-foreground hover:bg-primary/90" data-testid="button-get-started">
-                Get Started Today
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
-
       {/* Services Section - with background video */}
       <div className="relative">
         {/* Background video */}
