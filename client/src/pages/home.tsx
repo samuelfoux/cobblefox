@@ -18,10 +18,10 @@ export default function Home() {
       title: "D2C Branding",
       description: "Direct-to-consumer brand development that creates authentic connections. From visual identity to digital experiences that convert browsers into loyal customers.",
       features: [
-        "Brand identity development",
-        "Digital asset creation",
-        "E-commerce optimisation",
-        "Performance marketing"
+        "Brand Identity Development",
+        "Digital Asset Creation",
+        "E-commerce Optimisation",
+        "Performance Marketing"
       ],
       linkText: "Learn More",
       delay: "stagger-1",
@@ -32,10 +32,10 @@ export default function Home() {
       title: "B2B Branding",
       description: "Strategic brand positioning for business markets. We develop compelling narratives and professional identities that resonate with decision-makers.",
       features: [
-        "Corporate identity systems",
-        "Marketing collateral design",
-        "LinkedIn content strategy",
-        "Thought leadership campaigns"
+        "Corporate Identity Systems",
+        "Marketing Collateral Design",
+        "LinkedIn Content Strategy",
+        "Thought Leadership Campaigns"
       ],
       linkText: "Learn More",
       delay: "stagger-2",
@@ -46,10 +46,10 @@ export default function Home() {
       title: "Crowdfunding Campaigns",
       description: "End-to-end campaign management from strategy and creative development to execution and optimisation. We've helped raise millions for innovative projects.",
       features: [
-        "Campaign strategy & planning",
-        "Video production & storytelling",
-        "Social media activation",
-        "Donor database management"
+        "Campaign Strategy",
+        "Video Production & Storytelling",
+        "Social Media Activation",
+        "Donor Database Management"
       ],
       linkText: "Learn More",
       delay: "stagger-3",
