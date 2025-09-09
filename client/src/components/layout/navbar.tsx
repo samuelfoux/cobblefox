@@ -17,9 +17,9 @@ export default function Navbar() {
   return (
     <nav className="absolute top-0 left-0 right-0 z-50 bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-center h-20 relative">
-          {/* Left Navigation - closer to logo */}
-          <div className="hidden md:flex items-center mr-12">
+        <div className="flex items-center justify-between h-20 relative">
+          {/* Left Navigation */}
+          <div className="hidden md:flex items-center">
             {leftNavigation.map((item) => (
               <Link
                 key={item.name}
@@ -38,8 +38,8 @@ export default function Navbar() {
             ))}
           </div>
           
-          {/* Center Logo */}
-          <div className="flex-shrink-0 flex items-center z-10">
+          {/* Center Logo - Absolutely positioned to be dead center */}
+          <div className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
             <Link href="/" data-testid="link-home">
               <img 
                 src="/cobblefox-logo.png" 
@@ -49,8 +49,8 @@ export default function Navbar() {
             </Link>
           </div>
           
-          {/* Right Navigation - closer to logo */}
-          <div className="hidden md:flex items-center ml-12">
+          {/* Right Navigation */}
+          <div className="hidden md:flex items-center">
             {rightNavigation.map((item) => (
               <Link
                 key={item.name}
