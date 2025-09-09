@@ -4,6 +4,7 @@ import VideoHero from "@/components/ui/video-hero";
 import HeroSection from "@/components/ui/hero-section";
 import ServiceCard from "@/components/ui/service-card";
 import bulletPoint from "@assets/Cobblefox Charity Portfolio_20250909_140828_0000_1757423361051.png";
+import backgroundVideo from "@assets/Purple_20250909_142024_0001_1757424050674.mp4";
 
 export default function Home() {
   const [expandedService, setExpandedService] = useState<number | null>(null);
@@ -63,20 +64,34 @@ export default function Home() {
       <VideoHero />
       
       <HeroSection />
-      {/* Services Section Header */}
-      <section className="py-20 bg-black">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16 fade-in">
-            <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-services-title">
-              Our Services
-            </h2>
-            <p className="text-xl text-white/70 max-w-3xl mx-auto" data-testid="text-services-description">We stay on the cultural pulse to create work that's one step ahead. Whether it's a brand activation or a strategy that changes the way your audience think and feel about you, our integrated methodology will help you lead the conversation.</p>
-          </div>
-        </div>
-      </section>
+      {/* Services Section - with background video */}
+      <div className="relative">
+        {/* Background video */}
+        <video 
+          className="absolute inset-0 w-full h-full object-cover z-0"
+          autoPlay 
+          loop 
+          muted 
+          playsInline
+        >
+          <source src={backgroundVideo} type="video/mp4" />
+        </video>
+        
+        {/* Content overlay */}
+        <div className="relative z-10">
+          {/* Services Section Header */}
+          <section className="py-20 bg-black/50">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-16 fade-in">
+                <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-services-title">
+                  Our Services
+                </h2>
+                <p className="text-xl text-white/70 max-w-3xl mx-auto" data-testid="text-services-description">We stay on the cultural pulse to create work that's one step ahead. Whether it's a brand activation or a strategy that changes the way your audience think and feel about you, our integrated methodology will help you lead the conversation.</p>
+              </div>
+            </div>
+          </section>
 
-      {/* Service 1: D2C Branding */}
-      <section className={`service-section bg-black ${
+              <section className={`service-section bg-black/30 ${
         expandedService === 0 ? 'expanded' : (expandedService !== null ? 'collapsed' : '')
       }`}>
         <div className="service-header" onClick={() => toggleService(0)} data-testid="button-service-1">
@@ -108,8 +123,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Service 2: B2B Branding */}
-      <section className={`service-section bg-black ${
+          {/* Service 2: B2B Branding */}
+          <section className={`service-section bg-black/30 ${
         expandedService === 1 ? 'expanded' : (expandedService !== null ? 'collapsed' : '')
       }`}>
         <div className="service-header" onClick={() => toggleService(1)} data-testid="button-service-2">
@@ -141,8 +156,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Service 3: Crowdfunding Campaigns */}
-      <section className={`service-section bg-black ${
+          {/* Service 3: Crowdfunding Campaigns */}
+          <section className={`service-section bg-black/30 ${
         expandedService === 2 ? 'expanded' : (expandedService !== null ? 'collapsed' : '')
       }`}>
         <div className="service-header" onClick={() => toggleService(2)} data-testid="button-service-3">
@@ -172,7 +187,10 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
+          </section>
+        </div>
+      </div>
+      
       {/* About Section */}
       <section className="py-20 bg-primary">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
