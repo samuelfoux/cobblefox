@@ -81,14 +81,14 @@ export default function Home() {
         {/* Content overlay */}
         <div className="relative z-10">
           {/* Services Section Header */}
-          <section className="pt-20 pb-8">
+          <section className="pt-32 pb-16">
               <div className="text-left mb-8 fade-in px-8">
-                <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-services-title">We stay on the cultural pulse to create work that's one step ahead.</h2>
+                <h2 className="text-4xl lg:text-5xl font-bold text-white mb-10" data-testid="text-services-title">We stay on the cultural pulse to create work that's one step ahead.</h2>
                 <p className="text-xl text-white/70 max-w-3xl" data-testid="text-services-description">Whether it's a brand activation or a strategy that changes the way your audience think and feel about you, our integrated methodology will help you lead the conversation.</p>
               </div>
           </section>
 
-              <section className={`service-section bg-transparent ${
+              <section className={`service-section bg-transparent mb-6 ${
         expandedService === 0 ? 'expanded' : (expandedService !== null ? 'collapsed' : '')
       }`}>
         <div className="service-header" onClick={() => toggleService(0)} data-testid="button-service-1">
@@ -107,7 +107,7 @@ export default function Home() {
       </section>
 
           {/* Service 2: B2B Branding */}
-          <section className={`service-section bg-transparent ${
+          <section className={`service-section bg-transparent mb-6 ${
         expandedService === 1 ? 'expanded' : (expandedService !== null ? 'collapsed' : '')
       }`}>
         <div className="service-header" onClick={() => toggleService(1)} data-testid="button-service-2">
@@ -128,7 +128,7 @@ export default function Home() {
       </section>
 
           {/* Service 3: Crowdfunding Campaigns */}
-          <section className={`service-section bg-transparent ${
+          <section className={`service-section bg-transparent mb-8 ${
         expandedService === 2 ? 'expanded' : (expandedService !== null ? 'collapsed' : '')
       }`}>
         <div className="service-header" onClick={() => toggleService(2)} data-testid="button-service-3">
