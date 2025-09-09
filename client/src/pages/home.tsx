@@ -82,7 +82,6 @@ export default function Home() {
         <div className="service-header" onClick={() => toggleService(0)} data-testid="button-service-1">
           <span className="text-2xl font-bold text-white/40 mr-6">01</span>
           <div className="flex items-center gap-3 flex-1">
-            <Store className="h-4 w-4 text-secondary" />
             <h3 className="text-lg font-semibold text-white">D2C Branding</h3>
           </div>
           <ChevronDown className={`h-5 w-5 text-white/40 transition-transform duration-300 ${
@@ -93,9 +92,6 @@ export default function Home() {
         <div className="service-full-content">
           <div className="max-w-4xl mx-auto">
             <div>
-              <div className="w-16 h-16 bg-secondary/10 rounded-xl flex items-center justify-center mb-6">
-                <Store className="h-8 w-8 text-secondary" />
-              </div>
               <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6" data-testid="text-d2c-branding-title">
                 D2C Branding
               </h2>
@@ -122,7 +118,6 @@ export default function Home() {
         <div className="service-header" onClick={() => toggleService(1)} data-testid="button-service-2">
           <span className="text-2xl font-bold text-white/40 mr-6">02</span>
           <div className="flex items-center gap-3 flex-1">
-            <Building className="h-4 w-4 text-primary" />
             <h3 className="text-lg font-semibold text-white">B2B Branding</h3>
           </div>
           <ChevronDown className={`h-5 w-5 text-white/40 transition-transform duration-300 ${
@@ -133,9 +128,6 @@ export default function Home() {
         <div className="service-full-content">
           <div className="max-w-4xl mx-auto">
             <div>
-              <div className="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
-                <Building className="h-8 w-8 text-primary" />
-              </div>
               <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6" data-testid="text-b2b-branding-title">
                 B2B Branding
               </h2>
@@ -162,7 +154,6 @@ export default function Home() {
         <div className="service-header" onClick={() => toggleService(2)} data-testid="button-service-3">
           <span className="text-2xl font-bold text-white/40 mr-6">03</span>
           <div className="flex items-center gap-3 flex-1">
-            <Rocket className="h-4 w-4 text-primary" />
             <h3 className="text-lg font-semibold text-white">Crowdfunding Campaigns</h3>
           </div>
           <ChevronDown className={`h-5 w-5 text-white/40 transition-transform duration-300 ${
@@ -173,9 +164,6 @@ export default function Home() {
         <div className="service-full-content">
           <div className="max-w-4xl mx-auto">
             <div>
-              <div className="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
-                <Rocket className="h-8 w-8 text-primary" />
-              </div>
               <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6" data-testid="text-crowdfunding-campaigns-title">
                 Crowdfunding Campaigns
               </h2>
