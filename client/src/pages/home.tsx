@@ -151,22 +151,9 @@ export default function Home() {
           </section>
         </div>
       </div>
-      {/* About Section - with background video */}
-      <div className="relative">
-        {/* Background video */}
-        <video 
-          className="absolute inset-0 w-full h-full object-cover z-0"
-          autoPlay 
-          loop 
-          muted 
-          playsInline
-        >
-          <source src={aboutBackgroundVideo} type="video/mp4" />
-        </video>
-        
-        {/* Content overlay */}
-        <div className="relative z-10">
-          <section className="py-20 bg-primary/70">
+      {/* About Section */}
+      <div className="bg-primary">
+          <section className="py-20">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="grid lg:grid-cols-2 gap-16 items-center">
                 <div className="fade-in">
@@ -185,7 +172,6 @@ export default function Home() {
               </div>
             </div>
           </section>
-        </div>
       </div>
     </div>
   );

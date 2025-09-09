@@ -6,19 +6,6 @@ import heroBackgroundVideo from "@assets/Purple_20250909_142749_0002_17574245051
 export default function HeroSection() {
   return (
     <section className="relative min-h-screen flex items-center bg-gradient-to-br from-purple-600 via-purple-700 to-purple-900 overflow-hidden">
-      {/* Video Background */}
-      <video 
-        autoPlay 
-        muted 
-        loop 
-        playsInline
-        className="absolute top-0 left-0 w-full h-full object-cover opacity-60 z-0"
-        data-testid="video-background"
-      >
-        <source src={heroBackgroundVideo} type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
-      <div className="absolute inset-0 bg-purple-900/40 z-0" />
       
       {/* Fox Tail Background Element */}
       <div className="absolute inset-0 z-0 overflow-hidden">
