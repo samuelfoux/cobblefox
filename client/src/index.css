@@ -135,45 +135,50 @@
   .scale-in.animate.stagger-3 { transition-delay: 0.5s; }
   
   .service-section {
-    height: 60px;
-    transition: height 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+    height: 80px;
+    transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     overflow: hidden;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     position: relative;
-    scroll-snap-align: start;
   }
   
   .service-section.expanded {
-    height: 80vh;
+    height: auto;
+    min-height: 500px;
   }
   
   .service-section.collapsed {
-    height: 60px;
+    height: 80px;
   }
   
   .service-header {
-    height: 60px;
+    height: 80px;
     display: flex;
     align-items: center;
-    padding: 0 1.5rem;
+    padding: 0 2rem;
     cursor: pointer;
-    transition: all 0.4s ease;
+    transition: all 0.3s ease;
+    position: relative;
   }
   
   .service-header:hover {
-    background: rgba(255, 255, 255, 0.01);
+    background: rgba(255, 255, 255, 0.03);
+    transform: translateX(8px);
   }
   
   .service-full-content {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(30px);
     transition: opacity 0.4s ease-out 0.2s, transform 0.4s ease-out 0.2s;
-    padding: 1.5rem;
+    padding: 2rem;
+    max-height: 0;
+    overflow: hidden;
   }
   
   .service-section.expanded .service-full-content {
     opacity: 1;
     transform: translateY(0);
+    max-height: 1000px;
   }
   
   .stagger-1 { animation-delay: 0.1s; }

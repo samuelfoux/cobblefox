@@ -1,13 +1,15 @@
+import { useState } from "react";
 import { Rocket, Store, Building } from "lucide-react";
 import VideoHero from "@/components/ui/video-hero";
 import HeroSection from "@/components/ui/hero-section";
 import ServiceCard from "@/components/ui/service-card";
-import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 
 export default function Home() {
-  const service1 = useIntersectionObserver({ threshold: 0.7, triggerOnce: false, rootMargin: '-10% 0px -10% 0px' });
-  const service2 = useIntersectionObserver({ threshold: 0.7, triggerOnce: false, rootMargin: '-10% 0px -10% 0px' });
-  const service3 = useIntersectionObserver({ threshold: 0.7, triggerOnce: false, rootMargin: '-10% 0px -10% 0px' });
+  const [expandedService, setExpandedService] = useState<number | null>(null);
+
+  const toggleService = (serviceIndex: number) => {
+    setExpandedService(expandedService === serviceIndex ? null : serviceIndex);
+  };
   
   const services = [
     {
@@ -74,9 +76,9 @@ export default function Home() {
 
       {/* Service 1: D2C Branding */}
       <section className={`service-section bg-black ${
-        service1.isVisible ? 'expanded' : (service2.isVisible || service3.isVisible ? 'collapsed' : '')
-      }`} ref={service1.ref}>
-        <div className="service-header">
+        expandedService === 0 ? 'expanded' : (expandedService !== null ? 'collapsed' : '')
+      }`}>
+        <div className="service-header" onClick={() => toggleService(0)} data-testid="button-service-1">
           <span className="text-2xl font-bold text-white/40 mr-6">01</span>
           <div className="flex items-center gap-3">
             <Store className="h-4 w-4 text-secondary" />
@@ -118,9 +120,9 @@ export default function Home() {
 
       {/* Service 2: B2B Branding */}
       <section className={`service-section bg-black ${
-        service2.isVisible ? 'expanded' : (service1.isVisible || service3.isVisible ? 'collapsed' : '')
-      }`} ref={service2.ref}>
-        <div className="service-header">
+        expandedService === 1 ? 'expanded' : (expandedService !== null ? 'collapsed' : '')
+      }`}>
+        <div className="service-header" onClick={() => toggleService(1)} data-testid="button-service-2">
           <span className="text-2xl font-bold text-white/40 mr-6">02</span>
           <div className="flex items-center gap-3">
             <Building className="h-4 w-4 text-primary" />
@@ -162,9 +164,9 @@ export default function Home() {
 
       {/* Service 3: Crowdfunding Campaigns */}
       <section className={`service-section bg-black ${
-        service3.isVisible ? 'expanded' : (service1.isVisible || service2.isVisible ? 'collapsed' : '')
-      }`} ref={service3.ref}>
-        <div className="service-header">
+        expandedService === 2 ? 'expanded' : (expandedService !== null ? 'collapsed' : '')
+      }`}>
+        <div className="service-header" onClick={() => toggleService(2)} data-testid="button-service-3">
           <span className="text-2xl font-bold text-white/40 mr-6">03</span>
           <div className="flex items-center gap-3">
             <Rocket className="h-4 w-4 text-primary" />
