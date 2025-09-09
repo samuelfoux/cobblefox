@@ -126,7 +126,7 @@ export default function Home() {
         
         <div className="service-full-content">
           <div className="max-w-4xl mx-auto">
-            <p className="text-2xl text-white/90 mb-4 leading-relaxed" data-testid="text-b2b-branding-description">
+            <p className="text-white/90 mb-4 text-[20px]" data-testid="text-b2b-branding-description">
               Strategic brand positioning for business markets. We develop compelling narratives and professional identities that resonate with decision-makers.
             </p>
           </div>
