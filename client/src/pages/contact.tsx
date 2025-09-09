@@ -244,17 +244,6 @@ export default function Contact() {
                 </div>
                 
 
-                <div className="bg-gradient-to-r from-primary/10 to-secondary/5 p-6 rounded-xl">
-                  <h4 className="font-semibold text-foreground mb-3" data-testid="text-cta-title">
-                    Ready to Start Your Campaign?
-                  </h4>
-                  <p className="text-muted-foreground text-sm mb-4" data-testid="text-cta-description">
-                    Book a free 30-minute strategy session to discuss your goals and how we can help achieve them.
-                  </p>
-                  <Button className="bg-secondary text-secondary-foreground hover:bg-secondary/90" data-testid="button-book-call">
-                    Book Strategy Call
-                  </Button>
-                </div>
               </div>
             </div>
           </div>
