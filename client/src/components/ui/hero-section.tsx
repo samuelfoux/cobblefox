@@ -5,7 +5,7 @@ import heroBackgroundVideo from "@assets/Purple_20250909_142749_0002_17574245051
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center bg-gradient-to-br from-purple-600 via-purple-700 to-purple-900 overflow-hidden">
+    <section className="relative min-h-screen flex items-center overflow-hidden" style={{backgroundColor: '#8a00ff'}}>
       
       {/* Fox Tail Background Element */}
       <div className="absolute inset-0 z-0 overflow-hidden">
