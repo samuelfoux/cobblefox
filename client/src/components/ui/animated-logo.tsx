@@ -4,27 +4,59 @@ import { Link } from "wouter";
 export default function AnimatedLogo() {
   const [scrollY, setScrollY] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
+  const [animationComplete, setAnimationComplete] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
+    let targetScrollY = 0;
+    let isAnimating = false;
+    
+    const handleScroll = (e: Event) => {
       const currentScrollY = window.scrollY;
-      setScrollY(currentScrollY);
+      const heroHeight = window.innerHeight * 1.1;
+      const animationZoneHeight = heroHeight * 0.4;
       
-      // Hide logo when scrolled past the hero section
-      const heroHeight = window.innerHeight * 1.1; // 110vh
+      // Check if we're in animation zone
+      if (currentScrollY > 0 && currentScrollY <= animationZoneHeight && !animationComplete) {
+        // We're in animation zone - control scrolling
+        isAnimating = true;
+        targetScrollY = Math.min(currentScrollY, animationZoneHeight);
+        
+        // Check if animation should be complete
+        const progress = targetScrollY / animationZoneHeight;
+        if (progress >= 0.95) {
+          setAnimationComplete(true);
+          isAnimating = false;
+        } else {
+          // Prevent scrolling past animation zone
+          e.preventDefault();
+          window.scrollTo({ top: targetScrollY, behavior: 'auto' });
+        }
+      } else if (currentScrollY > animationZoneHeight && !animationComplete) {
+        // Trying to scroll past animation - bring back to animation zone
+        e.preventDefault();
+        window.scrollTo({ top: animationZoneHeight * 0.9, behavior: 'auto' });
+        targetScrollY = animationZoneHeight * 0.9;
+      }
+      
+      setScrollY(targetScrollY || currentScrollY);
       setIsVisible(currentScrollY < heroHeight);
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    window.addEventListener("scroll", handleScroll, { passive: false });
+    window.addEventListener("wheel", handleScroll, { passive: false });
+    
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("wheel", handleScroll);
+    };
+  }, [animationComplete]);
 
-  // Calculate animation progress - slower progression for better control
+  // Calculate animation progress with strict control
   const heroHeight = typeof window !== 'undefined' ? window.innerHeight * 1.1 : 1000;
-  const animationZoneHeight = heroHeight * 0.5; // Animation happens over 50% of hero height
+  const animationZoneHeight = heroHeight * 0.4; // Animation zone
   const rawProgress = Math.min(scrollY / animationZoneHeight, 1);
   // Smooth easing function for natural animation
-  const scrollProgress = rawProgress * rawProgress * (3.0 - 2.0 * rawProgress);
+  const scrollProgress = animationComplete ? 1 : rawProgress * rawProgress * (3.0 - 2.0 * rawProgress);
 
   // Calculate transform values
   const startScale = 1;
