@@ -159,9 +159,6 @@ export default function Home() {
           </section>
         </div>
       </div>
-      
-      {/* Spacing between sections */}
-      <div className="h-16"></div>
       {/* About Section */}
       <div style={{backgroundColor: '#8a00ff'}}>
           <section className="py-20">
