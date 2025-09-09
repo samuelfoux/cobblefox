@@ -81,7 +81,7 @@ export default function Home() {
         {/* Content overlay */}
         <div className="relative z-10">
           {/* Services Section Header */}
-          <section className="py-20 bg-black/20">
+          <section className="py-20 bg-black/5">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center mb-16 fade-in">
                 <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-services-title">
@@ -92,7 +92,7 @@ export default function Home() {
             </div>
           </section>
 
-              <section className={`service-section bg-black/10 ${
+              <section className={`service-section bg-transparent ${
         expandedService === 0 ? 'expanded' : (expandedService !== null ? 'collapsed' : '')
       }`}>
         <div className="service-header" onClick={() => toggleService(0)} data-testid="button-service-1">
@@ -125,7 +125,7 @@ export default function Home() {
       </section>
 
           {/* Service 2: B2B Branding */}
-          <section className={`service-section bg-black/10 ${
+          <section className={`service-section bg-transparent ${
         expandedService === 1 ? 'expanded' : (expandedService !== null ? 'collapsed' : '')
       }`}>
         <div className="service-header" onClick={() => toggleService(1)} data-testid="button-service-2">
@@ -158,7 +158,7 @@ export default function Home() {
       </section>
 
           {/* Service 3: Crowdfunding Campaigns */}
-          <section className={`service-section bg-black/10 ${
+          <section className={`service-section bg-transparent ${
         expandedService === 2 ? 'expanded' : (expandedService !== null ? 'collapsed' : '')
       }`}>
         <div className="service-header" onClick={() => toggleService(2)} data-testid="button-service-3">
