@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-const backgroundVideo = "/Purple_20250909_142024_0001_1757424050674.mp4";
+const backgroundVideo = "/cultural-pulse-video.mp4";
 import bulletPoint from "@assets/Cobblefox Charity Portfolio_20250909_140828_0000_1757423361051.png";
 
 export default function Services() {

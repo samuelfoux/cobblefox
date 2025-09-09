@@ -4,7 +4,7 @@ import VideoHero from "@/components/ui/video-hero";
 import HeroSection from "@/components/ui/hero-section";
 import ServiceCard from "@/components/ui/service-card";
 import bulletPoint from "@assets/Cobblefox Charity Portfolio_20250909_140828_0000_1757423361051.png";
-const backgroundVideo = "/Purple_20250909_142024_0001_1757424050674.mp4";
+const backgroundVideo = "/cultural-pulse-video.mp4";
 import aboutImage from "@assets/worker_1757434655097.png";
 
 export default function Home() {
