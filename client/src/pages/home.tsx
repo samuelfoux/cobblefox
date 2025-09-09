@@ -81,8 +81,8 @@ export default function Home() {
         {/* Content overlay */}
         <div className="relative z-10">
           {/* Services Section Header */}
-          <section className="py-20">
-              <div className="text-left mb-16 fade-in px-8">
+          <section className="pt-20 pb-8">
+              <div className="text-left mb-8 fade-in px-8">
                 <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-services-title">We stay on the cultural pulse to create work that's one step ahead.</h2>
                 <p className="text-xl text-white/70 max-w-3xl" data-testid="text-services-description">Whether it's a brand activation or a strategy that changes the way your audience think and feel about you, our integrated methodology will help you lead the conversation.</p>
               </div>
