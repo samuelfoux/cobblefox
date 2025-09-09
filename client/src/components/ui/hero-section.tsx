@@ -22,7 +22,7 @@ export default function HeroSection() {
       
       {/* Fox Tail Background Element */}
       <div className="absolute inset-0 z-0 overflow-hidden">
-        <div className="absolute right-0 bottom-0 translate-y-1/2 opacity-25">
+        <div className="absolute right-0 bottom-0 translate-y-1/4 opacity-25">
           <img 
             src="/fox-tail.png" 
             alt="" 
