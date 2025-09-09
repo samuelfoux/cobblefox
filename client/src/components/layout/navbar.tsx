@@ -17,7 +17,7 @@ export default function Navbar() {
   return (
     <nav className="absolute top-0 left-0 right-0 z-50 bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-center h-16 relative">
+        <div className="flex items-center justify-center h-20 relative">
           {/* Left Navigation - closer to logo */}
           <div className="hidden md:flex items-center mr-12">
             {leftNavigation.map((item) => (
@@ -27,7 +27,7 @@ export default function Navbar() {
                 data-testid={`link-${item.name.toLowerCase()}`}
                 data-active={location === item.href}
                 className={cn(
-                  "text-sm font-medium transition-all duration-300 px-3 py-2 relative nav-link",
+                  "text-base font-medium transition-all duration-300 px-4 py-2 relative nav-link",
                   location === item.href
                     ? "text-white"
                     : "text-white/90 hover:text-white"
@@ -44,7 +44,7 @@ export default function Navbar() {
               <img 
                 src="/cobblefox-logo.png" 
                 alt="Cobblefox" 
-                className="h-6 sm:h-8 w-auto filter brightness-110"
+                className="h-8 sm:h-10 w-auto filter brightness-110"
               />
             </Link>
           </div>
@@ -68,7 +68,7 @@ export default function Navbar() {
               </Link>
             ))}
             <Link href="/contact" data-testid="link-contact">
-              <Button className="bg-secondary text-secondary-foreground hover:bg-secondary/90">
+              <Button className="bg-secondary text-secondary-foreground hover:bg-secondary/90 px-6 py-2 text-base font-medium">
                 Contact
               </Button>
             </Link>
@@ -101,7 +101,7 @@ export default function Navbar() {
                   href={item.href}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={cn(
-                    "block px-3 py-2 text-base font-medium transition-all duration-300 relative nav-link",
+                    "block px-3 py-2 text-lg font-medium transition-all duration-300 relative nav-link",
                     location === item.href
                       ? "text-white"
                       : "text-white/90 hover:text-white"
@@ -111,7 +111,7 @@ export default function Navbar() {
                 </Link>
               ))}
               <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)}>
-                <Button className="w-full mt-2 bg-secondary text-secondary-foreground hover:bg-secondary/90">
+                <Button className="w-full mt-2 bg-secondary text-secondary-foreground hover:bg-secondary/90 py-3 text-base font-medium">
                   Contact
                 </Button>
               </Link>
