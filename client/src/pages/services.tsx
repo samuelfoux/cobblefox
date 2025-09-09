@@ -47,8 +47,30 @@ export default function Services() {
 
   return (
     <div className="pt-16">
-      {/* Services Section - with purple background */}
-      <div className="relative overflow-hidden" style={{ minHeight: '100vh', backgroundColor: '#8a00ff' }}>
+      {/* Services Section - with background video */}
+      <div className="relative overflow-hidden" style={{ minHeight: '100vh', backgroundColor: '#1a1a1a' }}>
+        {/* Background video */}
+        <video 
+          autoPlay 
+          loop 
+          muted 
+          playsInline
+          preload="auto"
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100vw',
+            height: '100vh',
+            objectFit: 'cover',
+            zIndex: 0,
+            filter: 'brightness(1.5) contrast(1.1)',
+            transform: 'scale(1.02)'
+          }}
+        >
+          <source src={backgroundVideo} type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
         
         {/* Content overlay */}
         <div className="relative z-10 pb-20">
