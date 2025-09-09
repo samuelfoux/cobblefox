@@ -8,7 +8,7 @@ export default function Footer() {
       <section className="relative bg-black overflow-hidden py-20">
         {/* Fox Tail Background */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute right-8 bottom-0 translate-y-1/4">
+          <div className="absolute right-8 bottom-0">
             <img 
               src="/fox-tail.png" 
               alt="" 
