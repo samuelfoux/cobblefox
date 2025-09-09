@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
 export default function Navbar() {
@@ -70,14 +69,11 @@ export default function Navbar() {
                 {item.name}
               </Link>
             ))}
-            <div className="flex items-center gap-3">
-              <ThemeToggle />
-              <Link href="/contact" data-testid="link-contact">
-                <Button className="bg-secondary text-secondary-foreground hover:bg-secondary/90">
-                  Contact
-                </Button>
-              </Link>
-            </div>
+            <Link href="/contact" data-testid="link-contact">
+              <Button className="bg-secondary text-secondary-foreground hover:bg-secondary/90">
+                Contact
+              </Button>
+            </Link>
           </div>
           
           {/* Mobile menu button positioned on the right */}
@@ -116,14 +112,11 @@ export default function Navbar() {
                   {item.name}
                 </Link>
               ))}
-              <div className="flex items-center gap-2 mt-2">
-                <ThemeToggle />
-                <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)} className="flex-1">
-                  <Button className="w-full bg-secondary text-secondary-foreground hover:bg-secondary/90">
-                    Contact
-                  </Button>
-                </Link>
-              </div>
+              <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)}>
+                <Button className="w-full mt-2 bg-secondary text-secondary-foreground hover:bg-secondary/90">
+                  Contact
+                </Button>
+              </Link>
             </div>
           </div>
         )}
