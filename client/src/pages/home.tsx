@@ -142,9 +142,7 @@ export default function Home() {
         </div>
         
         <div className="service-full-content">
-          <p className="text-white/90 mb-4 text-[20px] text-left" data-testid="text-crowdfunding-campaigns-description">
-            End-to-end campaign management from strategy and creative development to execution and optimisation. We've helped raise millions for innovative projects.
-          </p>
+          <p className="text-white/90 mb-4 text-[20px] text-left" data-testid="text-crowdfunding-campaigns-description">From strategy to execution, we build campaigns that defy the expected, make an impact with the right audience, and inspire people to join your cause.</p>
         </div>
           </section>
         </div>
