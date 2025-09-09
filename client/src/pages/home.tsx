@@ -65,8 +65,30 @@ export default function Home() {
     <div className="-mt-16">
       <VideoHero />
       <HeroSection />
-      {/* Services Section - with purple background */}
+      {/* Services Section - with background video */}
       <div className="relative overflow-hidden" style={{ minHeight: '100vh', backgroundColor: '#8a00ff' }}>
+        {/* Background video */}
+        <video 
+          autoPlay 
+          loop 
+          muted 
+          playsInline
+          preload="auto"
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100vw',
+            height: '100vh',
+            objectFit: 'cover',
+            zIndex: 0,
+            filter: 'brightness(1.5) contrast(1.1)',
+            transform: 'scale(1.02)'
+          }}
+        >
+          <source src={backgroundVideo} type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
         
         {/* Content overlay */}
         <div className="relative z-10">
