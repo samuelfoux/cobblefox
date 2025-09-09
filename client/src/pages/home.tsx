@@ -186,20 +186,6 @@ export default function Home() {
                     and strategic expertise to every project, making audience insights something tangible and 
                     crafting campaigns that resonate with consumers and businesses alike.
                   </p>
-                  <div className="grid grid-cols-3 gap-6">
-                    <div className="text-center">
-                      <div className="text-3xl font-bold text-white mb-2" data-testid="text-stat-campaigns">50+</div>
-                      <div className="text-sm text-white/70">Campaigns Launched</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-3xl font-bold text-white mb-2" data-testid="text-stat-funds">£2M+</div>
-                      <div className="text-sm text-white/70">Funds Raised</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-3xl font-bold text-white mb-2" data-testid="text-stat-satisfaction">98%</div>
-                      <div className="text-sm text-white/70">Client Satisfaction</div>
-                    </div>
-                  </div>
                 </div>
                 
                 <div className="fade-in stagger-2">
