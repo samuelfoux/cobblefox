@@ -82,7 +82,7 @@ export default function Home() {
         <div className="relative z-10">
           {/* Services Section Header */}
           <section className="py-20">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-7xl mx-auto pl-2 pr-4 sm:pl-3 sm:pr-6 lg:pl-4 lg:pr-8">
               <div className="text-left mb-16 fade-in">
                 <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-services-title">We stay on the cultural pulse to create work that's one step ahead.</h2>
                 <p className="text-xl text-white/70 max-w-3xl" data-testid="text-services-description">Whether it's a brand activation or a strategy that changes the way your audience think and feel about you, our integrated methodology will help you lead the conversation.</p>
