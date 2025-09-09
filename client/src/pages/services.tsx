@@ -152,15 +152,15 @@ export default function Services() {
       </div>
 
       {/* CTA Section */}
-      <section className="py-20 bg-primary/5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in">
-          <h2 className="text-4xl font-bold text-foreground mb-6" data-testid="text-cta-title">
+      <section className="py-20" style={{backgroundColor: '#8a00ff'}}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left fade-in">
+          <h2 className="text-4xl font-bold text-white mb-6" data-testid="text-cta-title">
             Ready to Get Started?
           </h2>
-          <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto" data-testid="text-cta-description">
-            Let's discuss your project and explore how our specialized expertise can help you achieve your goals.
+          <p className="text-xl text-white/90 mb-8 max-w-2xl" data-testid="text-cta-description">
+            Let's discuss your project and explore how our expertise can help you achieve your goals.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-4 justify-start">
             <Link href="/contact">
               <Button className="bg-primary text-primary-foreground hover:bg-primary/90" data-testid="button-start-project">
                 Start Your Project
