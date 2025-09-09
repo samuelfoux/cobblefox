@@ -91,7 +91,7 @@ export default function Services() {
         <div className="service-header" onClick={() => toggleService(0)} data-testid="button-service-1">
           <span className="text-2xl font-bold text-white/40 mr-6">01</span>
           <div className="flex items-center gap-3 flex-1">
-            <h3 className="text-lg font-semibold text-white">D2C Branding</h3>
+            <h3 className="text-lg font-semibold text-white">Brand Champions</h3>
           </div>
           <ChevronDown className={`h-5 w-5 text-white/40 transition-transform duration-300 ${
             expandedService === 0 ? 'rotate-180' : ''
@@ -99,7 +99,7 @@ export default function Services() {
         </div>
         
         <div className="service-full-content">
-          <p className="text-white/90 mb-4 text-[20px] text-left" data-testid="text-d2c-branding-description">{services[0].description}</p>
+          <p className="text-white/90 mb-4 text-[20px] text-left" data-testid="text-d2c-branding-description">Brand development that creates authentic connections. From building lasting identity to developing performance strategy that raise brand equity and make your brand unforgettable.</p>
         </div>
       </section>
           </div>
@@ -112,7 +112,7 @@ export default function Services() {
         <div className="service-header" onClick={() => toggleService(1)} data-testid="button-service-2">
           <span className="text-2xl font-bold text-white/40 mr-6">02</span>
           <div className="flex items-center gap-3 flex-1">
-            <h3 className="text-lg font-semibold text-white">B2B Branding</h3>
+            <h3 className="text-lg font-semibold text-white">Commercially Minded</h3>
           </div>
           <ChevronDown className={`h-5 w-5 text-white/40 transition-transform duration-300 ${
             expandedService === 1 ? 'rotate-180' : ''
@@ -121,7 +121,7 @@ export default function Services() {
         
         <div className="service-full-content">
           <p className="text-white/90 mb-4 text-[20px] text-left" data-testid="text-b2b-branding-description">
-            {services[1].description}
+            Strategic brand positioning for business markets. We develop compelling narratives and professional identities that resonate with decision-makers.
           </p>
         </div>
       </section>
@@ -135,7 +135,7 @@ export default function Services() {
         <div className="service-header" onClick={() => toggleService(2)} data-testid="button-service-3">
           <span className="text-2xl font-bold text-white/40 mr-6">03</span>
           <div className="flex items-center gap-3 flex-1">
-            <h3 className="text-lg font-semibold text-white">Crowdfunding Campaigns</h3>
+            <h3 className="text-lg font-semibold text-white">A Charitable Heart</h3>
           </div>
           <ChevronDown className={`h-5 w-5 text-white/40 transition-transform duration-300 ${
             expandedService === 2 ? 'rotate-180' : ''
@@ -143,7 +143,7 @@ export default function Services() {
         </div>
         
         <div className="service-full-content">
-          <p className="text-white/90 mb-4 text-[20px] text-left" data-testid="text-crowdfunding-campaigns-description">{services[2].description}</p>
+          <p className="text-white/90 mb-4 text-[20px] text-left" data-testid="text-crowdfunding-campaigns-description">From strategy to execution, we build campaigns that defy the expected, make an impact with the right audience, and inspire people to join your cause.</p>
         </div>
           </section>
           </div>
