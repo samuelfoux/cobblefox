@@ -29,11 +29,11 @@ export default function Home() {
           const scrollProgress = Math.max(0, Math.min(1, -containerRect.top / (containerRect.height - window.innerHeight)));
           
           // Determine which service should be expanded based on scroll progress with smoother transitions
-          if (scrollProgress < 0.2) {
+          if (scrollProgress < 0.3) {
             setExpandedService(0);
-          } else if (scrollProgress < 0.4) {
-            setExpandedService(1);
           } else if (scrollProgress < 0.6) {
+            setExpandedService(1);
+          } else if (scrollProgress < 0.9) {
             setExpandedService(2);
           } else {
             setExpandedService(null);
