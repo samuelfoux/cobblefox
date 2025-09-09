@@ -102,11 +102,9 @@ export default function Home() {
         </div>
         
         <div className="service-full-content">
-          <div className="max-w-4xl mx-auto">
-            <p className="text-white/90 mb-4 text-[20px]" data-testid="text-d2c-branding-description">
-              Direct-to-consumer brand development that creates authentic connections. From visual identity to digital experiences that convert browsers into loyal customers.
-            </p>
-          </div>
+          <p className="text-white/90 mb-4 text-[20px] text-left" data-testid="text-d2c-branding-description">
+            Direct-to-consumer brand development that creates authentic connections. From visual identity to digital experiences that convert browsers into loyal customers.
+          </p>
         </div>
       </section>
 
@@ -125,11 +123,9 @@ export default function Home() {
         </div>
         
         <div className="service-full-content">
-          <div className="max-w-4xl mx-auto">
-            <p className="text-white/90 mb-4 text-[20px]" data-testid="text-b2b-branding-description">
-              Strategic brand positioning for business markets. We develop compelling narratives and professional identities that resonate with decision-makers.
-            </p>
-          </div>
+          <p className="text-white/90 mb-4 text-[20px] text-left" data-testid="text-b2b-branding-description">
+            Strategic brand positioning for business markets. We develop compelling narratives and professional identities that resonate with decision-makers.
+          </p>
         </div>
       </section>
 
@@ -148,11 +144,9 @@ export default function Home() {
         </div>
         
         <div className="service-full-content">
-          <div className="max-w-4xl mx-auto">
-            <p className="text-white/90 mb-4 text-[20px]" data-testid="text-crowdfunding-campaigns-description">
-              End-to-end campaign management from strategy and creative development to execution and optimisation. We've helped raise millions for innovative projects.
-            </p>
-          </div>
+          <p className="text-white/90 mb-4 text-[20px] text-left" data-testid="text-crowdfunding-campaigns-description">
+            End-to-end campaign management from strategy and creative development to execution and optimisation. We've helped raise millions for innovative projects.
+          </p>
         </div>
           </section>
         </div>
