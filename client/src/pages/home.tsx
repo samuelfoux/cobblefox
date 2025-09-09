@@ -118,7 +118,7 @@ export default function Home() {
 
       {/* Service 2: B2B Branding */}
       <section className={`service-section bg-black ${
-        service2.isVisible ? 'expanded' : (service3.isVisible ? 'collapsed' : '')
+        service2.isVisible ? 'expanded' : (service1.isVisible || service3.isVisible ? 'collapsed' : '')
       }`} ref={service2.ref}>
         <div className="service-header">
           <span className="text-2xl font-bold text-white/40 mr-6">02</span>
@@ -161,7 +161,9 @@ export default function Home() {
       </section>
 
       {/* Service 3: Crowdfunding Campaigns */}
-      <section className={`service-section bg-black ${service3.isVisible ? 'expanded' : ''}`} ref={service3.ref}>
+      <section className={`service-section bg-black ${
+        service3.isVisible ? 'expanded' : (service1.isVisible || service2.isVisible ? 'collapsed' : '')
+      }`} ref={service3.ref}>
         <div className="service-header">
           <span className="text-2xl font-bold text-white/40 mr-6">03</span>
           <div className="flex items-center gap-3">

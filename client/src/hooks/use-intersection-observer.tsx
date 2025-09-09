@@ -27,8 +27,8 @@ export function useIntersectionObserver(
             setHasIntersected(true);
           }
         } else {
-          // Add a longer delay before setting to false to reduce auto-scroll behavior
-          setTimeout(() => setIsIntersecting(false), 500);
+          // Add a brief delay before setting to false to reduce auto-scroll behavior
+          setTimeout(() => setIsIntersecting(false), 100);
         }
       },
       { threshold, rootMargin }
