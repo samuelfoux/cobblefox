@@ -22,7 +22,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       try {
         await sendContactEmail(validatedData);
         console.log("Email sent successfully!");
-      } catch (emailError) {
+      } catch (emailError: any) {
         console.log("Email sending failed, but form submission recorded:", emailError.message);
         // Form submission still succeeds even if email fails
       }
