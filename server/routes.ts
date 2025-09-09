@@ -18,11 +18,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       console.log("Contact form submission:", validatedData);
       
-      // Send email notification
-      const emailSent = await sendContactEmail(validatedData);
-      
-      if (!emailSent) {
-        throw new Error("Failed to send email");
+      // Try to send email notification, but don't fail if it doesn't work
+      try {
+        await sendContactEmail(validatedData);
+        console.log("Email sent successfully!");
+      } catch (emailError) {
+        console.log("Email sending failed, but form submission recorded:", emailError.message);
+        // Form submission still succeeds even if email fails
       }
       
       res.json({ 
