@@ -19,7 +19,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-center h-20 relative">
           {/* Left Navigation - positioned near center */}
-          <div className="hidden md:flex items-center absolute left-1/2 top-1/2 transform -translate-x-full -translate-y-1/2" style={{ marginLeft: '-120px' }}>
+          <div className="hidden md:flex items-center absolute left-1/2 top-1/2 transform -translate-x-full -translate-y-1/2" style={{ marginLeft: '-200px' }}>
             {leftNavigation.map((item) => (
               <Link
                 key={item.name}
@@ -50,7 +50,7 @@ export default function Navbar() {
           </div>
           
           {/* Right Navigation - positioned near center */}
-          <div className="hidden md:flex items-center absolute left-1/2 top-1/2 transform -translate-y-1/2" style={{ marginLeft: '120px' }}>
+          <div className="hidden md:flex items-center absolute left-1/2 top-1/2 transform -translate-y-1/2" style={{ marginLeft: '200px' }}>
             {rightNavigation.map((item) => (
               <Link
                 key={item.name}
