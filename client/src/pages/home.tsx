@@ -101,14 +101,14 @@ export default function Home() {
               <p className="text-lg text-white/80 mb-8 leading-relaxed" data-testid="text-d2c-branding-description">
                 Direct-to-consumer brand development that creates authentic connections. From visual identity to digital experiences that convert browsers into loyal customers.
               </p>
-              <div className="grid md:grid-cols-2 gap-4">
+              <ul className="grid md:grid-cols-2 gap-4">
                 {services[0].features.map((feature, index) => (
-                  <div key={index} className="flex items-center gap-3 text-white/70 text-sm">
-                    <div className="w-1.5 h-1.5 rounded-full bg-secondary" />
+                  <li key={index} className="flex items-center gap-3 text-white/70 text-sm">
+                    <span className="text-secondary">•</span>
                     <span>{feature}</span>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
             <div>
               <img 
@@ -148,14 +148,14 @@ export default function Home() {
               <p className="text-lg text-white/80 mb-8 leading-relaxed" data-testid="text-b2b-branding-description">
                 Strategic brand positioning for business markets. We develop compelling narratives and professional identities that resonate with decision-makers.
               </p>
-              <div className="grid md:grid-cols-2 gap-4">
+              <ul className="grid md:grid-cols-2 gap-4">
                 {services[1].features.map((feature, index) => (
-                  <div key={index} className="flex items-center gap-3 text-white/70 text-sm">
-                    <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+                  <li key={index} className="flex items-center gap-3 text-white/70 text-sm">
+                    <span className="text-primary">•</span>
                     <span>{feature}</span>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
             <div>
               <img 
@@ -195,14 +195,14 @@ export default function Home() {
               <p className="text-lg text-white/80 mb-8 leading-relaxed" data-testid="text-crowdfunding-campaigns-description">
                 End-to-end campaign management from strategy and creative development to execution and optimisation. We've helped raise millions for innovative projects.
               </p>
-              <div className="grid md:grid-cols-2 gap-4">
+              <ul className="grid md:grid-cols-2 gap-4">
                 {services[2].features.map((feature, index) => (
-                  <div key={index} className="flex items-center gap-3 text-white/70 text-sm">
-                    <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+                  <li key={index} className="flex items-center gap-3 text-white/70 text-sm">
+                    <span className="text-primary">•</span>
                     <span>{feature}</span>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
             <div>
               <img 
