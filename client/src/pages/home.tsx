@@ -215,9 +215,9 @@ export default function Home() {
                     About Cobblefox
                   </h2>
                   <p className="text-xl text-white/90 mb-8 leading-relaxed" data-testid="text-about-description">
-                    We're a specialised marketing agency that believes in the power of focused expertise. 
-                    Rather than trying to be everything to everyone, we've honed our skills in three critical areas 
-                    that drive real business growth.
+                    We believe great marketing is both an art and a science. It's why we bring our full creative 
+                    and strategic expertise to every project, making audience insights something tangible and 
+                    crafting campaigns that resonate with consumers and businesses alike.
                   </p>
                   <div className="grid grid-cols-3 gap-6">
                     <div className="text-center">
