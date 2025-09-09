@@ -18,7 +18,7 @@ export async function sendContactEmail(formData: ContactFormData): Promise<boole
   try {
     await mailService.send({
       to: 'sfoux@cobblefox.co.uk',
-      from: 'noreply@cobblefox.co.uk', // This should be a verified sender in SendGrid
+      from: 'sfoux@cobblefox.co.uk', // Must be verified in SendGrid
       subject: `New Contact Form Submission from ${formData.firstName} ${formData.lastName}`,
       html: `
         <h2>New Contact Form Submission</h2>
