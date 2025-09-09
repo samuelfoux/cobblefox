@@ -5,6 +5,7 @@ import HeroSection from "@/components/ui/hero-section";
 import ServiceCard from "@/components/ui/service-card";
 import bulletPoint from "@assets/Cobblefox Charity Portfolio_20250909_140828_0000_1757423361051.png";
 import backgroundVideo from "@assets/Purple_20250909_142024_0001_1757424050674.mp4";
+import aboutBackgroundVideo from "@assets/Purple_20250909_142749_0002_1757424505140.mp4";
 
 export default function Home() {
   const [expandedService, setExpandedService] = useState<number | null>(null);
@@ -191,46 +192,62 @@ export default function Home() {
         </div>
       </div>
       
-      {/* About Section */}
-      <section className="py-20 bg-primary">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className="fade-in">
-              <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-about-title">
-                About Cobblefox
-              </h2>
-              <p className="text-xl text-white/90 mb-8 leading-relaxed" data-testid="text-about-description">
-                We're a specialised marketing agency that believes in the power of focused expertise. 
-                Rather than trying to be everything to everyone, we've honed our skills in three critical areas 
-                that drive real business growth.
-              </p>
-              <div className="grid grid-cols-3 gap-6">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-white mb-2" data-testid="text-stat-campaigns">50+</div>
-                  <div className="text-sm text-white/70">Campaigns Launched</div>
+      {/* About Section - with background video */}
+      <div className="relative">
+        {/* Background video */}
+        <video 
+          className="absolute inset-0 w-full h-full object-cover z-0"
+          autoPlay 
+          loop 
+          muted 
+          playsInline
+        >
+          <source src={aboutBackgroundVideo} type="video/mp4" />
+        </video>
+        
+        {/* Content overlay */}
+        <div className="relative z-10">
+          <section className="py-20 bg-primary/70">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="grid lg:grid-cols-2 gap-16 items-center">
+                <div className="fade-in">
+                  <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-about-title">
+                    About Cobblefox
+                  </h2>
+                  <p className="text-xl text-white/90 mb-8 leading-relaxed" data-testid="text-about-description">
+                    We're a specialised marketing agency that believes in the power of focused expertise. 
+                    Rather than trying to be everything to everyone, we've honed our skills in three critical areas 
+                    that drive real business growth.
+                  </p>
+                  <div className="grid grid-cols-3 gap-6">
+                    <div className="text-center">
+                      <div className="text-3xl font-bold text-white mb-2" data-testid="text-stat-campaigns">50+</div>
+                      <div className="text-sm text-white/70">Campaigns Launched</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-3xl font-bold text-white mb-2" data-testid="text-stat-funds">£2M+</div>
+                      <div className="text-sm text-white/70">Funds Raised</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-3xl font-bold text-white mb-2" data-testid="text-stat-satisfaction">98%</div>
+                      <div className="text-sm text-white/70">Client Satisfaction</div>
+                    </div>
+                  </div>
                 </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-white mb-2" data-testid="text-stat-funds">£2M+</div>
-                  <div className="text-sm text-white/70">Funds Raised</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-white mb-2" data-testid="text-stat-satisfaction">98%</div>
-                  <div className="text-sm text-white/70">Client Satisfaction</div>
+                
+                <div className="fade-in stagger-2">
+                  <img 
+                    src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                    alt="Marketing agency team working collaboratively on strategy" 
+                    className="rounded-2xl shadow-2xl w-full h-auto"
+                    data-testid="img-about"
+                  />
                 </div>
               </div>
             </div>
-            
-            <div className="fade-in stagger-2">
-              <img 
-                src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
-                alt="Marketing agency team working collaboratively on strategy" 
-                className="rounded-2xl shadow-2xl w-full h-auto"
-                data-testid="img-about"
-              />
-            </div>
-          </div>
+          </section>
         </div>
-      </section>
+      </div>
     </div>
   );
 }
