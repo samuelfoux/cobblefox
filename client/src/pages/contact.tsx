@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 
@@ -16,8 +15,7 @@ const contactSchema = z.object({
   firstName: z.string().min(1, "First name is required"),
   lastName: z.string().min(1, "Last name is required"),
   email: z.string().email("Please enter a valid email address"),
-  serviceInterest: z.string().min(1, "Please select a service"),
-  projectDetails: z.string().min(10, "Please provide more details about your project")
+  note: z.string().min(1, "Please leave us a note")
 });
 
 type ContactFormData = z.infer<typeof contactSchema>;
@@ -32,8 +30,7 @@ export default function Contact() {
       firstName: "",
       lastName: "",
       email: "",
-      serviceInterest: "",
-      projectDetails: ""
+      note: ""
     }
   });
 
@@ -61,13 +58,6 @@ export default function Contact() {
     submitContactForm.mutate(data);
   };
 
-  const services = [
-    { value: "crowdfunding", label: "Crowdfunding Campaign" },
-    { value: "d2c", label: "D2C Branding" },
-    { value: "b2b", label: "B2B Branding" },
-    { value: "multiple", label: "Multiple Services" },
-    { value: "other", label: "Other" }
-  ];
 
   const helpItems = [
     "Crowdfunding Campaign Strategy & Execution",
@@ -116,7 +106,7 @@ export default function Contact() {
                               <FormLabel>First Name</FormLabel>
                               <FormControl>
                                 <Input 
-                                  placeholder="John" 
+                                  placeholder="" 
                                   {...field} 
                                   data-testid="input-firstName"
                                 />
@@ -133,7 +123,7 @@ export default function Contact() {
                               <FormLabel>Last Name</FormLabel>
                               <FormControl>
                                 <Input 
-                                  placeholder="Doe" 
+                                  placeholder="" 
                                   {...field} 
                                   data-testid="input-lastName"
                                 />
@@ -153,7 +143,7 @@ export default function Contact() {
                             <FormControl>
                               <Input 
                                 type="email" 
-                                placeholder="john@company.com" 
+                                placeholder="" 
                                 {...field} 
                                 data-testid="input-email"
                               />
@@ -165,41 +155,16 @@ export default function Contact() {
                       
                       <FormField
                         control={form.control}
-                        name="serviceInterest"
+                        name="note"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Service Interest</FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value}>
-                              <FormControl>
-                                <SelectTrigger data-testid="select-serviceInterest">
-                                  <SelectValue placeholder="Select a service" />
-                                </SelectTrigger>
-                              </FormControl>
-                              <SelectContent>
-                                {services.map((service) => (
-                                  <SelectItem key={service.value} value={service.value}>
-                                    {service.label}
-                                  </SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      
-                      <FormField
-                        control={form.control}
-                        name="projectDetails"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Project Details</FormLabel>
+                            <FormLabel>Leave us a Note</FormLabel>
                             <FormControl>
                               <Textarea 
                                 rows={4} 
-                                placeholder="Tell us about your project goals, timeline, and any specific requirements..." 
+                                placeholder="" 
                                 {...field} 
-                                data-testid="textarea-projectDetails"
+                                data-testid="textarea-note"
                               />
                             </FormControl>
                             <FormMessage />
