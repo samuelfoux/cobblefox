@@ -18,21 +18,30 @@ export default function Home() {
   };
 
   useEffect(() => {
+    let ticking = false;
+    
     const handleScroll = () => {
-      if (!servicesContainerRef.current) return;
-      
-      const containerRect = servicesContainerRef.current.getBoundingClientRect();
-      const scrollProgress = Math.max(0, Math.min(1, -containerRect.top / (containerRect.height - window.innerHeight)));
-      
-      // Determine which service should be expanded based on scroll progress
-      if (scrollProgress < 0.25) {
-        setExpandedService(0);
-      } else if (scrollProgress < 0.5) {
-        setExpandedService(1);
-      } else if (scrollProgress < 0.75) {
-        setExpandedService(2);
-      } else {
-        setExpandedService(null);
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          if (!servicesContainerRef.current) return;
+          
+          const containerRect = servicesContainerRef.current.getBoundingClientRect();
+          const scrollProgress = Math.max(0, Math.min(1, -containerRect.top / (containerRect.height - window.innerHeight)));
+          
+          // Determine which service should be expanded based on scroll progress with smoother transitions
+          if (scrollProgress < 0.2) {
+            setExpandedService(0);
+          } else if (scrollProgress < 0.4) {
+            setExpandedService(1);
+          } else if (scrollProgress < 0.6) {
+            setExpandedService(2);
+          } else {
+            setExpandedService(null);
+          }
+          
+          ticking = false;
+        });
+        ticking = true;
       }
     };
 
@@ -40,7 +49,7 @@ export default function Home() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            window.addEventListener('scroll', handleScroll);
+            window.addEventListener('scroll', handleScroll, { passive: true });
             handleScroll(); // Initial call to set state
           } else {
             window.removeEventListener('scroll', handleScroll);
