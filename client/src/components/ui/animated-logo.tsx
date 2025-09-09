@@ -19,20 +19,22 @@ export default function AnimatedLogo() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Calculate animation progress (0 to 1)
+  // Calculate animation progress (0 to 1) with easing
   const heroHeight = typeof window !== 'undefined' ? window.innerHeight * 1.1 : 1000;
-  const scrollProgress = Math.min(scrollY / (heroHeight * 0.8), 1);
+  const rawProgress = Math.min(scrollY / (heroHeight * 0.7), 1);
+  // Smooth easing function for natural animation
+  const scrollProgress = rawProgress * rawProgress * (3.0 - 2.0 * rawProgress);
 
   // Calculate transform values
   const startScale = 1;
-  const endScale = 0.15; // Small navbar size
+  const endScale = 0.12; // Perfect navbar size to match original
   const scale = startScale - (startScale - endScale) * scrollProgress;
 
-  // Position calculations
+  // Position calculations - refined for precise navbar positioning
   const startX = 0; // Center
   const startY = 0; // Center
-  const endX = typeof window !== 'undefined' ? -window.innerWidth * 0.35 : -300; // Move to left
-  const endY = typeof window !== 'undefined' ? -window.innerHeight * 0.45 : -300; // Move to top
+  const endX = typeof window !== 'undefined' ? -window.innerWidth * 0.38 : -300; // Move to left for navbar center
+  const endY = typeof window !== 'undefined' ? -window.innerHeight * 0.47 : -300; // Move to top navbar height
 
   const translateX = startX + (endX - startX) * scrollProgress;
   const translateY = startY + (endY - startY) * scrollProgress;
