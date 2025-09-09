@@ -46,7 +46,7 @@ export default function Services() {
   ];
 
   return (
-    <div className="pt-16">
+    <div>
       {/* Services Section - with background video */}
       <div className="relative overflow-hidden" style={{ minHeight: '100vh', backgroundColor: '#1a1a1a' }}>
         {/* Background video */}
@@ -75,7 +75,7 @@ export default function Services() {
         {/* Content overlay */}
         <div className="relative z-10 pb-20">
           {/* Services Section Header */}
-          <section className="pt-32 pb-16">
+          <section className="pt-48 pb-16">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-left mb-8 fade-in">
                 <h2 className="text-4xl lg:text-5xl font-bold text-white mb-10" data-testid="text-services-title">Our Services</h2>
