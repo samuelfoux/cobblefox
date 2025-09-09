@@ -47,131 +47,84 @@ export default function Services() {
 
   return (
     <div className="pt-16">
-      {/* Services Section - with background video */}
-      <div className="relative">
-        {/* Background video */}
-        <video 
-          className="absolute inset-0 w-full h-full object-cover z-0 brightness-150"
-          autoPlay 
-          loop 
-          muted 
-          playsInline
-        >
-          <source src={backgroundVideo} type="video/mp4" />
-        </video>
+      {/* Services Section - with purple background */}
+      <div className="relative overflow-hidden" style={{ minHeight: '100vh', backgroundColor: '#8a00ff' }}>
         
         {/* Content overlay */}
-        <div className="relative z-10">
+        <div className="relative z-10 pb-20">
           {/* Services Section Header */}
-          <section className="py-20">
+          <section className="pt-32 pb-16">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="text-center mb-16 fade-in">
-                <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-services-title">
-                  Our Services
-                </h2>
-                <p className="text-xl text-white/70 max-w-3xl mx-auto" data-testid="text-services-description">We stay on the cultural pulse to create work that's one step ahead. Whether it's a brand activation or a strategy that changes the way your audience think and feel about you, our integrated methodology will help you lead the conversation.</p>
+              <div className="text-left mb-8 fade-in">
+                <h2 className="text-4xl lg:text-5xl font-bold text-white mb-10" data-testid="text-services-title">Our Services</h2>
+                <p className="text-xl text-white/70 max-w-3xl" data-testid="text-services-description">We stay on the cultural pulse to create work that's one step ahead. Whether it's a brand activation or a strategy that changes the way your audience think and feel about you, our integrated methodology will help you lead the conversation.</p>
               </div>
             </div>
           </section>
 
-          {/* Service 1: D2C Branding */}
-          <section className={`service-section bg-transparent ${
-            expandedService === 0 ? 'expanded' : (expandedService !== null ? 'collapsed' : '')
-          }`}>
-            <div className="service-header" onClick={() => toggleService(0)} data-testid="button-service-1">
-              <span className="text-2xl font-bold text-white/40 mr-6">01</span>
-              <div className="flex items-center gap-3 flex-1">
-                <h3 className="text-lg font-semibold text-white">D2C Branding</h3>
-              </div>
-              <ChevronDown className={`h-5 w-5 text-white/40 transition-transform duration-300 ${
-                expandedService === 0 ? 'rotate-180' : ''
-              }`} />
-            </div>
-            
-            <div className="service-full-content">
-              <div className="max-w-4xl mx-auto">
-                <div>
-                  <p className="text-lg text-white/80 mb-8 leading-relaxed" data-testid="text-d2c-branding-description">
-                    {services[0].description}
-                  </p>
-                  <ul className="grid md:grid-cols-2 gap-4">
-                    {services[0].features.map((feature, index) => (
-                      <li key={index} className="flex items-center gap-3 text-white/70 text-sm">
-                        <img src={bulletPoint} alt="" className="w-4 h-4 flex-shrink-0" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </section>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <section className={`service-section bg-transparent mb-6 ${
+        expandedService === 0 ? 'expanded' : (expandedService !== null ? 'collapsed' : '')
+      }`}>
+        <div className="service-header" onClick={() => toggleService(0)} data-testid="button-service-1">
+          <span className="text-2xl font-bold text-white/40 mr-6">01</span>
+          <div className="flex items-center gap-3 flex-1">
+            <h3 className="text-lg font-semibold text-white">D2C Branding</h3>
+          </div>
+          <ChevronDown className={`h-5 w-5 text-white/40 transition-transform duration-300 ${
+            expandedService === 0 ? 'rotate-180' : ''
+          }`} />
+        </div>
+        
+        <div className="service-full-content">
+          <p className="text-white/90 mb-4 text-[20px] text-left" data-testid="text-d2c-branding-description">{services[0].description}</p>
+        </div>
+      </section>
+          </div>
 
           {/* Service 2: B2B Branding */}
-          <section className={`service-section bg-transparent ${
-            expandedService === 1 ? 'expanded' : (expandedService !== null ? 'collapsed' : '')
-          }`}>
-            <div className="service-header" onClick={() => toggleService(1)} data-testid="button-service-2">
-              <span className="text-2xl font-bold text-white/40 mr-6">02</span>
-              <div className="flex items-center gap-3 flex-1">
-                <h3 className="text-lg font-semibold text-white">B2B Branding</h3>
-              </div>
-              <ChevronDown className={`h-5 w-5 text-white/40 transition-transform duration-300 ${
-                expandedService === 1 ? 'rotate-180' : ''
-              }`} />
-            </div>
-            
-            <div className="service-full-content">
-              <div className="max-w-4xl mx-auto">
-                <div>
-                  <p className="text-lg text-white/80 mb-8 leading-relaxed" data-testid="text-b2b-branding-description">
-                    {services[1].description}
-                  </p>
-                  <ul className="grid md:grid-cols-2 gap-4">
-                    {services[1].features.map((feature, index) => (
-                      <li key={index} className="flex items-center gap-3 text-white/70 text-sm">
-                        <img src={bulletPoint} alt="" className="w-4 h-4 flex-shrink-0" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </section>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <section className={`service-section bg-transparent mb-6 ${
+        expandedService === 1 ? 'expanded' : (expandedService !== null ? 'collapsed' : '')
+      }`}>
+        <div className="service-header" onClick={() => toggleService(1)} data-testid="button-service-2">
+          <span className="text-2xl font-bold text-white/40 mr-6">02</span>
+          <div className="flex items-center gap-3 flex-1">
+            <h3 className="text-lg font-semibold text-white">B2B Branding</h3>
+          </div>
+          <ChevronDown className={`h-5 w-5 text-white/40 transition-transform duration-300 ${
+            expandedService === 1 ? 'rotate-180' : ''
+          }`} />
+        </div>
+        
+        <div className="service-full-content">
+          <p className="text-white/90 mb-4 text-[20px] text-left" data-testid="text-b2b-branding-description">
+            {services[1].description}
+          </p>
+        </div>
+      </section>
+          </div>
 
           {/* Service 3: Crowdfunding Campaigns */}
-          <section className={`service-section bg-transparent ${
-            expandedService === 2 ? 'expanded' : (expandedService !== null ? 'collapsed' : '')
-          }`}>
-            <div className="service-header" onClick={() => toggleService(2)} data-testid="button-service-3">
-              <span className="text-2xl font-bold text-white/40 mr-6">03</span>
-              <div className="flex items-center gap-3 flex-1">
-                <h3 className="text-lg font-semibold text-white">Crowdfunding Campaigns</h3>
-              </div>
-              <ChevronDown className={`h-5 w-5 text-white/40 transition-transform duration-300 ${
-                expandedService === 2 ? 'rotate-180' : ''
-              }`} />
-            </div>
-            
-            <div className="service-full-content">
-              <div className="max-w-4xl mx-auto">
-                <div>
-                  <p className="text-lg text-white/80 mb-8 leading-relaxed" data-testid="text-crowdfunding-campaigns-description">
-                    {services[2].description}
-                  </p>
-                  <ul className="grid md:grid-cols-2 gap-4">
-                    {services[2].features.map((feature, index) => (
-                      <li key={index} className="flex items-center gap-3 text-white/70 text-sm">
-                        <img src={bulletPoint} alt="" className="w-4 h-4 flex-shrink-0" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <section className={`service-section bg-transparent mb-8 ${
+        expandedService === 2 ? 'expanded' : (expandedService !== null ? 'collapsed' : '')
+      }`}>
+        <div className="service-header" onClick={() => toggleService(2)} data-testid="button-service-3">
+          <span className="text-2xl font-bold text-white/40 mr-6">03</span>
+          <div className="flex items-center gap-3 flex-1">
+            <h3 className="text-lg font-semibold text-white">Crowdfunding Campaigns</h3>
+          </div>
+          <ChevronDown className={`h-5 w-5 text-white/40 transition-transform duration-300 ${
+            expandedService === 2 ? 'rotate-180' : ''
+          }`} />
+        </div>
+        
+        <div className="service-full-content">
+          <p className="text-white/90 mb-4 text-[20px] text-left" data-testid="text-crowdfunding-campaigns-description">{services[2].description}</p>
+        </div>
           </section>
+          </div>
         </div>
       </div>
 
