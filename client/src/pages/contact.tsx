@@ -59,13 +59,6 @@ export default function Contact() {
   };
 
 
-  const helpItems = [
-    "Crowdfunding Campaign Strategy & Execution",
-    "D2C Brand Development & Digital Marketing",
-    "B2B Brand Positioning & Content Strategy",
-    "Video Production & Creative Assets",
-    "Email Marketing & Database Management"
-  ];
 
   return (
     <div className="pt-16">
@@ -250,21 +243,6 @@ export default function Contact() {
                   </div>
                 </div>
                 
-                <div>
-                  <h4 className="text-lg font-semibold text-foreground mb-4" data-testid="text-help-title">
-                    What We Can Help With
-                  </h4>
-                  <ul className="space-y-3">
-                    {helpItems.map((item, index) => (
-                      <li key={index} className="flex items-center gap-3">
-                        <CheckCircle className="h-5 w-5 text-primary flex-shrink-0" />
-                        <span className="text-muted-foreground" data-testid={`text-help-item-${index}`}>
-                          {item}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
 
                 <div className="bg-gradient-to-r from-primary/10 to-secondary/5 p-6 rounded-xl">
                   <h4 className="font-semibold text-foreground mb-3" data-testid="text-cta-title">
