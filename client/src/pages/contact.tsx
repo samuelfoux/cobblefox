@@ -274,11 +274,11 @@ export default function Contact() {
               },
               {
                 question: "What's included in your crowdfunding campaign service?",
-                answer: "Our full-service package includes strategy, creative development, video production, social media, email marketing, and ongoing optimization."
+                answer: "Our full-service package includes strategy, creative development, video production, social media, email marketing, and ongoing optimisation."
               },
               {
                 question: "Can you help with ongoing marketing after launch?",
-                answer: "Yes, we offer ongoing support and optimization services to ensure your campaign or brand continues to perform after the initial launch."
+                answer: "Yes, we offer ongoing support and optimisation services to ensure your campaign or brand continues to perform after the initial launch."
               }
             ].map((faq, index) => (
               <div key={index} className={`bg-card rounded-xl p-6 shadow-md border border-border fade-in stagger-${index + 1}`}>
