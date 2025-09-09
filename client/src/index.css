@@ -134,26 +134,17 @@
   .scale-in.animate.stagger-2 { transition-delay: 0.3s; }
   .scale-in.animate.stagger-3 { transition-delay: 0.5s; }
   
-  .sticky-services-container {
-    height: 180vh; /* Make container tall enough for scroll effects */
+  .service-section {
+    height: 80px;
+    transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
     position: relative;
   }
   
-  .service-section {
-    height: 80px;
-    transition: height 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    overflow: hidden;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(10px);
-  }
-  
   .service-section.expanded {
-    height: 300px;
-    min-height: 300px;
+    height: auto;
+    min-height: 200px;
   }
   
   .service-section.collapsed {
@@ -165,6 +156,7 @@
     display: flex;
     align-items: center;
     padding: 0 2rem;
+    cursor: pointer;
     transition: all 0.3s ease;
     position: relative;
   }
@@ -176,15 +168,11 @@
   
   .service-full-content {
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.5s ease-out 0.2s, transform 0.5s ease-out 0.2s;
-    padding: 1.5rem 2rem;
+    transform: translateY(30px);
+    transition: opacity 0.4s ease-out 0.2s, transform 0.4s ease-out 0.2s;
+    padding: 1rem 2rem;
     max-height: 0;
     overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    height: 220px;
   }
   
   .service-section.expanded .service-full-content {

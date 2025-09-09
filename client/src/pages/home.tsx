@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { Rocket, Store, Building, ChevronDown } from "lucide-react";
 import VideoHero from "@/components/ui/video-hero";
 import HeroSection from "@/components/ui/hero-section";
@@ -10,64 +10,10 @@ import aboutImage from "@assets/worker_1757434655097.png";
 
 export default function Home() {
   const [expandedService, setExpandedService] = useState<number | null>(null);
-  const servicesContainerRef = useRef<HTMLDivElement>(null);
-  const serviceRefs = useRef<HTMLElement[]>([]);
 
   const toggleService = (serviceIndex: number) => {
     setExpandedService(expandedService === serviceIndex ? null : serviceIndex);
   };
-
-  useEffect(() => {
-    let ticking = false;
-    
-    const handleScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          if (!servicesContainerRef.current) return;
-          
-          const containerRect = servicesContainerRef.current.getBoundingClientRect();
-          const scrollProgress = Math.max(0, Math.min(1, -containerRect.top / (containerRect.height - window.innerHeight)));
-          
-          // Determine which service should be expanded based on scroll progress with smoother transitions
-          if (scrollProgress < 0.3) {
-            setExpandedService(0);
-          } else if (scrollProgress < 0.6) {
-            setExpandedService(1);
-          } else if (scrollProgress < 0.9) {
-            setExpandedService(2);
-          } else {
-            setExpandedService(null);
-          }
-          
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            window.addEventListener('scroll', handleScroll, { passive: true });
-            handleScroll(); // Initial call to set state
-          } else {
-            window.removeEventListener('scroll', handleScroll);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    if (servicesContainerRef.current) {
-      observer.observe(servicesContainerRef.current);
-    }
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      observer.disconnect();
-    };
-  }, []);
   
   const services = [
     {
@@ -120,7 +66,7 @@ export default function Home() {
       <VideoHero />
       <HeroSection />
       {/* Services Section - with background video */}
-      <div ref={servicesContainerRef} className="relative sticky-services-container">
+      <div className="relative">
         {/* Background video */}
         <video 
           className="absolute inset-0 w-full h-full object-cover z-0 brightness-150"
@@ -147,7 +93,7 @@ export default function Home() {
               <section className={`service-section bg-transparent ${
         expandedService === 0 ? 'expanded' : (expandedService !== null ? 'collapsed' : '')
       }`}>
-        <div className="service-header" data-testid="button-service-1">
+        <div className="service-header" onClick={() => toggleService(0)} data-testid="button-service-1">
           <span className="text-2xl font-bold text-white/40 mr-6">01</span>
           <div className="flex items-center gap-3 flex-1">
             <h3 className="text-lg font-semibold text-white">D2C Branding</h3>
@@ -170,7 +116,7 @@ export default function Home() {
           <section className={`service-section bg-transparent ${
         expandedService === 1 ? 'expanded' : (expandedService !== null ? 'collapsed' : '')
       }`}>
-        <div className="service-header" data-testid="button-service-2">
+        <div className="service-header" onClick={() => toggleService(1)} data-testid="button-service-2">
           <span className="text-2xl font-bold text-white/40 mr-6">02</span>
           <div className="flex items-center gap-3 flex-1">
             <h3 className="text-lg font-semibold text-white">B2B Branding</h3>
@@ -193,7 +139,7 @@ export default function Home() {
           <section className={`service-section bg-transparent ${
         expandedService === 2 ? 'expanded' : (expandedService !== null ? 'collapsed' : '')
       }`}>
-        <div className="service-header" data-testid="button-service-3">
+        <div className="service-header" onClick={() => toggleService(2)} data-testid="button-service-3">
           <span className="text-2xl font-bold text-white/40 mr-6">03</span>
           <div className="flex items-center gap-3 flex-1">
             <h3 className="text-lg font-semibold text-white">Crowdfunding Campaigns</h3>
