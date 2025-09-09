@@ -17,8 +17,8 @@ interface ContactFormData {
 export async function sendContactEmail(formData: ContactFormData): Promise<boolean> {
   try {
     await mailService.send({
-      to: 'sfoux@cobblefox.co.uk',
-      from: 'sfoux@cobblefox.co.uk', // Must be verified in SendGrid
+      to: 'samuelfoux@gmail.com',
+      from: 'samuelfoux@gmail.com', // Must be verified in SendGrid
       subject: `New Contact Form Submission from ${formData.firstName} ${formData.lastName}`,
       html: `
         <h2>New Contact Form Submission</h2>
