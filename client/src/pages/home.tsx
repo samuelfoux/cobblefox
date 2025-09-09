@@ -66,15 +66,24 @@ export default function Home() {
       <VideoHero />
       <HeroSection />
       {/* Services Section - with background video */}
-      <div className="relative min-h-screen bg-gray-900">
+      <div className="relative overflow-hidden" style={{ minHeight: '100vh', backgroundColor: '#1a1a1a' }}>
         {/* Background video */}
         <video 
-          className="absolute inset-0 w-full h-full object-cover z-0 brightness-150"
           autoPlay 
           loop 
           muted 
           playsInline
           preload="auto"
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            zIndex: 0,
+            filter: 'brightness(1.5) contrast(1.1)'
+          }}
         >
           <source src={backgroundVideo} type="video/mp4" />
           Your browser does not support the video tag.
