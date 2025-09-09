@@ -40,15 +40,9 @@ export default function Navbar() {
             ))}
           </div>
           
-          {/* Center Logo */}
-          <div className="flex-shrink-0 flex items-center z-10">
-            <Link href="/" data-testid="link-home">
-              <img 
-                src="/cobblefox-logo.png" 
-                alt="Cobblefox" 
-                className="h-6 sm:h-8 w-auto filter brightness-110"
-              />
-            </Link>
+          {/* Empty space for animated logo */}
+          <div className="flex-shrink-0 flex items-center z-10" id="navbar-logo-placeholder">
+            {/* Logo will animate into this space from hero section */}
           </div>
           
           {/* Right Navigation - closer to logo */}
