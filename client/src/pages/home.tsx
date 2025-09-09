@@ -3,6 +3,7 @@ import { Rocket, Store, Building, ChevronDown } from "lucide-react";
 import VideoHero from "@/components/ui/video-hero";
 import HeroSection from "@/components/ui/hero-section";
 import ServiceCard from "@/components/ui/service-card";
+import bulletPoint from "@assets/Cobblefox Charity Portfolio_20250909_140828_0000_1757423361051.png";
 
 export default function Home() {
   const [expandedService, setExpandedService] = useState<number | null>(null);
@@ -104,7 +105,7 @@ export default function Home() {
               <ul className="grid md:grid-cols-2 gap-4">
                 {services[0].features.map((feature, index) => (
                   <li key={index} className="flex items-center gap-3 text-white/70 text-sm">
-                    <span className="text-secondary">•</span>
+                    <img src={bulletPoint} alt="" className="w-4 h-4 flex-shrink-0" />
                     <span>{feature}</span>
                   </li>
                 ))}
@@ -151,7 +152,7 @@ export default function Home() {
               <ul className="grid md:grid-cols-2 gap-4">
                 {services[1].features.map((feature, index) => (
                   <li key={index} className="flex items-center gap-3 text-white/70 text-sm">
-                    <span className="text-primary">•</span>
+                    <img src={bulletPoint} alt="" className="w-4 h-4 flex-shrink-0" />
                     <span>{feature}</span>
                   </li>
                 ))}
@@ -198,7 +199,7 @@ export default function Home() {
               <ul className="grid md:grid-cols-2 gap-4">
                 {services[2].features.map((feature, index) => (
                   <li key={index} className="flex items-center gap-3 text-white/70 text-sm">
-                    <span className="text-primary">•</span>
+                    <img src={bulletPoint} alt="" className="w-4 h-4 flex-shrink-0" />
                     <span>{feature}</span>
                   </li>
                 ))}
