@@ -25,12 +25,14 @@ export default function Home() {
       const scrollProgress = Math.max(0, Math.min(1, -containerRect.top / (containerRect.height - window.innerHeight)));
       
       // Determine which service should be expanded based on scroll progress
-      if (scrollProgress < 0.33) {
+      if (scrollProgress < 0.25) {
         setExpandedService(0);
-      } else if (scrollProgress < 0.66) {
+      } else if (scrollProgress < 0.5) {
         setExpandedService(1);
-      } else {
+      } else if (scrollProgress < 0.75) {
         setExpandedService(2);
+      } else {
+        setExpandedService(null);
       }
     };
 
@@ -39,6 +41,7 @@ export default function Home() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             window.addEventListener('scroll', handleScroll);
+            handleScroll(); // Initial call to set state
           } else {
             window.removeEventListener('scroll', handleScroll);
           }
