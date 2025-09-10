@@ -58,12 +58,13 @@ export default function VideoHero() {
         <img 
           src="/cobblefox-white-logo.png" 
           alt="Cobblefox" 
-          className="w-[85vw] sm:w-[70vw] md:w-[60vw] max-w-[800px]"
+          className="w-[80vw] sm:w-[70vw] md:w-[60vw] max-w-[800px]"
           style={{
             opacity: 1,
             height: 'auto',
             objectFit: 'contain',
-            aspectRatio: 'auto'
+            aspectRatio: 'auto',
+            maxHeight: '40vh'
           }}
           data-testid="hero-logo-large"
         />

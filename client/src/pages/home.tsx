@@ -108,7 +108,7 @@ export default function Home() {
             height: '100%',
             objectFit: 'cover',
             zIndex: 0,
-            filter: 'brightness(1.55) contrast(1.1)'
+            filter: 'brightness(1.8) contrast(1.15)'
           }}
           onLoadedData={(video) => {
             if (video.target instanceof HTMLVideoElement) {
