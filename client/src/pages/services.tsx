@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
@@ -7,10 +7,34 @@ import bulletPoint from "@assets/Cobblefox Charity Portfolio_20250909_140828_000
 
 export default function Services() {
   const [expandedService, setExpandedService] = useState<number | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
 
   const toggleService = (index: number) => {
     setExpandedService(expandedService === index ? null : index);
   };
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && videoRef.current) {
+          const video = videoRef.current;
+          video.preload = "metadata";
+          video.load();
+          video.play().catch(error => {
+            console.log("Video autoplay blocked:", error);
+          });
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
 
   const services = [
     {
@@ -48,15 +72,17 @@ export default function Services() {
   return (
     <div>
       {/* Services Section - with background video */}
-      <div className="relative overflow-hidden" style={{ minHeight: '100vh' }}>
+      <div ref={sectionRef} className="relative overflow-hidden" style={{ minHeight: '100vh' }}>
         {/* Background video */}
         <video 
+          ref={videoRef}
           className="video-effects"
-          autoPlay 
           loop 
           muted 
           playsInline
           preload="none"
+          onError={(e) => console.error("Video error:", e)}
+          onCanPlay={() => console.log("Video can play")}
           style={{
             position: 'absolute',
             top: 0,
@@ -67,9 +93,9 @@ export default function Services() {
             zIndex: 0,
             filter: 'brightness(1.5) contrast(1.1)'
           }}
-          ref={(video) => {
-            if (video) {
-              video.playbackRate = 1.0;
+          onLoadedData={(video) => {
+            if (video.target instanceof HTMLVideoElement) {
+              video.target.playbackRate = 1.0;
             }
           }}
         >
