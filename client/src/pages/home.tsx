@@ -89,7 +89,7 @@ export default function Home() {
       <VideoHero />
       <HeroSection />
       {/* Services Section - with background video */}
-      <div ref={sectionRef} className="relative overflow-hidden" style={{ minHeight: '100vh', backgroundColor: '#8a00ff' }}>
+      <div ref={sectionRef} className="relative overflow-hidden bg-black" style={{ minHeight: '100vh' }}>
         {/* Background video */}
         <video 
           ref={videoRef}

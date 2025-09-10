@@ -72,7 +72,7 @@ export default function Services() {
   return (
     <div>
       {/* Services Section - with background video */}
-      <div ref={sectionRef} className="relative overflow-hidden" style={{ minHeight: '100vh' }}>
+      <div ref={sectionRef} className="relative overflow-hidden bg-black" style={{ minHeight: '100vh' }}>
         {/* Background video */}
         <video 
           ref={videoRef}
