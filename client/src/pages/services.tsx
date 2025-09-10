@@ -91,7 +91,7 @@ export default function Services() {
             height: '100%',
             objectFit: 'cover',
             zIndex: 0,
-            filter: 'brightness(1.5) contrast(1.1)'
+            filter: 'brightness(1.55) contrast(1.1)'
           }}
           onLoadedData={(video) => {
             if (video.target instanceof HTMLVideoElement) {
