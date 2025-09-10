@@ -73,7 +73,7 @@ export default function Home() {
           loop 
           muted 
           playsInline
-          preload="auto"
+          preload="none"
           style={{
             position: 'absolute',
             top: 0,

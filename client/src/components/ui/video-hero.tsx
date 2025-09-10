@@ -8,7 +8,7 @@ export default function VideoHero() {
         muted
         loop
         playsInline
-        preload="auto"
+        preload="metadata"
         style={{ 
           position: 'absolute',
           top: 0,
