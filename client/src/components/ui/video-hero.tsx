@@ -42,21 +42,12 @@ export default function VideoHero() {
       }} />
       
       {/* Large Cobblefox Logo Overlay */}
-      <div style={{
-        position: 'absolute',
-        top: '50%',
-        left: '50%',
-        transform: 'translate(-50%, -50%)',
-        zIndex: 3
-      }}>
+      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-[3] px-4">
         <img 
           src="/cobblefox-white-logo.png" 
           alt="Cobblefox" 
+          className="w-[85vw] sm:w-[70vw] md:w-[60vw] max-w-[800px] h-auto"
           style={{
-            width: '60vw',
-            maxWidth: '800px',
-            minWidth: '400px',
-            height: 'auto',
             opacity: 1
           }}
           data-testid="hero-logo-large"
