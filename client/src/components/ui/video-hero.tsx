@@ -1,7 +1,16 @@
+import { useState } from "react";
+
 export default function VideoHero() {
+  const [videoLoaded, setVideoLoaded] = useState(false);
+
   return (
     <section className="relative w-full overflow-hidden z-10" style={{ height: '110vh' }}>
       {/* Video Background */}
+      {!videoLoaded && (
+        <div className="absolute inset-0 bg-gradient-to-br from-purple-600 to-purple-800 z-1 flex items-center justify-center">
+          <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-white"></div>
+        </div>
+      )}
       <video
         className="video-effects"
         autoPlay
@@ -9,6 +18,7 @@ export default function VideoHero() {
         loop
         playsInline
         preload="metadata"
+        onLoadedData={() => setVideoLoaded(true)}
         style={{ 
           position: 'absolute',
           top: 0,
@@ -17,7 +27,9 @@ export default function VideoHero() {
           height: '100%',
           objectFit: 'cover',
           zIndex: 1,
-          filter: 'brightness(0.5) contrast(1.1)'
+          filter: 'brightness(0.5) contrast(1.1)',
+          opacity: videoLoaded ? 1 : 0,
+          transition: 'opacity 0.5s ease-in-out'
         }}
         ref={(video) => {
           if (video) {
