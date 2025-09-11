@@ -73,26 +73,34 @@ export default function Services() {
     <div>
       {/* Services Section - with background video */}
       <div ref={sectionRef} className="relative overflow-hidden bg-black" style={{ minHeight: '100vh' }}>
-        {/* Background video */}
-        <video 
-          ref={videoRef}
-          loop 
-          muted 
-          playsInline
-          preload="none"
-          poster="/cultural-pulse-poster.jpg"
-          onError={(e) => console.error("Video error:", e)}
-          onCanPlay={() => console.log("Video can play")}
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            zIndex: 0,
-            filter: 'brightness(var(--svc-bright, 1.25)) contrast(var(--svc-contrast, 0.95)) saturate(1.1)'
-          }}
+        {/* Background video wrapper for iOS filter compatibility */}
+        <div style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          zIndex: 0,
+          filter: 'brightness(var(--svc-bright, 1.25)) contrast(var(--svc-contrast, 0.95)) saturate(1.1)',
+          willChange: 'transform'
+        }}>
+          <video 
+            ref={videoRef}
+            loop 
+            muted 
+            playsInline
+            preload="none"
+            onError={(e) => console.error("Video error:", e)}
+            onCanPlay={() => console.log("Video can play")}
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              filter: 'none'
+            }}
           onLoadedData={(video) => {
             if (video.target instanceof HTMLVideoElement) {
               video.target.playbackRate = 1.0;
@@ -101,12 +109,19 @@ export default function Services() {
         >
           <source src={backgroundVideo} type="video/mp4" />
           Your browser does not support the video tag.
-        </video>
+          </video>
+        </div>
         
-        {/* Video overlay for mobile readability */}
-        <div className="absolute inset-0 pointer-events-none z-[1]" style={{ 
-          background: "linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.35) 35%, rgba(0,0,0,0.25) 100%)",
-          backgroundColor: "rgba(0,0,0,var(--svc-overlay, 0.3))"
+        {/* Mobile brightness overlay - white screen blend for mobile, subtle dark for desktop */}
+        <div className="absolute inset-0 pointer-events-none z-[1] sm:hidden" style={{ 
+          background: "linear-gradient(to bottom, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.08) 35%, rgba(255,255,255,0.05) 100%)",
+          mixBlendMode: "screen"
+        }} />
+        
+        {/* Desktop subtle overlay */}
+        <div className="absolute inset-0 pointer-events-none z-[1] hidden sm:block" style={{ 
+          background: "linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.15) 35%, rgba(0,0,0,0.1) 100%)",
+          backgroundColor: "rgba(0,0,0,var(--svc-overlay, 0.25))"
         }} />
         
         {/* Content overlay */}

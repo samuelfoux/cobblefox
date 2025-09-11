@@ -95,9 +95,9 @@
 /* Mobile video brightness optimization */
 @media (max-width: 640px) {
   :root {
-    --svc-bright: 1.3;
-    --svc-contrast: 0.9;
-    --svc-overlay: 0.4;
+    --svc-bright: 1.4;
+    --svc-contrast: 0.95;
+    --svc-overlay: 0.05;
   }
 }
 
