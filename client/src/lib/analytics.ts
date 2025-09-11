@@ -32,10 +32,23 @@ export const initGA = () => {
     gtag('config', '${measurementId}');
   `;
   document.head.appendChild(script2);
+  
+  // Track initial page view
+  setTimeout(() => {
+    trackPageView(window.location.pathname);
+  }, 100);
 };
 
 // Track page views - useful for single-page applications
 export const trackPageView = (url: string) => {
+  // Check if user has consented to cookies
+  try {
+    const consent = localStorage.getItem('cookie-consent');
+    if (consent !== 'accepted') return;
+  } catch {
+    return; // No tracking if localStorage unavailable
+  }
+  
   if (typeof window === 'undefined' || !window.gtag) return;
   
   const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID;
@@ -53,6 +66,14 @@ export const trackEvent = (
   label?: string, 
   value?: number
 ) => {
+  // Check if user has consented to cookies
+  try {
+    const consent = localStorage.getItem('cookie-consent');
+    if (consent !== 'accepted') return;
+  } catch {
+    return; // No tracking if localStorage unavailable
+  }
+  
   if (typeof window === 'undefined' || !window.gtag) return;
   
   window.gtag('event', action, {
@@ -60,4 +81,17 @@ export const trackEvent = (
     event_label: label,
     value: value,
   });
+};
+
+// Disable Google Analytics (for when user rejects cookies)
+export const disableGA = () => {
+  // Remove GA scripts
+  const scripts = document.querySelectorAll('script[src*="googletagmanager.com"]');
+  scripts.forEach(script => script.remove());
+  
+  // Clear GA globals
+  if (typeof window !== 'undefined') {
+    delete (window as any).gtag;
+    delete (window as any).dataLayer;
+  }
 };
