@@ -8,7 +8,7 @@ interface CookieConsentProps {
 }
 
 export function CookieConsent({ onAccept, onReject }: CookieConsentProps) {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(true); // FORCE VISIBLE FOR DEBUGGING
 
   useEffect(() => {
     // Check if user has already made a choice
