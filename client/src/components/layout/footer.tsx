@@ -32,7 +32,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-3 text-white">
                 <Mail className="h-5 w-5 text-secondary" />
-                <span data-testid="text-email" className="text-lg">sfoux@cobblefox.co.uk</span>
+                <span data-testid="text-email" className="text-lg">hello@cobblefox.co.uk</span>
               </div>
               <div className="flex items-start gap-3 text-white">
                 <MapPin className="h-5 w-5 text-secondary mt-1" />
