@@ -76,11 +76,11 @@ export default function Services() {
         {/* Background video */}
         <video 
           ref={videoRef}
-          className="video-effects"
           loop 
           muted 
           playsInline
           preload="none"
+          poster="/cultural-pulse-poster.jpg"
           onError={(e) => console.error("Video error:", e)}
           onCanPlay={() => console.log("Video can play")}
           style={{
@@ -91,7 +91,7 @@ export default function Services() {
             height: '100%',
             objectFit: 'cover',
             zIndex: 0,
-            filter: 'brightness(1.8) contrast(1.15)'
+            filter: 'brightness(var(--svc-bright, 1.25)) contrast(var(--svc-contrast, 0.95)) saturate(1.1)'
           }}
           onLoadedData={(video) => {
             if (video.target instanceof HTMLVideoElement) {
@@ -103,14 +103,22 @@ export default function Services() {
           Your browser does not support the video tag.
         </video>
         
+        {/* Video overlay for mobile readability */}
+        <div className="absolute inset-0 pointer-events-none z-[1]" style={{ 
+          background: "linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.35) 35%, rgba(0,0,0,0.25) 100%)",
+          backgroundColor: "rgba(0,0,0,var(--svc-overlay, 0.3))"
+        }} />
+        
         {/* Content overlay */}
         <div className="relative z-10 pb-20">
           {/* Services Section Header */}
           <section className="pt-48 pb-16">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-left mb-8 fade-in">
-                <h2 className="text-4xl lg:text-5xl font-bold text-white mb-10" data-testid="text-services-title">We stay on the cultural pulse to create work that's one step ahead.</h2>
-                <p className="text-xl text-white/70 max-w-3xl" data-testid="text-services-description">Whether it's a brand activation or a strategy that changes the way your audience think and feel about you, our integrated methodology will help you lead the conversation.</p>
+                <div className="bg-black/20 backdrop-blur-[1px] rounded-md p-3 sm:bg-transparent sm:p-0">
+                  <h2 className="text-4xl lg:text-5xl font-bold text-white mb-10" data-testid="text-services-title">We stay on the cultural pulse to create work that's one step ahead.</h2>
+                  <p className="text-xl text-white/70 max-w-3xl" data-testid="text-services-description">Whether it's a brand activation or a strategy that changes the way your audience think and feel about you, our integrated methodology will help you lead the conversation.</p>
+                </div>
               </div>
             </div>
           </section>
