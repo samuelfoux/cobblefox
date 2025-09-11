@@ -4,7 +4,7 @@ export default function VideoHero() {
   const [videoLoaded, setVideoLoaded] = useState(false);
 
   return (
-    <section className="relative w-full overflow-hidden z-10" style={{ height: '80vh' }}>
+    <section className="relative w-full overflow-hidden z-10" style={{ height: '110vh' }}>
       {/* Video Background */}
       {!videoLoaded && (
         <div className="absolute inset-0 bg-gradient-to-br from-purple-600 to-purple-800 z-1 flex items-center justify-center">
