@@ -12,20 +12,33 @@ export function CookieConsent({ onAccept, onReject }: CookieConsentProps) {
 
   useEffect(() => {
     // Check if user has already made a choice
-    const consent = localStorage.getItem('cookie-consent');
-    if (!consent) {
+    try {
+      const consent = window.localStorage?.getItem('cookie-consent');
+      if (!consent) {
+        setIsVisible(true);
+      }
+    } catch {
+      // If localStorage access fails, show banner
       setIsVisible(true);
     }
   }, []);
 
   const handleAccept = () => {
-    localStorage.setItem('cookie-consent', 'accepted');
+    try {
+      localStorage.setItem('cookie-consent', 'accepted');
+    } catch {
+      // Ignore localStorage errors
+    }
     setIsVisible(false);
     onAccept();
   };
 
   const handleReject = () => {
-    localStorage.setItem('cookie-consent', 'rejected');
+    try {
+      localStorage.setItem('cookie-consent', 'rejected');
+    } catch {
+      // Ignore localStorage errors
+    }
     setIsVisible(false);
     onReject();
   };
@@ -33,7 +46,7 @@ export function CookieConsent({ onAccept, onReject }: CookieConsentProps) {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 bg-card border-t border-border shadow-2xl" data-testid="cookie-consent-banner">
+    <div className="fixed bottom-0 left-0 right-0 z-[10000] bg-card border-t border-border shadow-2xl" data-testid="cookie-consent-banner">
       <div className="max-w-7xl mx-auto p-4 sm:p-6">
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <div className="flex items-center gap-3 flex-1">

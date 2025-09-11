@@ -67,14 +67,18 @@ function App() {
 
   // Check if user has previously accepted cookies
   useEffect(() => {
-    const consent = localStorage.getItem('cookie-consent');
-    if (consent === 'accepted' && !analyticsInitialized) {
-      if (import.meta.env.VITE_GA_MEASUREMENT_ID) {
-        initGA();
-        setAnalyticsInitialized(true);
-      } else {
-        console.warn('Missing required Google Analytics key: VITE_GA_MEASUREMENT_ID');
+    try {
+      const consent = localStorage.getItem('cookie-consent');
+      if (consent === 'accepted' && !analyticsInitialized) {
+        if (import.meta.env.VITE_GA_MEASUREMENT_ID) {
+          initGA();
+          setAnalyticsInitialized(true);
+        } else {
+          console.warn('Missing required Google Analytics key: VITE_GA_MEASUREMENT_ID');
+        }
       }
+    } catch {
+      // If localStorage access fails, don't initialize analytics
     }
   }, [analyticsInitialized]);
 
