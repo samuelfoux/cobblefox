@@ -225,7 +225,7 @@ export default function Contact() {
                       </div>
                       <div>
                         <p className="font-semibold text-foreground">Email</p>
-                        <p className="text-muted-foreground" data-testid="text-email">sfoux@cobblefox.co.uk</p>
+                        <p className="text-muted-foreground" data-testid="text-email">hello@cobblefox.co.uk</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-4">
