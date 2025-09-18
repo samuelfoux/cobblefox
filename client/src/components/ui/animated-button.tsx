@@ -155,12 +155,13 @@ export function AnimatedText({
   };
 
   useEffect(() => {
+    setDisplayText(children);
     return () => {
       if (intervalRef.current) {
         clearInterval(intervalRef.current);
       }
     };
-  }, []);
+  }, [children]);
 
   return (
     <span

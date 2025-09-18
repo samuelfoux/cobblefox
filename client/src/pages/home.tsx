@@ -204,7 +204,22 @@ export default function Home() {
               <div className="grid lg:grid-cols-2 gap-16 items-center">
                 <div className="fade-in">
                   <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-about-title">We believe great marketing is both an art and a science.</h2>
-                  <p className="text-xl text-white/90 mb-8 leading-relaxed" data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, leveraging audience insights to craft campaigns that resonate with consumers and businesses alike.</p>
+                  <p className="text-xl text-white/90 mb-6 leading-relaxed" data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, leveraging audience insights to craft campaigns that resonate with consumers and businesses alike.</p>
+                  
+                  {/* Science Section Video */}
+                  <div className="mt-6">
+                    <video 
+                      autoPlay
+                      loop 
+                      muted 
+                      playsInline
+                      className="rounded-xl shadow-xl w-full h-auto max-w-md"
+                      data-testid="video-science-section"
+                    >
+                      <source src="/scientistv_1758213913722.mp4" type="video/mp4" />
+                      Your browser does not support the video tag.
+                    </video>
+                  </div>
                 </div>
                 
                 <div className="fade-in stagger-2">

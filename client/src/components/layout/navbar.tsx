@@ -22,21 +22,21 @@ export default function Navbar() {
           {/* Left Navigation - positioned near center */}
           <div className="hidden md:flex items-center absolute left-1/2 top-1/2 transform -translate-x-full -translate-y-1/2" style={{ marginLeft: '-200px' }}>
             {leftNavigation.map((item) => (
-              <AnimatedButton
-                key={item.name}
-                variant="ghost"
-                className={cn(
-                  "text-base font-medium transition-all duration-300 px-4 py-2 relative nav-link",
-                  location === item.href
-                    ? "text-white"
-                    : "text-white/90 hover:text-white"
-                )}
-                onClick={() => navigate(item.href)}
-                data-testid={`link-${item.name.toLowerCase()}`}
-                data-active={location === item.href}
-              >
-                {item.name}
-              </AnimatedButton>
+              <Link key={item.name} href={item.href}>
+                <AnimatedButton
+                  variant="ghost"
+                  className={cn(
+                    "text-base font-medium transition-all duration-300 px-4 py-2 relative nav-link",
+                    location === item.href
+                      ? "text-white"
+                      : "text-white/90 hover:text-white"
+                  )}
+                  data-testid={`link-${item.name.toLowerCase()}`}
+                  data-active={location === item.href}
+                >
+                  {item.name}
+                </AnimatedButton>
+              </Link>
             ))}
           </div>
           

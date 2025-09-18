@@ -28,17 +28,17 @@ export default function HeroSection() {
             a brand strategy and creative agency that turns audience insight into brand growth.
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <Link href="/services">
-              <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2">
+              <Link href="/services">
                 <AnimatedButton 
                   className="bg-secondary text-secondary-foreground hover:bg-secondary/90 w-full sm:w-auto px-8 py-4 text-lg"
                   data-testid="button-view-services"
                 >
                   Our Services
                 </AnimatedButton>
-                <ArrowRight className="h-4 w-4 text-secondary-foreground" />
-              </div>
-            </Link>
+              </Link>
+              <ArrowRight className="h-4 w-4 text-secondary-foreground" />
+            </div>
             <Link href="/contact">
               <AnimatedButton 
                 variant="outline" 
