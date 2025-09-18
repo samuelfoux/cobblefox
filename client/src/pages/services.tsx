@@ -1,14 +1,15 @@
 import { useState, useRef, useEffect } from "react";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { AnimatedButton } from "@/components/ui/animated-button";
+import { AnimatedText } from "@/components/ui/animated-button";
 import { Link } from "wouter";
 const backgroundVideo = "/cultural-pulse.mp4";
 import bulletPoint from "@assets/Cobblefox Charity Portfolio_20250909_140828_0000_1757423361051.png";
 
 export default function Services() {
   const [expandedService, setExpandedService] = useState<number | null>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const mobileVideoRef = useRef<HTMLVideoElement>(null);
+  const desktopVideoRef = useRef<HTMLVideoElement>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
 
   const toggleService = (index: number) => {
@@ -18,13 +19,25 @@ export default function Services() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && videoRef.current) {
-          const video = videoRef.current;
-          video.preload = "metadata";
-          video.load();
-          video.play().catch(error => {
-            console.log("Video autoplay blocked:", error);
-          });
+        if (entry.isIntersecting) {
+          // Try to play mobile video if it exists
+          if (mobileVideoRef.current) {
+            const mobileVideo = mobileVideoRef.current;
+            mobileVideo.preload = "metadata";
+            mobileVideo.load();
+            mobileVideo.play().catch(error => {
+              console.log("Mobile video autoplay blocked:", error);
+            });
+          }
+          // Try to play desktop video if it exists
+          if (desktopVideoRef.current) {
+            const desktopVideo = desktopVideoRef.current;
+            desktopVideo.preload = "metadata";
+            desktopVideo.load();
+            desktopVideo.play().catch(error => {
+              console.log("Desktop video autoplay blocked:", error);
+            });
+          }
         }
       },
       { threshold: 0.3 }
@@ -85,7 +98,7 @@ export default function Services() {
           filter: 'brightness(2.8) contrast(1.4) saturate(1.3)'
         }}>
           <video 
-            ref={videoRef}
+            ref={mobileVideoRef}
             loop 
             muted 
             playsInline
@@ -122,13 +135,13 @@ export default function Services() {
           filter: 'brightness(1.1) contrast(1.0) saturate(1.1)'
         }}>
           <video 
-            ref={videoRef}
+            ref={desktopVideoRef}
             loop 
             muted 
             playsInline
             preload="none"
-            onError={(e) => console.error("Video error:", e)}
-            onCanPlay={() => console.log("Video can play")}
+            onError={(e) => console.error("Desktop video error:", e)}
+            onCanPlay={() => console.log("Desktop video can play")}
             style={{
               position: 'absolute',
               top: 0,
@@ -174,12 +187,9 @@ export default function Services() {
         <div className="service-header" onClick={() => toggleService(0)} data-testid="button-service-1">
           <span className="text-2xl font-bold text-white/40 mr-6">01</span>
           <div className="flex items-center gap-3 flex-1">
-            <AnimatedButton
-              variant="ghost"
-              className="text-lg font-semibold text-white p-0 h-auto hover:bg-transparent"
-            >
+            <AnimatedText className="text-lg font-semibold text-white">
               Brand Champions
-            </AnimatedButton>
+            </AnimatedText>
           </div>
           <ChevronDown className={`h-5 w-5 text-white/40 transition-transform duration-300 ${
             expandedService === 0 ? 'rotate-180' : ''
@@ -200,12 +210,9 @@ export default function Services() {
         <div className="service-header" onClick={() => toggleService(1)} data-testid="button-service-2">
           <span className="text-2xl font-bold text-white/40 mr-6">02</span>
           <div className="flex items-center gap-3 flex-1">
-            <AnimatedButton
-              variant="ghost"
-              className="text-lg font-semibold text-white p-0 h-auto hover:bg-transparent"
-            >
+            <AnimatedText className="text-lg font-semibold text-white">
               Commercially Minded
-            </AnimatedButton>
+            </AnimatedText>
           </div>
           <ChevronDown className={`h-5 w-5 text-white/40 transition-transform duration-300 ${
             expandedService === 1 ? 'rotate-180' : ''
@@ -228,12 +235,9 @@ export default function Services() {
         <div className="service-header" onClick={() => toggleService(2)} data-testid="button-service-3">
           <span className="text-2xl font-bold text-white/40 mr-6">03</span>
           <div className="flex items-center gap-3 flex-1">
-            <AnimatedButton
-              variant="ghost"
-              className="text-lg font-semibold text-white p-0 h-auto hover:bg-transparent"
-            >
+            <AnimatedText className="text-lg font-semibold text-white">
               A Charitable Heart
-            </AnimatedButton>
+            </AnimatedText>
           </div>
           <ChevronDown className={`h-5 w-5 text-white/40 transition-transform duration-300 ${
             expandedService === 2 ? 'rotate-180' : ''
