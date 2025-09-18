@@ -3,6 +3,7 @@ import { Rocket, Store, Building, ChevronDown } from "lucide-react";
 import VideoHero from "@/components/ui/video-hero";
 import HeroSection from "@/components/ui/hero-section";
 import ServiceCard from "@/components/ui/service-card";
+import { AnimatedText } from "@/components/ui/animated-text";
 import bulletPoint from "@assets/Cobblefox Charity Portfolio_20250909_140828_0000_1757423361051.png";
 const backgroundVideo = "/cultural-pulse.mp4";
 import aboutImage from "@assets/worker_1757434655097.png";
@@ -139,7 +140,7 @@ export default function Home() {
         <div className="service-header" onClick={() => toggleService(0)} data-testid="button-service-1">
           <span className="text-2xl font-bold text-white/40 mr-6">01</span>
           <div className="flex items-center gap-3 flex-1">
-            <h3 className="text-lg font-semibold text-white">Brand Champions</h3>
+            <AnimatedText className="text-lg font-semibold text-white">Brand Champions</AnimatedText>
           </div>
           <ChevronDown className={`h-5 w-5 text-white/40 transition-transform duration-300 ${
             expandedService === 0 ? 'rotate-180' : ''
@@ -160,7 +161,7 @@ export default function Home() {
         <div className="service-header" onClick={() => toggleService(1)} data-testid="button-service-2">
           <span className="text-2xl font-bold text-white/40 mr-6">02</span>
           <div className="flex items-center gap-3 flex-1">
-            <h3 className="text-lg font-semibold text-white">Commercially Minded</h3>
+            <AnimatedText className="text-lg font-semibold text-white">Commercially Minded</AnimatedText>
           </div>
           <ChevronDown className={`h-5 w-5 text-white/40 transition-transform duration-300 ${
             expandedService === 1 ? 'rotate-180' : ''
@@ -183,7 +184,7 @@ export default function Home() {
         <div className="service-header" onClick={() => toggleService(2)} data-testid="button-service-3">
           <span className="text-2xl font-bold text-white/40 mr-6">03</span>
           <div className="flex items-center gap-3 flex-1">
-            <h3 className="text-lg font-semibold text-white">A Charitable Heart</h3>
+            <AnimatedText className="text-lg font-semibold text-white">A Charitable Heart</AnimatedText>
           </div>
           <ChevronDown className={`h-5 w-5 text-white/40 transition-transform duration-300 ${
             expandedService === 2 ? 'rotate-180' : ''
@@ -213,7 +214,8 @@ export default function Home() {
                       loop 
                       muted 
                       playsInline
-                      className="rounded-xl shadow-xl w-full h-auto max-w-xs"
+                      className="w-full h-auto max-w-xs"
+                      style={{ backgroundColor: '#8a00ff' }}
                       data-testid="video-science-section"
                     >
                       <source src="/sciv_1758216982692.mp4" type="video/mp4" />

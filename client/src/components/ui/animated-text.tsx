@@ -40,7 +40,7 @@ export function AnimatedText({ children, className, ...props }: AnimatedTextProp
         .join('');
 
       setDisplayText(animatedText);
-      currentIteration += 1/3;
+      currentIteration += 0.8;
 
       if (currentIteration >= totalIterations) {
         if (intervalRef.current) {
@@ -49,7 +49,7 @@ export function AnimatedText({ children, className, ...props }: AnimatedTextProp
         setDisplayText(originalText);
         setIsAnimating(false);
       }
-    }, 50);
+    }, 25);
   };
 
   const resetText = () => {
