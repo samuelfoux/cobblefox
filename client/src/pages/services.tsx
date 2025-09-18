@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { AnimatedText } from "@/components/ui/animated-button";
+import { AnimatedText } from "@/components/ui/animated-text";
 import { Link } from "wouter";
 const backgroundVideo = "/cultural-pulse.mp4";
 import bulletPoint from "@assets/Cobblefox Charity Portfolio_20250909_140828_0000_1757423361051.png";
