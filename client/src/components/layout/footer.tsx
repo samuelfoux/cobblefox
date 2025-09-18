@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Linkedin, Instagram, Mail, Phone, MapPin } from "lucide-react";
+import { AnimatedButton } from "@/components/ui/animated-button";
 
 export default function Footer() {
   return (
@@ -44,12 +45,12 @@ export default function Footer() {
             </div>
             
             <Link href="/contact">
-              <button 
+              <AnimatedButton 
                 className="bg-secondary text-black font-semibold px-8 py-4 rounded-lg hover:bg-secondary/90 transition-colors"
                 data-testid="button-contact-us"
               >
                 Get In Touch
-              </button>
+              </AnimatedButton>
             </Link>
           </div>
         </div>

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AnimatedButton } from "@/components/ui/animated-button";
 import { cn } from "@/lib/utils";
 
 export default function Navbar() {
@@ -68,9 +69,9 @@ export default function Navbar() {
               </Link>
             ))}
             <Link href="/contact" data-testid="link-contact">
-              <Button className="bg-secondary text-secondary-foreground hover:bg-secondary/90 px-6 py-2 text-base font-medium">
+              <AnimatedButton className="bg-secondary text-secondary-foreground hover:bg-secondary/90 px-6 py-2 text-base font-medium">
                 Contact
-              </Button>
+              </AnimatedButton>
             </Link>
           </div>
           
@@ -111,9 +112,9 @@ export default function Navbar() {
                 </Link>
               ))}
               <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)}>
-                <Button className="w-full mt-2 bg-secondary text-secondary-foreground hover:bg-secondary/90 py-3 text-base font-medium">
+                <AnimatedButton className="w-full mt-2 bg-secondary text-secondary-foreground hover:bg-secondary/90 py-3 text-base font-medium">
                   Contact
-                </Button>
+                </AnimatedButton>
               </Link>
             </div>
           </div>

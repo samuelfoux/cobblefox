@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AnimatedButton } from "@/components/ui/animated-button";
 import { Link } from "wouter";
 import heroBackgroundVideo from "@assets/Purple_20250909_142749_0002_1757424505140.mp4";
 
@@ -28,22 +29,24 @@ export default function HeroSection() {
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <Link href="/services">
-              <Button 
-                className="bg-secondary text-secondary-foreground hover:bg-secondary/90 flex items-center gap-2 w-full sm:w-auto px-8 py-4 text-lg"
-                data-testid="button-view-services"
-              >
-                Our Services
-                <ArrowRight className="h-4 w-4" />
-              </Button>
+              <div className="flex items-center gap-2">
+                <AnimatedButton 
+                  className="bg-secondary text-secondary-foreground hover:bg-secondary/90 w-full sm:w-auto px-8 py-4 text-lg"
+                  data-testid="button-view-services"
+                >
+                  Our Services
+                </AnimatedButton>
+                <ArrowRight className="h-4 w-4 text-secondary-foreground" />
+              </div>
             </Link>
             <Link href="/contact">
-              <Button 
+              <AnimatedButton 
                 variant="outline" 
                 className="border-white text-white hover:bg-white hover:text-black w-full sm:w-auto px-8 py-4 text-lg"
                 data-testid="button-get-started"
               >
                 Get Started
-              </Button>
+              </AnimatedButton>
             </Link>
           </div>
         </div>

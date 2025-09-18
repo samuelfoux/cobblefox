@@ -73,11 +73,42 @@ export default function Services() {
     <div>
       {/* Services Section - with background video */}
       <div ref={sectionRef} className="relative overflow-hidden bg-black" style={{ minHeight: '100vh' }}>
-        {/* Mobile: Very bright gradient background */}
-        <div className="block sm:hidden absolute inset-0 z-0" style={{
-          background: 'linear-gradient(135deg, hsl(262 79% 85% / 0.9) 0%, hsl(262 79% 75% / 0.8) 25%, hsl(8 100% 70% / 0.7) 50%, hsl(262 79% 60% / 0.8) 100%)',
-          filter: 'brightness(2.4) contrast(1.3) saturate(1.1)'
-        }} />
+        {/* Mobile: Video background with bright filters */}
+        <div className="block sm:hidden" style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          zIndex: 0,
+          filter: 'brightness(2.8) contrast(1.4) saturate(1.3)'
+        }}>
+          <video 
+            ref={videoRef}
+            loop 
+            muted 
+            playsInline
+            preload="metadata"
+            onError={(e) => console.error("Mobile video error:", e)}
+            onCanPlay={() => console.log("Mobile video can play")}
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover'
+            }}
+          onLoadedData={(video) => {
+            if (video.target instanceof HTMLVideoElement) {
+              video.target.playbackRate = 1.0;
+            }
+          }}
+        >
+          <source src={backgroundVideo} type="video/mp4" />
+          Your browser does not support the video tag.
+          </video>
+        </div>
         
         {/* Desktop: Video background */}
         <div className="hidden sm:block" style={{
