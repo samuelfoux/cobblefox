@@ -73,10 +73,10 @@ export default function Services() {
     <div>
       {/* Services Section - with background video */}
       <div ref={sectionRef} className="relative overflow-hidden bg-black" style={{ minHeight: '100vh' }}>
-        {/* Mobile: Bright gradient background */}
+        {/* Mobile: Very bright gradient background */}
         <div className="block sm:hidden absolute inset-0 z-0" style={{
-          background: 'linear-gradient(135deg, hsl(262 79% 70% / 0.8) 0%, hsl(262 79% 50% / 0.6) 25%, hsl(8 100% 56% / 0.4) 50%, hsl(262 79% 30% / 0.7) 100%)',
-          filter: 'brightness(1.4) contrast(1.2)'
+          background: 'linear-gradient(135deg, hsl(262 79% 85% / 0.9) 0%, hsl(262 79% 75% / 0.8) 25%, hsl(8 100% 70% / 0.7) 50%, hsl(262 79% 60% / 0.8) 100%)',
+          filter: 'brightness(2.4) contrast(1.3) saturate(1.1)'
         }} />
         
         {/* Desktop: Video background */}
