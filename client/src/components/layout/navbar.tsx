@@ -13,7 +13,7 @@ export default function Navbar() {
     { name: "Services", href: "/services" },
   ];
   
-  const rightNavigation = [];
+  const rightNavigation: { name: string; href: string }[] = [];
 
   return (
     <nav className="absolute top-0 left-0 right-0 z-50 bg-transparent">
@@ -27,14 +27,18 @@ export default function Navbar() {
                 href={item.href}
                 data-testid={`link-${item.name.toLowerCase()}`}
                 data-active={location === item.href}
-                className={cn(
-                  "text-base font-medium transition-all duration-300 px-4 py-2 relative nav-link",
-                  location === item.href
-                    ? "text-white"
-                    : "text-white/90 hover:text-white"
-                )}
               >
-                {item.name}
+                <AnimatedButton
+                  variant="ghost"
+                  className={cn(
+                    "text-base font-medium transition-all duration-300 px-4 py-2 relative nav-link",
+                    location === item.href
+                      ? "text-white"
+                      : "text-white/90 hover:text-white"
+                  )}
+                >
+                  {item.name}
+                </AnimatedButton>
               </Link>
             ))}
           </div>

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 
 interface AnimatedButtonProps {
@@ -22,6 +22,7 @@ export function AnimatedButton({
 }: AnimatedButtonProps) {
   const [displayText, setDisplayText] = useState(children);
   const [isAnimating, setIsAnimating] = useState(false);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   const startAnimation = () => {
     if (isAnimating) return;
@@ -31,8 +32,8 @@ export function AnimatedButton({
     const textLength = originalText.length;
     let iteration = 0;
     
-    const interval = setInterval(() => {
-      setDisplayText((prev) => 
+    intervalRef.current = setInterval(() => {
+      setDisplayText(() => 
         originalText
           .split('')
           .map((letter, index) => {
@@ -45,7 +46,10 @@ export function AnimatedButton({
       );
 
       if (iteration >= textLength) {
-        clearInterval(interval);
+        if (intervalRef.current) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+        }
         setDisplayText(originalText);
         setIsAnimating(false);
       }
@@ -55,10 +59,22 @@ export function AnimatedButton({
   };
 
   const resetText = () => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
     if (!isAnimating) {
       setDisplayText(children);
     }
   };
+
+  useEffect(() => {
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, []);
 
   return (
     <Button
