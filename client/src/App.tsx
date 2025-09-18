@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { initGA, disableGA } from "./lib/analytics";
 import { useAnalytics } from "./hooks/use-analytics";
 import { CookieConsent } from "@/components/ui/cookie-consent";
+import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 import Home from "@/pages/home";
 import About from "@/pages/about";
 import Services from "@/pages/services";
@@ -91,6 +92,10 @@ function App() {
         <CookieConsent 
           onAccept={handleCookieAccept}
           onReject={handleCookieReject}
+        />
+        <WhatsAppButton 
+          phoneNumber="+441234567890" 
+          message="Hi! I'm interested in Cobblefox marketing services."
         />
       </TooltipProvider>
     </QueryClientProvider>
