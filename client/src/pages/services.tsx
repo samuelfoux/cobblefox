@@ -194,7 +194,7 @@ export default function Services() {
         </div>
         
         <div className="service-full-content">
-          <p className="text-white/90 mb-4 text-[20px] text-left" data-testid="text-crowdfunding-campaigns-description">From strategy to execution, we build campaigns that defy the expected, make an impact with the right audience, and inspire people to join your cause.</p>
+          <p className="text-white/90 mb-4 text-[20px] text-left" data-testid="text-crowdfunding-campaigns-description">The Charity Sector is where we first started, and it remains close to our hearts. From strategy to execution, we build purpose-first crowdfunding campaigns that defy the expected, make an impact with the right audience, and inspire people to join your cause.</p>
         </div>
           </section>
           </div>
