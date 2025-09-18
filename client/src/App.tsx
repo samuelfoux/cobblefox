@@ -94,7 +94,7 @@ function App() {
           onReject={handleCookieReject}
         />
         <WhatsAppButton 
-          phoneNumber="+441234567890" 
+          phoneNumber="+447814607361" 
           message="Hi! I'm interested in Cobblefox marketing services."
         />
       </TooltipProvider>
