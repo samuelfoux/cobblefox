@@ -7,27 +7,17 @@ interface DecodeOverlayProps {
   opacity?: number;
 }
 
-export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.4)", opacity = 0.4 }: DecodeOverlayProps) {
+export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.15)", opacity = 0.6 }: DecodeOverlayProps) {
   const [lines, setLines] = useState<string[]>([]);
   const intervalRefs = useRef<(NodeJS.Timeout | null)[]>([]);
   const isRunning = useRef(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [charsPerLine, setCharsPerLine] = useState(180);
   
   const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*(){}[]<>?/\\|~`';
   
-  // Helper to extend lines to fill screen width
-  const extendLineToWidth = (line: string, targetWidth: number = 140) => {
-    if (line.length >= targetWidth) return line;
-    
-    const padding = targetWidth - line.length;
-    const randomChars = Array.from({ length: padding }, () => 
-      characters[Math.floor(Math.random() * characters.length)]
-    ).join('');
-    
-    return line + ' ' + randomChars;
-  };
-
-  const codeLines = [
+  const baseCodeLines = [
     'function createBrand(client, objectives) { return new BrandBuilder(client, objectives); }',
     'const strategy = analyzeAudience(demographics, behavioral, psychographic);',
     'if (audience.engaged && campaign.optimized) { return launchSuccess(design, strategy); }',
@@ -48,12 +38,24 @@ export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.4)",
     'console.log("📊 Measuring success and ROI...");',
     'const cobblefox = { art: components.art, science: components.science };',
     'return { campaign: results, performance: success, status: "complete" };'
-  ].map(line => extendLineToWidth(line));
+  ];
+
+  // Helper to extend lines to fill container width
+  const extendLineToWidth = (line: string, targetChars: number): string => {
+    if (line.length >= targetChars) return line.substring(0, targetChars);
+    
+    const padding = targetChars - line.length;
+    const randomChars = Array.from({ length: padding }, () => 
+      characters[Math.floor(Math.random() * characters.length)]
+    ).join('');
+    
+    return line + randomChars;
+  };
 
   const animateLine = (lineIndex: number) => {
-    if (!isRunning.current || prefersReducedMotion || lineIndex >= codeLines.length) return;
+    if (!isRunning.current || prefersReducedMotion || lineIndex >= lines.length) return;
     
-    const originalText = codeLines[lineIndex];
+    const originalText = lines[lineIndex];
     let currentIteration = 0;
     const totalIterations = Math.max(20, originalText.length);
     
@@ -66,7 +68,7 @@ export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.4)",
       
       const animatedText = originalText
         .split('')
-        .map((char, index) => {
+        .map((char: string, index: number) => {
           if (char === ' ') return ' ';
           
           if (index < currentIteration) {
@@ -97,7 +99,7 @@ export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.4)",
           if (isRunning.current && !prefersReducedMotion) {
             animateLine(lineIndex);
           }
-        }, 800 + Math.random() * 1200); // Shorter delay for constant movement
+        }, 800 + Math.random() * 1200);
         
         if (intervalRefs.current[lineIndex]) {
           clearInterval(intervalRefs.current[lineIndex]!);
@@ -105,6 +107,28 @@ export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.4)",
         }
       }
     }, 35);
+  };
+
+  // Calculate characters per line based on container width
+  const updateCharsPerLine = () => {
+    if (containerRef.current) {
+      const containerWidth = containerRef.current.clientWidth;
+      
+      // Create a temporary element to measure actual character width
+      const measureElement = document.createElement('span');
+      measureElement.style.visibility = 'hidden';
+      measureElement.style.position = 'absolute';
+      measureElement.style.whiteSpace = 'nowrap';
+      measureElement.className = 'font-mono text-sm md:text-base lg:text-lg';
+      measureElement.textContent = 'M'.repeat(10); // Use 10 M characters for measurement
+      
+      containerRef.current.appendChild(measureElement);
+      const charWidth = measureElement.offsetWidth / 10;
+      containerRef.current.removeChild(measureElement);
+      
+      const calculatedChars = Math.floor(containerWidth / charWidth);
+      setCharsPerLine(Math.max(80, calculatedChars)); // Minimum 80 chars
+    }
   };
 
   useEffect(() => {
@@ -117,11 +141,32 @@ export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.4)",
     };
     
     mediaQuery.addEventListener('change', handleChange);
+
+    // Set up ResizeObserver to track container width
+    const resizeObserver = new ResizeObserver(() => {
+      updateCharsPerLine();
+    });
+
+    if (containerRef.current) {
+      resizeObserver.observe(containerRef.current);
+      updateCharsPerLine(); // Initial calculation
+    }
+
+    return () => {
+      mediaQuery.removeEventListener('change', handleChange);
+      resizeObserver.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    // Reset running state
+    isRunning.current = true;
     
-    // Create enough lines to fill the screen vertically
+    // Create lines that fill the container width
     const extendedLines = [];
-    for (let i = 0; i < 40; i++) { // More lines for full coverage
-      extendedLines.push(codeLines[i % codeLines.length]);
+    for (let i = 0; i < 35; i++) { // More lines for full coverage
+      const baseLine = baseCodeLines[i % baseCodeLines.length];
+      extendedLines.push(extendLineToWidth(baseLine, charsPerLine));
     }
     
     // Initialize lines
@@ -129,7 +174,7 @@ export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.4)",
     intervalRefs.current = new Array(extendedLines.length).fill(null);
     
     // Start animations on ALL lines for constant movement (only if motion is allowed)
-    if (!mediaQuery.matches) {
+    if (!prefersReducedMotion) {
       extendedLines.forEach((_, index) => {
         setTimeout(() => {
           if (isRunning.current && !prefersReducedMotion) {
@@ -140,30 +185,29 @@ export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.4)",
     }
 
     return () => {
-      isRunning.current = false;
-      mediaQuery.removeEventListener('change', handleChange);
       intervalRefs.current.forEach(interval => {
         if (interval) clearInterval(interval);
       });
     };
-  }, []);
+  }, [charsPerLine, prefersReducedMotion]);
 
   return (
     <div 
+      ref={containerRef}
       className={cn(
         "absolute inset-0 pointer-events-none overflow-hidden",
         className
       )}
       style={{
         backgroundColor: tintColor,
-        mixBlendMode: 'overlay'
+        mixBlendMode: 'screen'
       }}
     >
       <div className="w-full h-full flex flex-col justify-start">
-        {(prefersReducedMotion ? codeLines : lines).map((line, index) => (
+        {lines.map((line: string, index: number) => (
           <div
             key={index}
-            className="font-mono text-sm md:text-base lg:text-lg leading-tight select-none opacity-60 w-full whitespace-nowrap overflow-hidden"
+            className="font-mono text-sm md:text-base lg:text-lg leading-tight select-none opacity-70 w-full whitespace-nowrap overflow-hidden"
             style={{
               color: `rgba(255, 255, 255, ${opacity})`,
               minHeight: '1.6rem'
