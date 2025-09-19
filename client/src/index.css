@@ -328,7 +328,7 @@
     0 0 0 1px rgba(138, 0, 255, 0.6),
     0 0 20px rgba(138, 0, 255, 0.25),
     0 4px 12px rgba(0, 0, 0, 0.15);
-  animation: travelingBorder 20s linear infinite;
+  animation: travelingBorder 8s linear infinite;
 }
 
 .brand-surface {
@@ -336,7 +336,7 @@
   overflow: hidden;
   background: #000;
   width: 100%;
-  height: auto;
+  height: 100%;
 }
 
 @keyframes travelingBorder {
