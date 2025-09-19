@@ -203,9 +203,9 @@ export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.8)",
       <div 
         className="absolute inset-0 z-10"
         style={{
-          backgroundColor: '#8a00ff',
+          backgroundColor: tintColor,
           mixBlendMode: 'normal',
-          opacity: 0.45
+          opacity: opacity
         }}
       />
       
