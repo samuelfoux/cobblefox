@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight } from "lucide-react";
 import { AnimatedText } from "@/components/ui/animated-text";
 import heroBackgroundVideo from "@assets/Purple_20250909_142749_0002_1757424505140.mp4";
 

@@ -362,3 +362,81 @@
     animation: none;
   }
 }
+
+/* Decode video effect for seamless integration */
+.decode-video-effect {
+  transition: all 0.3s ease;
+}
+
+.decode-video-effect:hover {
+  filter: brightness(1.05) contrast(1.02) hue-rotate(5deg) saturate(1.1);
+}
+
+.decode-overlay {
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(138, 0, 255, 0.1) 35%,
+    rgba(138, 0, 255, 0.2) 40%,
+    transparent 45%,
+    transparent 55%,
+    rgba(138, 0, 255, 0.1) 60%,
+    rgba(138, 0, 255, 0.2) 65%,
+    transparent 70%
+  );
+  background-size: 200% 200%;
+  animation: decodeGlitch 2s ease-in-out infinite;
+}
+
+@keyframes decodeGlitch {
+  0% { 
+    background-position: 0% 50%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.3;
+    background-position: 50% 25%;
+  }
+  20% {
+    opacity: 0;
+    background-position: 100% 50%;
+  }
+  30% {
+    opacity: 0.2;
+    background-position: 75% 75%;
+  }
+  40% {
+    opacity: 0;
+    background-position: 25% 100%;
+  }
+  50% {
+    opacity: 0.4;
+    background-position: 50% 50%;
+  }
+  60% {
+    opacity: 0;
+    background-position: 0% 25%;
+  }
+  70% {
+    opacity: 0.1;
+    background-position: 100% 75%;
+  }
+  80% {
+    opacity: 0;
+    background-position: 25% 0%;
+  }
+  90% {
+    opacity: 0.2;
+    background-position: 75% 50%;
+  }
+  100% { 
+    background-position: 0% 50%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .decode-overlay {
+    animation: none;
+  }
+}
