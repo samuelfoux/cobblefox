@@ -1,7 +1,16 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
+
+const HERO_VIDEO = "/scientistv_1758277739086.mp4?v=20250919";
 
 export default function VideoHero() {
   const [videoLoaded, setVideoLoaded] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.load();
+    }
+  }, []);
 
   return (
     <section className="relative w-full overflow-hidden z-10" style={{ height: '110vh' }}>
@@ -12,6 +21,8 @@ export default function VideoHero() {
         </div>
       )}
       <video
+        key={HERO_VIDEO}
+        src={HERO_VIDEO}
         className="video-effects"
         autoPlay
         muted
@@ -32,15 +43,13 @@ export default function VideoHero() {
           transition: 'opacity 0.5s ease-in-out'
         }}
         ref={(video) => {
+          videoRef.current = video;
           if (video) {
             video.playbackRate = 1.5;
           }
         }}
         data-testid="hero-video"
-      >
-        <source src="/scientistv_1758277739086.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
+      />
       
       {/* Subtle overlay for video enhancement */}
       <div style={{ 
