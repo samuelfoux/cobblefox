@@ -200,31 +200,31 @@ export default function Home() {
       </div>
       {/* About Section */}
       <div style={{backgroundColor: '#8a00ff'}} className="relative overflow-hidden">
-          <section className="py-20 relative isolate">
+          <section className="box-border py-6 lg:py-8 relative isolate h-[100svh]">
             {/* Section-wide decode overlay for seamless video integration */}
             <DecodeOverlay 
               className="z-10" 
               tintColor="#8a00ff" 
               opacity={0.85}
             />
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex flex-col justify-center">
               {/* Title and description spanning full width */}
-              <div className="fade-in relative z-50 mb-12">
-                <h2 className="text-4xl lg:text-5xl font-bold text-left" style={{ color: '#ffffff' }} data-testid="text-about-title">We believe great marketing is both an art and a science.</h2>
-                <p className="text-xl mt-6 leading-relaxed max-w-4xl" style={{ color: '#ffffff' }} data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, leveraging audience insights to craft campaigns that resonate with consumers and businesses alike.</p>
+              <div className="fade-in relative z-50 mb-4">
+                <h2 className="text-3xl lg:text-4xl font-bold text-left" style={{ color: '#ffffff' }} data-testid="text-about-title">We believe great marketing is both an art and a science.</h2>
+                <p className="text-lg lg:text-xl mt-3 leading-relaxed max-w-3xl" style={{ color: '#ffffff' }} data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, leveraging audience insights to craft campaigns that resonate with consumers and businesses alike.</p>
               </div>
               
-              <div className="grid lg:grid-cols-2 gap-16 items-end">
-                <div className="relative">
+              <div className="grid md:grid-cols-5 gap-6 items-center">
+                <div className="md:col-span-2 relative">
                   
                   {/* Video on bottom layer */}
-                  <div className="fade-in relative z-0 max-w-lg group cursor-pointer mt-4">
+                  <div className="fade-in relative z-0 max-w-sm group cursor-pointer">
                     <video 
                       autoPlay
                       loop 
                       muted 
                       playsInline
-                      className="w-full h-auto rounded-xl overflow-hidden decode-video-effect"
+                      className="w-full max-h-[25vh] lg:max-h-[35vh] object-cover rounded-xl overflow-hidden decode-video-effect"
                       style={{ 
                         backgroundColor: '#8a00ff',
                         filter: 'brightness(1.15) contrast(1.05)'
@@ -243,11 +243,11 @@ export default function Home() {
                   </div>
                 </div>
                 
-                <div className="fade-in stagger-2 relative z-50">
+                <div className="md:col-span-3 fade-in stagger-2 relative z-50">
                   <img 
                     src={aboutImage} 
                     alt="Creative professional working on design projects" 
-                    className="rounded-2xl shadow-2xl w-full h-auto"
+                    className="rounded-2xl shadow-2xl w-full max-w-md max-h-[25vh] lg:max-h-[35vh] object-cover hidden md:block"
                     data-testid="img-about"
                   />
                 </div>
