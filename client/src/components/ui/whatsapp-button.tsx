@@ -24,7 +24,7 @@ export function WhatsAppButton({ phoneNumber, message = "Hi! I'm interested in y
   return (
     <Button
       onClick={handleWhatsAppClick}
-      className="fixed bottom-6 right-6 z-[9998] h-24 w-24 rounded-full bg-[#25D366] hover:bg-[#20BA5A] shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
+      className="fixed bottom-6 right-6 z-[9998] h-24 w-24 rounded-full bg-[#25D366] hover:bg-[#20BA5A] shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 [&_svg]:!h-[80px] [&_svg]:!w-[80px]"
       size="icon"
       data-testid="button-whatsapp"
       aria-label="Contact us on WhatsApp"
