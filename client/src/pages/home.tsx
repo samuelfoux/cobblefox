@@ -208,13 +208,13 @@ export default function Home() {
                   <p className="text-xl text-white/90 mb-6 leading-relaxed" data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, leveraging audience insights to craft campaigns that resonate with consumers and businesses alike.</p>
                   
                   {/* Science Section Video */}
-                  <div className="mt-0 max-w-xs relative rounded-xl border-2 border-white/30 shadow-lg overflow-hidden">
+                  <div className="brand-frame max-w-xs">
                     <video 
                       autoPlay
                       loop 
                       muted 
                       playsInline
-                      className="w-full h-auto"
+                      className="brand-surface"
                       style={{ 
                         backgroundColor: '#8a00ff',
                         filter: 'brightness(1.02) contrast(0.98)'

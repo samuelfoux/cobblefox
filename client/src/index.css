@@ -51,6 +51,10 @@
   --tracking-normal: 0em;
   --spacing: 0.25rem;
   
+  /* Brand colors */
+  --brand-purple: hsl(272 100% 50%);
+  --brand-fuchsia: hsl(295 100% 60%);
+
   /* Video brightness controls - default (desktop) */
   --svc-bright: 1.1;
   --svc-contrast: 1.0;
@@ -311,5 +315,39 @@
       text-shadow: 0 0 40px rgba(139,92,246,1), 0 0 80px rgba(139,92,246,0.6);
       transform: scale(1.02);
     }
+  }
+}
+
+/* Premium brand frame for videos */
+.brand-frame {
+  position: relative;
+  border-radius: 0.75rem;
+  padding: 2px;
+  background: conic-gradient(from 140deg, var(--brand-purple), var(--brand-fuchsia), var(--brand-purple));
+  box-shadow: 
+    0 0 0 1px rgba(138, 0, 255, 0.6),
+    0 0 24px rgba(138, 0, 255, 0.35),
+    0 4px 12px rgba(0, 0, 0, 0.15);
+  background-size: 200% 200%;
+  animation: brandBorder 20s linear infinite;
+}
+
+.brand-surface {
+  border-radius: calc(0.75rem - 2px);
+  overflow: hidden;
+  background: #000;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes brandBorder {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-frame {
+    animation: none;
   }
 }
