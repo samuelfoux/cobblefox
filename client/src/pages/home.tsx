@@ -217,7 +217,7 @@ export default function Home() {
                   </div>
                   
                   {/* Science Section Video */}
-                  <div className="max-w-sm relative group cursor-pointer">
+                  <div className="max-w-sm relative group cursor-pointer ml-8">
                     <video 
                       autoPlay
                       loop 

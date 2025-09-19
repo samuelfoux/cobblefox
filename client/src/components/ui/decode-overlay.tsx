@@ -123,11 +123,28 @@ export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.4)",
     };
   }, []);
 
+  // Generate multiple columns of code to fill the entire area
+  const generateFullAreaContent = () => {
+    const displayLines = prefersReducedMotion ? codeLines : lines;
+    const columns = [];
+    const columnsCount = 4; // Number of columns across the width
+    const rowsPerColumn = 20; // Number of rows per column
+
+    for (let col = 0; col < columnsCount; col++) {
+      const columnLines = [];
+      for (let row = 0; row < rowsPerColumn; row++) {
+        const lineIndex = (row + col * 3) % displayLines.length;
+        columnLines.push(displayLines[lineIndex]);
+      }
+      columns.push(columnLines);
+    }
+    return columns;
+  };
+
   return (
     <div 
       className={cn(
         "absolute inset-0 pointer-events-none overflow-hidden",
-        "flex flex-col justify-start items-start p-8",
         className
       )}
       style={{
@@ -135,17 +152,22 @@ export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.4)",
         mixBlendMode: 'overlay'
       }}
     >
-      <div 
-        className="font-mono text-xs leading-relaxed select-none whitespace-pre"
-        style={{
-          color: `rgba(255, 255, 255, ${opacity})`,
-        }}
-        aria-hidden="true"
-        role="presentation"
-      >
-        {(prefersReducedMotion ? codeLines : lines).map((line, index) => (
-          <div key={index} className="min-h-[1.5rem]">
-            {line}
+      <div className="grid grid-cols-4 gap-8 w-full h-full p-4">
+        {generateFullAreaContent().map((column, colIndex) => (
+          <div 
+            key={colIndex}
+            className="font-mono text-xs leading-relaxed select-none whitespace-pre opacity-60"
+            style={{
+              color: `rgba(255, 255, 255, ${opacity})`,
+            }}
+            aria-hidden="true"
+            role="presentation"
+          >
+            {column.map((line, lineIndex) => (
+              <div key={`${colIndex}-${lineIndex}`} className="min-h-[1.2rem]">
+                {line}
+              </div>
+            ))}
           </div>
         ))}
       </div>
