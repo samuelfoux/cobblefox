@@ -7,7 +7,7 @@ interface DecodeOverlayProps {
   opacity?: number;
 }
 
-export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.15)", opacity = 0.6 }: DecodeOverlayProps) {
+export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.8)", opacity = 0.4 }: DecodeOverlayProps) {
   const [lines, setLines] = useState<string[]>([]);
   const intervalRefs = useRef<(NodeJS.Timeout | null)[]>([]);
   const isRunning = useRef(true);
@@ -198,18 +198,25 @@ export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.15)"
         "absolute inset-0 pointer-events-none overflow-hidden",
         className
       )}
-      style={{
-        backgroundColor: tintColor,
-        mixBlendMode: 'screen'
-      }}
     >
-      <div className="w-full h-full flex flex-col justify-start">
+      {/* Solid color overlay to make video match background exactly */}
+      <div 
+        className="absolute inset-0"
+        style={{
+          backgroundColor: '#8a00ff',
+          mixBlendMode: 'normal',
+          opacity: 1
+        }}
+      />
+      
+      {/* Decode text layer */}
+      <div className="absolute inset-0 w-full h-full flex flex-col justify-start">
         {lines.map((line: string, index: number) => (
           <div
             key={index}
-            className="font-mono text-sm md:text-base lg:text-lg leading-tight select-none opacity-70 w-full whitespace-nowrap overflow-hidden"
+            className="font-mono text-sm md:text-base lg:text-lg leading-tight select-none w-full whitespace-nowrap overflow-hidden"
             style={{
-              color: `rgba(255, 255, 255, ${opacity})`,
+              color: `rgba(255, 255, 255, 0.6)`,
               minHeight: '1.6rem'
             }}
             aria-hidden="true"
