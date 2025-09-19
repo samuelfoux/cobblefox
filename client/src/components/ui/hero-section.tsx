@@ -29,7 +29,7 @@ export default function HeroSection() {
           <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center">
             <Link href="/services">
               <Button 
-                className="bg-secondary text-secondary-foreground hover:bg-white hover:text-black transition-colors w-full sm:w-auto px-8 py-4 text-lg"
+                className="bg-secondary text-secondary-foreground hover:bg-white hover:text-black transition-colors w-full sm:w-44 px-8 py-4 text-lg"
                 data-testid="button-view-services"
               >
                 <AnimatedText>Our Services</AnimatedText>
@@ -38,7 +38,7 @@ export default function HeroSection() {
             <Link href="/contact">
               <Button 
                 variant="outline" 
-                className="border-white text-white hover:bg-white hover:text-black w-full sm:w-auto px-8 py-4 text-lg"
+                className="border-white text-white hover:bg-white hover:text-black w-full sm:w-40 px-8 py-4 text-lg"
                 data-testid="button-get-started"
               >
                 <AnimatedText>Get Started</AnimatedText>
