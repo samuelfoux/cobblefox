@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import heroBackgroundVideo from "@assets/Purple_20250909_142749_0002_1757424505140.mp4";
@@ -26,18 +25,15 @@ export default function HeroSection() {
           <p className="text-xl sm:text-2xl lg:text-3xl text-white/90 mb-12 leading-relaxed max-w-5xl mx-auto" data-testid="text-hero-description">
             a brand strategy and creative agency that turns audience insight into brand growth.
           </p>
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <div className="flex items-center gap-2">
-              <Link href="/services">
-                <Button 
-                  className="bg-secondary text-secondary-foreground hover:bg-secondary/90 w-full sm:w-auto px-8 py-4 text-lg"
-                  data-testid="button-view-services"
-                >
-                  Our Services
-                </Button>
-              </Link>
-              <ArrowRight className="h-4 w-4 text-secondary-foreground" />
-            </div>
+          <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center">
+            <Link href="/services">
+              <Button 
+                className="bg-secondary text-secondary-foreground hover:bg-secondary/90 w-full sm:w-auto px-8 py-4 text-lg"
+                data-testid="button-view-services"
+              >
+                Our Services
+              </Button>
+            </Link>
             <Link href="/contact">
               <Button 
                 variant="outline" 
