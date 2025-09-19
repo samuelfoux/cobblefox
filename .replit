@@ -39,8 +39,8 @@ localPort = 5000
 externalPort = 80
 
 [[ports]]
-localPort = 41801
-externalPort = 3001
+localPort = 40845
+externalPort = 3000
 
 [agent]
 integrations = ["javascript_sendgrid:1.0.0", "javascript_google_analytics:1.0.0"]
