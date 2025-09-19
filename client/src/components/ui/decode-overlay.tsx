@@ -164,7 +164,7 @@ export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.8)",
     
     // Create lines that fill the container width
     const extendedLines = [];
-    for (let i = 0; i < 35; i++) { // More lines for full coverage
+    for (let i = 0; i < 60; i++) { // More lines for full coverage
       const baseLine = baseCodeLines[i % baseCodeLines.length];
       extendedLines.push(extendLineToWidth(baseLine, charsPerLine));
     }
@@ -210,14 +210,15 @@ export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.8)",
       />
       
       {/* Decode text layer */}
-      <div className="absolute inset-0 w-full h-full flex flex-col justify-start" style={{ zIndex: 5 }}>
+      <div className="absolute inset-0 w-full h-full flex flex-col justify-between" style={{ zIndex: 5 }}>
         {lines.map((line: string, index: number) => (
           <div
             key={index}
             className="font-mono text-sm md:text-base lg:text-lg leading-tight select-none w-full whitespace-nowrap overflow-hidden"
             style={{
               color: `rgba(255, 255, 255, 0.85)`,
-              minHeight: '1.6rem'
+              minHeight: '1.2rem',
+              flex: '1 0 auto'
             }}
             aria-hidden="true"
             role="presentation"
