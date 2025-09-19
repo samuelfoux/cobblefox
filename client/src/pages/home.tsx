@@ -201,9 +201,9 @@ export default function Home() {
       {/* About Section */}
       <div style={{backgroundColor: '#8a00ff'}} className="relative overflow-hidden">
           {/* Section-wide decode background */}
-          <div className="absolute inset-0 section-decode-background pointer-events-none">
+          <div className="absolute inset-0 section-decode-background pointer-events-none z-0">
           </div>
-          <section className="py-20 relative z-10">
+          <section className="py-20 relative z-20">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="grid lg:grid-cols-2 gap-16 items-end">
                 <div className="fade-in">
