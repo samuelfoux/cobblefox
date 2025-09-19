@@ -204,20 +204,20 @@ export default function Home() {
           <section className="py-20 relative isolate">
             {/* Section-wide decode overlay for seamless video integration */}
             <DecodeOverlay 
-              className="z-10" 
+              className="z-0" 
               tintColor="rgba(138, 0, 255, 0.35)" 
               opacity={0.3}
             />
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="grid lg:grid-cols-2 gap-16 items-end">
                 <div className="fade-in">
-                  <div className="relative z-40">
-                    <h2 className="text-4xl lg:text-5xl font-bold mb-6" style={{ color: '#ffffff', textShadow: '0 0 1px rgba(255,255,255,0.8)' }} data-testid="text-about-title">We believe great marketing is both an art and a science.</h2>
-                    <p className="text-xl mb-6 leading-relaxed" style={{ color: '#ffffff', textShadow: '0 0 1px rgba(255,255,255,0.8)' }} data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, leveraging audience insights to craft campaigns that resonate with consumers and businesses alike.</p>
+                  <div className="relative" style={{ zIndex: 100 }}>
+                    <h2 className="text-4xl lg:text-5xl font-bold mb-6" style={{ color: '#ffffff', filter: 'brightness(2.0)', textShadow: '0 2px 4px rgba(0,0,0,0.8)', fontWeight: '900', backgroundColor: 'rgba(0,0,0,0.3)', padding: '0.5rem', borderRadius: '0.5rem' }} data-testid="text-about-title">We believe great marketing is both an art and a science.</h2>
+                    <p className="text-xl mb-6 leading-relaxed" style={{ color: '#ffffff', filter: 'brightness(2.0)', textShadow: '0 2px 4px rgba(0,0,0,0.8)', fontWeight: '600', backgroundColor: 'rgba(0,0,0,0.3)', padding: '0.5rem', borderRadius: '0.5rem' }} data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, leveraging audience insights to craft campaigns that resonate with consumers and businesses alike.</p>
                   </div>
                   
                   {/* Science Section Video */}
-                  <div className="max-w-lg relative group cursor-pointer ml-8 -mt-4">
+                  <div className="max-w-4xl relative group cursor-pointer ml-8 -mt-4">
                     <video 
                       autoPlay
                       loop 
