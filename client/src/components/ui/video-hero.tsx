@@ -38,7 +38,7 @@ export default function VideoHero() {
         }}
         data-testid="hero-video"
       >
-        <source src="/hero-video.mp4" type="video/mp4" />
+        <source src="/scientistv_1758277739086.mp4" type="video/mp4" />
         Your browser does not support the video tag.
       </video>
       
