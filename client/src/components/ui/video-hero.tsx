@@ -39,7 +39,7 @@ export default function VideoHero() {
           height: '100%',
           objectFit: 'cover',
           zIndex: 1,
-          filter: 'brightness(0.5) contrast(1.1)',
+          filter: 'brightness(var(--svc-bright, 0.5)) contrast(var(--svc-contrast, 1.1))',
           opacity: videoLoaded ? 1 : 0,
           transition: 'opacity 0.5s ease-in-out'
         }}
