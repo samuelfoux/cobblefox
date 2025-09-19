@@ -110,7 +110,7 @@ export default function Home() {
             height: '100%',
             objectFit: 'cover',
             zIndex: 0,
-            filter: 'brightness(1.8) contrast(1.15)'
+            filter: 'brightness(2.2) contrast(1.25)'
           }}
           onLoadedData={(video) => {
             if (video.target instanceof HTMLVideoElement) {
@@ -125,7 +125,7 @@ export default function Home() {
         {/* Content overlay */}
         <div className="relative z-10 pb-20">
           {/* Services Section Header */}
-          <section className="pt-32 pb-16">
+          <section className="pt-40 pb-16">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-left mb-8 fade-in">
                 <h2 className="text-4xl lg:text-5xl font-bold text-white mb-10" data-testid="text-services-title">We stay on the cultural pulse to create work that's one step ahead.</h2>
@@ -218,7 +218,7 @@ export default function Home() {
                   </div>
                   
                   {/* Video on bottom layer */}
-                  <div className="fade-in relative z-0 max-w-lg group cursor-pointer ml-8 -mt-4">
+                  <div className="fade-in relative z-0 max-w-lg group cursor-pointer ml-8 mt-4">
                     <video 
                       autoPlay
                       loop 

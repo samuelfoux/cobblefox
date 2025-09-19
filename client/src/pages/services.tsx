@@ -95,7 +95,7 @@ export default function Services() {
           width: '100%',
           height: '100%',
           zIndex: 0,
-          filter: 'brightness(2.8) contrast(1.4) saturate(1.3)'
+          filter: 'brightness(1.6) contrast(1.2) saturate(1.1)'
         }}>
           <video 
             ref={mobileVideoRef}
@@ -173,7 +173,7 @@ export default function Services() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-left mb-8 fade-in">
                 <div className="bg-black/20 backdrop-blur-[1px] rounded-md p-3 sm:bg-transparent sm:p-0">
-                  <h2 className="text-4xl lg:text-5xl font-bold text-white mb-10" data-testid="text-services-title">We stay on the cultural pulse to create work that's one step ahead.</h2>
+                  <h2 className="text-4xl lg:text-5xl font-bold text-white mb-10 mt-8" data-testid="text-services-title">We stay on the cultural pulse to create work that's one step ahead.</h2>
                   <p className="text-xl text-white/70 max-w-3xl" data-testid="text-services-description">Whether it's a brand activation or a strategy that changes the way your audience think and feel about you, our integrated methodology will help you lead the conversation.</p>
                 </div>
               </div>

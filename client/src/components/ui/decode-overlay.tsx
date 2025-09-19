@@ -216,7 +216,7 @@ export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.8)",
             key={index}
             className="font-mono text-sm md:text-base lg:text-lg leading-tight select-none w-full whitespace-nowrap overflow-hidden"
             style={{
-              color: `rgba(255, 255, 255, 0.6)`,
+              color: `rgba(255, 255, 255, 0.85)`,
               minHeight: '1.6rem'
             }}
             aria-hidden="true"
