@@ -208,27 +208,22 @@ export default function Home() {
                   <p className="text-xl text-white/90 mb-6 leading-relaxed" data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, leveraging audience insights to craft campaigns that resonate with consumers and businesses alike.</p>
                   
                   {/* Science Section Video */}
-                  <div className="mt-0 max-w-xs relative overflow-hidden rounded-lg">
+                  <div className="mt-0 max-w-xs relative overflow-hidden rounded-xl border-2 border-[#8a00ff] shadow-[0_0_0_4px_rgba(138,0,255,0.2)]">
                     <video 
                       autoPlay
                       loop 
                       muted 
                       playsInline
                       className="w-full h-auto"
-                      style={{ backgroundColor: '#8a00ff' }}
+                      style={{ 
+                        backgroundColor: '#8a00ff',
+                        filter: 'brightness(1.02) contrast(0.98)'
+                      }}
                       data-testid="video-science-section"
                     >
                       <source src="/scientistv_1758277739086.mp4" type="video/mp4" />
                       Your browser does not support the video tag.
                     </video>
-                    <div 
-                      className="absolute inset-0 pointer-events-none"
-                      style={{
-                        backgroundColor: '#8a00ff',
-                        mixBlendMode: 'multiply',
-                        opacity: 0.7
-                      }}
-                    />
                   </div>
                 </div>
                 
