@@ -18,7 +18,7 @@ export default function HeroSection() {
         </div>
       </div>
       
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+      <div className="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
         <div className="fade-in">
           <h1 className="text-5xl sm:text-6xl lg:text-8xl xl:text-9xl font-bold text-white mb-8 leading-tight" data-testid="text-hero-title">
             We're Cobblefox,

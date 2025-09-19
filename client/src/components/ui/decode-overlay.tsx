@@ -195,7 +195,7 @@ export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.8)",
     <div 
       ref={containerRef}
       className={cn(
-        "absolute inset-0 pointer-events-none overflow-hidden",
+        "absolute inset-0 pointer-events-none overflow-hidden z-10",
         className
       )}
     >
@@ -205,12 +205,12 @@ export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.8)",
         style={{
           backgroundColor: '#8a00ff',
           mixBlendMode: 'normal',
-          opacity: 0.85
+          opacity: 0.45
         }}
       />
       
       {/* Decode text layer */}
-      <div className="absolute inset-0 w-full h-full flex flex-col justify-start z-20">
+      <div className="absolute inset-0 w-full h-full flex flex-col justify-start" style={{ zIndex: 30 }}>
         {lines.map((line: string, index: number) => (
           <div
             key={index}
