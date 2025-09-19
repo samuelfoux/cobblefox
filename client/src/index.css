@@ -440,3 +440,95 @@
     animation: none;
   }
 }
+
+/* Section-wide decode background for art and science section */
+.section-decode-background {
+  background: 
+    linear-gradient(
+      135deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.01) 25%,
+      transparent 50%,
+      rgba(255, 255, 255, 0.02) 75%,
+      transparent 100%
+    ),
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 20px,
+      rgba(255, 255, 255, 0.008) 20px,
+      rgba(255, 255, 255, 0.008) 21px
+    );
+  background-size: 400% 400%, 100px 100px;
+  animation: sectionDecodeFlow 20s ease-in-out infinite;
+  opacity: 0.4;
+}
+
+.section-decode-background::before {
+  content: "01001001 01101110 01110011 01110000 01101001 01110010 01100101 00100000 01000011 01110010 01100101 01100001 01110100 01101001 01110110 01101001 01110100 01111001 00100000 01000001 01110010 01110100 00100000 01010011 01100011 01101001 01100101 01101110 01100011 01100101 00100000 01001101 01100001 01110010 01101011 01100101 01110100 01101001 01101110 01100111 00100000 01001001 01101110 01101110 01101111 01110110 01100001 01110100 01101001 01101111 01101110 00100000 01000010 01110010 01100001 01101110 01100100 01101001 01101110 01100111 00100000 01000100 01100101 01110011 01101001 01100111 01101110 00100000 01010011 01110100 01110010 01100001 01110100 01100101 01100111 01111001";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  font-size: 8px;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.03);
+  font-family: 'Courier New', monospace;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  animation: decodeNumbersFlow 15s linear infinite;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@keyframes sectionDecodeFlow {
+  0% { 
+    background-position: 0% 50%, 0px 0px;
+    opacity: 0.4;
+  }
+  25% {
+    background-position: 100% 50%, 25px 25px;
+    opacity: 0.6;
+  }
+  50% {
+    background-position: 100% 100%, 50px 50px;
+    opacity: 0.3;
+  }
+  75% {
+    background-position: 0% 100%, 75px 75px;
+    opacity: 0.5;
+  }
+  100% { 
+    background-position: 0% 50%, 100px 100px;
+    opacity: 0.4;
+  }
+}
+
+@keyframes decodeNumbersFlow {
+  0% {
+    transform: translateX(-10%) translateY(-5%);
+    opacity: 0.02;
+  }
+  25% {
+    opacity: 0.04;
+  }
+  50% {
+    transform: translateX(-5%) translateY(-2.5%);
+    opacity: 0.03;
+  }
+  75% {
+    opacity: 0.05;
+  }
+  100% {
+    transform: translateX(0%) translateY(0%);
+    opacity: 0.02;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-decode-background,
+  .section-decode-background::before {
+    animation: none;
+  }
+}

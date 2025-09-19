@@ -29,25 +29,19 @@ export default function HeroSection() {
           <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center">
             <Link href="/services">
               <Button 
-                className="bg-secondary text-secondary-foreground hover:bg-secondary/90 w-full sm:w-auto px-8 py-4 text-lg flex items-center gap-2"
+                className="bg-secondary text-secondary-foreground hover:bg-white hover:text-black transition-colors w-full sm:w-auto px-8 py-4 text-lg"
                 data-testid="button-view-services"
               >
-                Our Services
-                <span className="hidden sm:block">
-                  <AnimatedText>→</AnimatedText>
-                </span>
+                <AnimatedText>Our Services</AnimatedText>
               </Button>
             </Link>
             <Link href="/contact">
               <Button 
                 variant="outline" 
-                className="border-white text-white hover:bg-white hover:text-black w-full sm:w-auto px-8 py-4 text-lg flex items-center gap-2"
+                className="border-white text-white hover:bg-white hover:text-black w-full sm:w-auto px-8 py-4 text-lg"
                 data-testid="button-get-started"
               >
-                Get Started
-                <span className="hidden sm:block">
-                  <AnimatedText>→</AnimatedText>
-                </span>
+                <AnimatedText>Get Started</AnimatedText>
               </Button>
             </Link>
           </div>
