@@ -4,6 +4,7 @@ import VideoHero from "@/components/ui/video-hero";
 import HeroSection from "@/components/ui/hero-section";
 import ServiceCard from "@/components/ui/service-card";
 import { AnimatedText } from "@/components/ui/animated-text";
+import { DecodeOverlay } from "@/components/ui/decode-overlay";
 import bulletPoint from "@assets/Cobblefox Charity Portfolio_20250909_140828_0000_1757423361051.png";
 const backgroundVideo = "/cultural-pulse.mp4";
 import aboutImage from "@assets/worker_1757434655097.png";
@@ -200,10 +201,7 @@ export default function Home() {
       </div>
       {/* About Section */}
       <div style={{backgroundColor: '#8a00ff'}} className="relative overflow-hidden">
-          {/* Section-wide decode background */}
-          <div className="absolute inset-0 section-decode-background pointer-events-none z-0">
-          </div>
-          <section className="py-20 relative z-20">
+          <section className="py-20 relative z-10">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="grid lg:grid-cols-2 gap-16 items-end">
                 <div className="fade-in">
@@ -217,7 +215,7 @@ export default function Home() {
                       loop 
                       muted 
                       playsInline
-                      className="w-full h-auto rounded-xl overflow-hidden decode-video-effect"
+                      className="w-full h-auto rounded-xl overflow-hidden decode-video-effect relative z-10"
                       style={{ 
                         backgroundColor: '#8a00ff',
                         filter: 'brightness(1.02) contrast(0.98)'
@@ -227,9 +225,12 @@ export default function Home() {
                       <source src="/scientistv_1758277739086.mp4" type="video/mp4" />
                       Your browser does not support the video tag.
                     </video>
-                    {/* Decode overlay effect */}
-                    <div className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none decode-overlay">
-                    </div>
+                    {/* Decode overlay for seamless video integration */}
+                    <DecodeOverlay 
+                      className="z-20 rounded-xl" 
+                      tintColor="rgba(138, 0, 255, 0.3)" 
+                      opacity={0.25}
+                    />
                   </div>
                 </div>
                 
