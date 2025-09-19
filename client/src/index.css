@@ -322,28 +322,39 @@
 .brand-frame {
   position: relative;
   border-radius: 0.75rem;
-  padding: 2px;
-  background: conic-gradient(from 140deg, var(--brand-purple), var(--brand-fuchsia), var(--brand-purple));
+  padding: 3px;
+  background: conic-gradient(from 0deg, var(--brand-purple), var(--brand-fuchsia), #ff00ff, var(--brand-fuchsia), var(--brand-purple));
   box-shadow: 
-    0 0 0 1px rgba(138, 0, 255, 0.6),
-    0 0 24px rgba(138, 0, 255, 0.35),
-    0 4px 12px rgba(0, 0, 0, 0.15);
-  background-size: 200% 200%;
-  animation: brandBorder 20s linear infinite;
+    0 0 0 1px rgba(138, 0, 255, 0.8),
+    0 0 30px rgba(138, 0, 255, 0.5),
+    0 4px 16px rgba(0, 0, 0, 0.2);
+  animation: travelingBorder 8s linear infinite;
 }
 
 .brand-surface {
-  border-radius: calc(0.75rem - 2px);
+  border-radius: calc(0.75rem - 3px);
   overflow: hidden;
   background: #000;
   width: 100%;
   height: auto;
 }
 
-@keyframes brandBorder {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+@keyframes travelingBorder {
+  0% { 
+    background: conic-gradient(from 0deg, var(--brand-purple), var(--brand-fuchsia), #ff00ff, var(--brand-fuchsia), var(--brand-purple));
+  }
+  25% { 
+    background: conic-gradient(from 90deg, var(--brand-purple), var(--brand-fuchsia), #ff00ff, var(--brand-fuchsia), var(--brand-purple));
+  }
+  50% { 
+    background: conic-gradient(from 180deg, var(--brand-purple), var(--brand-fuchsia), #ff00ff, var(--brand-fuchsia), var(--brand-purple));
+  }
+  75% { 
+    background: conic-gradient(from 270deg, var(--brand-purple), var(--brand-fuchsia), #ff00ff, var(--brand-fuchsia), var(--brand-purple));
+  }
+  100% { 
+    background: conic-gradient(from 360deg, var(--brand-purple), var(--brand-fuchsia), #ff00ff, var(--brand-fuchsia), var(--brand-purple));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
