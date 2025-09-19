@@ -201,12 +201,20 @@ export default function Home() {
       </div>
       {/* About Section */}
       <div style={{backgroundColor: '#8a00ff'}} className="relative overflow-hidden">
-          <section className="py-20 relative z-10">
+          <section className="py-20 relative isolate">
+            {/* Section-wide decode overlay for seamless video integration */}
+            <DecodeOverlay 
+              className="z-10" 
+              tintColor="rgba(138, 0, 255, 0.35)" 
+              opacity={0.3}
+            />
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="grid lg:grid-cols-2 gap-16 items-end">
                 <div className="fade-in">
-                  <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-about-title">We believe great marketing is both an art and a science.</h2>
-                  <p className="text-xl text-white/90 mb-6 leading-relaxed" data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, leveraging audience insights to craft campaigns that resonate with consumers and businesses alike.</p>
+                  <div className="relative z-20">
+                    <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-about-title">We believe great marketing is both an art and a science.</h2>
+                    <p className="text-xl text-white/90 mb-6 leading-relaxed" data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, leveraging audience insights to craft campaigns that resonate with consumers and businesses alike.</p>
+                  </div>
                   
                   {/* Science Section Video */}
                   <div className="max-w-sm relative group cursor-pointer">
@@ -215,7 +223,7 @@ export default function Home() {
                       loop 
                       muted 
                       playsInline
-                      className="w-full h-auto rounded-xl overflow-hidden decode-video-effect relative z-10"
+                      className="w-full h-auto rounded-xl overflow-hidden decode-video-effect"
                       style={{ 
                         backgroundColor: '#8a00ff',
                         filter: 'brightness(1.02) contrast(0.98)'
@@ -225,16 +233,10 @@ export default function Home() {
                       <source src="/scientistv_1758277739086.mp4" type="video/mp4" />
                       Your browser does not support the video tag.
                     </video>
-                    {/* Decode overlay for seamless video integration */}
-                    <DecodeOverlay 
-                      className="z-20 rounded-xl" 
-                      tintColor="rgba(138, 0, 255, 0.3)" 
-                      opacity={0.25}
-                    />
                   </div>
                 </div>
                 
-                <div className="fade-in stagger-2">
+                <div className="fade-in stagger-2 relative z-20">
                   <img 
                     src={aboutImage} 
                     alt="Creative professional working on design projects" 

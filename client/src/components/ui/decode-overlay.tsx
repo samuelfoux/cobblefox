@@ -127,7 +127,7 @@ export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.4)",
     <div 
       className={cn(
         "absolute inset-0 pointer-events-none overflow-hidden",
-        "flex flex-col justify-center items-start pl-8 pr-8",
+        "flex flex-col justify-start items-start p-8",
         className
       )}
       style={{
