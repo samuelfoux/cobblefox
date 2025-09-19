@@ -214,10 +214,13 @@ export default function Home() {
                       loop 
                       muted 
                       playsInline
-                      className="w-full h-auto border border-white"
+                      className="w-full h-auto border-2 border-red-500 bg-red-200"
                       data-testid="video-science-section"
+                      onLoadedData={() => console.log('Video loaded successfully')}
+                      onError={(e) => console.log('Video error:', e)}
+                      style={{ minHeight: '200px', minWidth: '200px' }}
                     >
-                      <source src="/scientistv_1758276949740.mp4" type="video/mp4" />
+                      <source src="/sciv_1758216982692.mp4" type="video/mp4" />
                       Your browser does not support the video tag.
                     </video>
                   </div>
