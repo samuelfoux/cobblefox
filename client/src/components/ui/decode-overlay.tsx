@@ -31,11 +31,11 @@ export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.8)",
     'import { Strategy, Creative, Insights, Growth } from "./science/engine";',
     'class BrandBuilder extends MarketingEngine implements CampaignManager {',
     'await campaign.deploy(assets, channels).then(trackResults);',
-    'console.log("🎨 Analyzing audience and market positioning...");',
-    'console.log("🧪 Developing data-driven strategy...");',
-    'console.log("✨ Creating compelling campaign assets...");',
-    'console.log("🚀 Launching optimized campaign...");',
-    'console.log("📊 Measuring success and ROI...");',
+    'console.log("Analyzing audience and market positioning...");',
+    'console.log("Developing data-driven strategy...");',
+    'console.log("Creating compelling campaign assets...");',
+    'console.log("Launching optimized campaign...");',
+    'console.log("Measuring success and ROI...");',
     'const cobblefox = { art: components.art, science: components.science };',
     'return { campaign: results, performance: success, status: "complete" };'
   ];
@@ -199,18 +199,18 @@ export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.8)",
         className
       )}
     >
-      {/* Solid color overlay to make video match background exactly */}
+      {/* Color overlay to blend video with background */}
       <div 
-        className="absolute inset-0"
+        className="absolute inset-0 z-10"
         style={{
           backgroundColor: '#8a00ff',
           mixBlendMode: 'normal',
-          opacity: 1
+          opacity: 0.85
         }}
       />
       
       {/* Decode text layer */}
-      <div className="absolute inset-0 w-full h-full flex flex-col justify-start">
+      <div className="absolute inset-0 w-full h-full flex flex-col justify-start z-20">
         {lines.map((line: string, index: number) => (
           <div
             key={index}
