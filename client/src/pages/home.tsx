@@ -220,7 +220,7 @@ export default function Home() {
                       onError={(e) => console.log('Video error:', e)}
                       style={{ minHeight: '200px', minWidth: '200px' }}
                     >
-                      <source src="/sciv_1758216982692.mp4" type="video/mp4" />
+                      <source src="/scientistv_1758276949740.mp4" type="video/mp4" />
                       Your browser does not support the video tag.
                     </video>
                   </div>
