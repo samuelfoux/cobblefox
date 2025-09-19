@@ -130,6 +130,17 @@
     animation: fadeInUp 0.6s ease forwards;
   }
   
+  .cultural-pulse-video {
+    filter: brightness(2.2) contrast(1.25);
+  }
+  
+  /* Mobile cultural pulse video brightness fix */
+  @media (max-width: 640px) {
+    .cultural-pulse-video {
+      filter: brightness(1.6) contrast(1.2) saturate(1.1);
+    }
+  }
+  
   @keyframes fadeInUp {
     to {
       opacity: 1;

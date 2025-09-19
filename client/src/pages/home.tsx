@@ -95,7 +95,7 @@ export default function Home() {
         {/* Background video */}
         <video 
           ref={videoRef}
-          className="video-effects"
+          className="cultural-pulse-video"
           loop 
           muted 
           playsInline
@@ -109,8 +109,7 @@ export default function Home() {
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            zIndex: 0,
-            filter: 'brightness(2.2) contrast(1.25)'
+            zIndex: 0
           }}
           onLoadedData={(video) => {
             if (video.target instanceof HTMLVideoElement) {
@@ -228,7 +227,7 @@ export default function Home() {
                       className="w-full h-auto rounded-xl overflow-hidden decode-video-effect"
                       style={{ 
                         backgroundColor: '#8a00ff',
-                        filter: 'brightness(1.02) contrast(0.98)'
+                        filter: 'brightness(1.15) contrast(1.05)'
                       }}
                       data-testid="video-science-section"
                       onTimeUpdate={(e) => {
