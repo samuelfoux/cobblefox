@@ -215,15 +215,20 @@ export default function Home() {
                       muted 
                       playsInline
                       className="w-full h-auto"
-                      style={{ 
-                        backgroundColor: '#8a00ff',
-                        filter: 'brightness(1.15) contrast(0.95)'
-                      }}
+                      style={{ backgroundColor: '#8a00ff' }}
                       data-testid="video-science-section"
                     >
                       <source src="/scientistv_1758277739086.mp4" type="video/mp4" />
                       Your browser does not support the video tag.
                     </video>
+                    <div 
+                      className="absolute inset-0 pointer-events-none"
+                      style={{
+                        backgroundColor: '#8a00ff',
+                        mixBlendMode: 'multiply',
+                        opacity: 0.7
+                      }}
+                    />
                   </div>
                 </div>
                 
