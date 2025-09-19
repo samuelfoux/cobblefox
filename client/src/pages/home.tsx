@@ -212,12 +212,12 @@ export default function Home() {
               <div className="grid lg:grid-cols-2 gap-16 items-end">
                 <div className="fade-in">
                   <div className="relative z-40">
-                    <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-about-title">We believe great marketing is both an art and a science.</h2>
-                    <p className="text-xl text-white mb-6 leading-relaxed" data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, leveraging audience insights to craft campaigns that resonate with consumers and businesses alike.</p>
+                    <h2 className="text-4xl lg:text-5xl font-bold mb-6" style={{ color: '#ffffff', textShadow: '0 0 1px rgba(255,255,255,0.8)' }} data-testid="text-about-title">We believe great marketing is both an art and a science.</h2>
+                    <p className="text-xl mb-6 leading-relaxed" style={{ color: '#ffffff', textShadow: '0 0 1px rgba(255,255,255,0.8)' }} data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, leveraging audience insights to craft campaigns that resonate with consumers and businesses alike.</p>
                   </div>
                   
                   {/* Science Section Video */}
-                  <div className="max-w-md relative group cursor-pointer ml-8 -mt-4">
+                  <div className="max-w-lg relative group cursor-pointer ml-8 -mt-4">
                     <video 
                       autoPlay
                       loop 
