@@ -7,49 +7,61 @@ interface DecodeOverlayProps {
   opacity?: number;
 }
 
-export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.4)", opacity = 0.3 }: DecodeOverlayProps) {
-  const [grid, setGrid] = useState<string[][]>([]);
-  const intervalRefs = useRef<(NodeJS.Timeout | null)[][]>([]);
+export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.4)", opacity = 0.4 }: DecodeOverlayProps) {
+  const [lines, setLines] = useState<string[]>([]);
+  const intervalRefs = useRef<(NodeJS.Timeout | null)[]>([]);
   const isRunning = useRef(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   
   const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*(){}[]<>?/\\|~`';
   
-  const codeSnippets = [
-    'function createBrand()',
-    'const strategy = analyze()',
-    'if (audience.engaged)',
-    'campaign.launch()',
-    'analytics.track()',
-    'brand.transform()',
-    'results.optimize()',
-    'success.measure()',
-    '{ art: creative }',
-    '{ science: data }',
-    'export cobblefox',
-    'import marketing',
-    'class BrandBuilder',
-    'await deploy()',
-    'console.log(roi)',
-    'return growth'
-  ];
-
-  // Calculate grid dimensions based on viewport
-  const COLS = 12; // Number of columns across the full width
-  const ROWS = 30; // Number of rows to ensure full height coverage
-
-  const animateCell = (row: number, col: number) => {
-    if (!isRunning.current || prefersReducedMotion) return;
+  // Helper to extend lines to fill screen width
+  const extendLineToWidth = (line: string, targetWidth: number = 140) => {
+    if (line.length >= targetWidth) return line;
     
-    const originalText = codeSnippets[(row + col) % codeSnippets.length];
+    const padding = targetWidth - line.length;
+    const randomChars = Array.from({ length: padding }, () => 
+      characters[Math.floor(Math.random() * characters.length)]
+    ).join('');
+    
+    return line + ' ' + randomChars;
+  };
+
+  const codeLines = [
+    'function createBrand(client, objectives) { return new BrandBuilder(client, objectives); }',
+    'const strategy = analyzeAudience(demographics, behavioral, psychographic);',
+    'if (audience.engaged && campaign.optimized) { return launchSuccess(design, strategy); }',
+    'campaign.launch().then(results => analytics.trackPerformance(results));',
+    'const insights = analytics.generateInsights(performance.data);',
+    'brand.transform(strategy, creative, insights).catch(handleLaunchError);',
+    'results.optimize(insights, strategy.recommendations);',
+    'success.measure({ roi: analytics.calculateROI(), brandLift: metrics.lift });',
+    'const marketingPower = { art: "creative vision", science: "data insights" };',
+    'export { cobblefox, BrandBuilder, Campaign, Analytics } from "./marketing";',
+    'import { Strategy, Creative, Insights, Growth } from "./science/engine";',
+    'class BrandBuilder extends MarketingEngine implements CampaignManager {',
+    'await campaign.deploy(assets, channels).then(trackResults);',
+    'console.log("🎨 Analyzing audience and market positioning...");',
+    'console.log("🧪 Developing data-driven strategy...");',
+    'console.log("✨ Creating compelling campaign assets...");',
+    'console.log("🚀 Launching optimized campaign...");',
+    'console.log("📊 Measuring success and ROI...");',
+    'const cobblefox = { art: components.art, science: components.science };',
+    'return { campaign: results, performance: success, status: "complete" };'
+  ].map(line => extendLineToWidth(line));
+
+  const animateLine = (lineIndex: number) => {
+    if (!isRunning.current || prefersReducedMotion || lineIndex >= codeLines.length) return;
+    
+    const originalText = codeLines[lineIndex];
     let currentIteration = 0;
-    const totalIterations = Math.max(10, originalText.length);
+    const totalIterations = Math.max(20, originalText.length);
     
-    if (intervalRefs.current[row] && intervalRefs.current[row][col]) {
-      clearInterval(intervalRefs.current[row][col]!);
+    if (intervalRefs.current[lineIndex]) {
+      clearInterval(intervalRefs.current[lineIndex]!);
     }
 
-    const intervalId = setInterval(() => {
+    intervalRefs.current[lineIndex] = setInterval(() => {
       if (!isRunning.current || prefersReducedMotion) return;
       
       const animatedText = originalText
@@ -65,43 +77,34 @@ export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.4)",
         })
         .join('');
 
-      setGrid(prev => {
-        const newGrid = prev.map(row => [...row]);
-        if (newGrid[row]) {
-          newGrid[row][col] = animatedText;
-        }
-        return newGrid;
+      setLines(prev => {
+        const newLines = [...prev];
+        newLines[lineIndex] = animatedText;
+        return newLines;
       });
       
-      currentIteration += 0.3;
+      currentIteration += 0.4;
 
       if (currentIteration >= totalIterations) {
-        setGrid(prev => {
-          const newGrid = prev.map(row => [...row]);
-          if (newGrid[row]) {
-            newGrid[row][col] = originalText;
-          }
-          return newGrid;
+        setLines(prev => {
+          const newLines = [...prev];
+          newLines[lineIndex] = originalText;
+          return newLines;
         });
         
-        // Start the next cycle after a pause
+        // Immediately start the next cycle for constant movement
         setTimeout(() => {
           if (isRunning.current && !prefersReducedMotion) {
-            animateCell(row, col);
+            animateLine(lineIndex);
           }
-        }, 1500 + Math.random() * 3000);
+        }, 800 + Math.random() * 1200); // Shorter delay for constant movement
         
-        if (intervalRefs.current[row] && intervalRefs.current[row][col]) {
-          clearInterval(intervalRefs.current[row][col]!);
-          intervalRefs.current[row][col] = null;
+        if (intervalRefs.current[lineIndex]) {
+          clearInterval(intervalRefs.current[lineIndex]!);
+          intervalRefs.current[lineIndex] = null;
         }
       }
-    }, 50);
-
-    if (!intervalRefs.current[row]) {
-      intervalRefs.current[row] = [];
-    }
-    intervalRefs.current[row][col] = intervalId;
+    }, 35);
   };
 
   useEffect(() => {
@@ -115,42 +118,32 @@ export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.4)",
     
     mediaQuery.addEventListener('change', handleChange);
     
-    // Initialize grid to fill entire area
-    const initialGrid = [];
-    for (let row = 0; row < ROWS; row++) {
-      const gridRow = [];
-      for (let col = 0; col < COLS; col++) {
-        gridRow.push(codeSnippets[(row + col) % codeSnippets.length]);
-      }
-      initialGrid.push(gridRow);
+    // Create enough lines to fill the screen vertically
+    const extendedLines = [];
+    for (let i = 0; i < 40; i++) { // More lines for full coverage
+      extendedLines.push(codeLines[i % codeLines.length]);
     }
     
-    setGrid(initialGrid);
-    intervalRefs.current = Array(ROWS).fill(null).map(() => Array(COLS).fill(null));
+    // Initialize lines
+    setLines(extendedLines);
+    intervalRefs.current = new Array(extendedLines.length).fill(null);
     
-    // Start animations across the entire grid (only if motion is allowed)
+    // Start animations on ALL lines for constant movement (only if motion is allowed)
     if (!mediaQuery.matches) {
-      // Animate random cells throughout the grid for a distributed effect
-      for (let i = 0; i < ROWS * COLS * 0.15; i++) { // Animate 15% of cells
-        const row = Math.floor(Math.random() * ROWS);
-        const col = Math.floor(Math.random() * COLS);
+      extendedLines.forEach((_, index) => {
         setTimeout(() => {
           if (isRunning.current && !prefersReducedMotion) {
-            animateCell(row, col);
+            animateLine(index);
           }
-        }, Math.random() * 2000); // Random start times for organic feel
-      }
+        }, index * 100); // Stagger start times slightly
+      });
     }
 
     return () => {
       isRunning.current = false;
       mediaQuery.removeEventListener('change', handleChange);
-      intervalRefs.current.forEach(row => {
-        if (row) {
-          row.forEach(interval => {
-            if (interval) clearInterval(interval);
-          });
-        }
+      intervalRefs.current.forEach(interval => {
+        if (interval) clearInterval(interval);
       });
     };
   }, []);
@@ -166,23 +159,21 @@ export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.4)",
         mixBlendMode: 'overlay'
       }}
     >
-      <div className="w-full h-full grid grid-cols-12 gap-0 p-0">
-        {grid.map((row, rowIndex) => 
-          row.map((cell, colIndex) => (
-            <div
-              key={`${rowIndex}-${colIndex}`}
-              className="font-mono text-xs leading-tight select-none truncate opacity-50"
-              style={{
-                color: `rgba(255, 255, 255, ${opacity})`,
-                minHeight: '1.5rem'
-              }}
-              aria-hidden="true"
-              role="presentation"
-            >
-              {cell}
-            </div>
-          ))
-        )}
+      <div className="w-full h-full flex flex-col justify-start">
+        {(prefersReducedMotion ? codeLines : lines).map((line, index) => (
+          <div
+            key={index}
+            className="font-mono text-sm md:text-base lg:text-lg leading-tight select-none opacity-60 w-full whitespace-nowrap overflow-hidden"
+            style={{
+              color: `rgba(255, 255, 255, ${opacity})`,
+              minHeight: '1.6rem'
+            }}
+            aria-hidden="true"
+            role="presentation"
+          >
+            {line}
+          </div>
+        ))}
       </div>
     </div>
   );
