@@ -325,10 +325,10 @@
   padding: 3px;
   background: conic-gradient(from 0deg, var(--brand-purple), var(--brand-fuchsia), #ff00ff, var(--brand-fuchsia), var(--brand-purple));
   box-shadow: 
-    0 0 0 1px rgba(138, 0, 255, 0.8),
-    0 0 30px rgba(138, 0, 255, 0.5),
-    0 4px 16px rgba(0, 0, 0, 0.2);
-  animation: travelingBorder 8s linear infinite;
+    0 0 0 1px rgba(138, 0, 255, 0.6),
+    0 0 20px rgba(138, 0, 255, 0.25),
+    0 4px 12px rgba(0, 0, 0, 0.15);
+  animation: travelingBorder 20s linear infinite;
 }
 
 .brand-surface {

@@ -200,40 +200,47 @@ export default function Home() {
       </div>
       {/* About Section */}
       <div style={{backgroundColor: '#8a00ff'}}>
-          <section className="py-20">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="grid lg:grid-cols-2 gap-16 items-end">
-                <div className="fade-in">
-                  <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-about-title">We believe great marketing is both an art and a science.</h2>
-                  <p className="text-xl text-white/90 mb-6 leading-relaxed" data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, leveraging audience insights to craft campaigns that resonate with consumers and businesses alike.</p>
+          <section className="py-20 lg:min-h-[720px] flex items-center">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+              <div className="grid grid-cols-12 lg:gap-24 gap-8 items-center">
+                <div className="col-span-12 lg:col-span-5 fade-in">
+                  <div className="mb-4">
+                    <span className="text-xs uppercase tracking-wide text-white/60 font-medium" data-testid="text-about-eyebrow">The Science</span>
+                  </div>
+                  <h2 className="text-4xl lg:text-5xl font-bold text-white mb-5 max-w-[22ch]" data-testid="text-about-title">We believe great marketing is both an art and a science.</h2>
+                  <p className="text-xl text-white/90 mb-10 leading-relaxed max-w-[60ch]" data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, leveraging audience insights to craft campaigns that resonate with consumers and businesses alike.</p>
                   
                   {/* Science Section Video */}
-                  <div className="brand-frame max-w-xs">
-                    <video 
-                      autoPlay
-                      loop 
-                      muted 
-                      playsInline
-                      className="brand-surface"
-                      style={{ 
-                        backgroundColor: '#8a00ff',
-                        filter: 'brightness(1.02) contrast(0.98)'
-                      }}
-                      data-testid="video-science-section"
-                    >
-                      <source src="/scientistv_1758277739086.mp4" type="video/mp4" />
-                      Your browser does not support the video tag.
-                    </video>
+                  <div className="lg:h-[520px] flex items-end">
+                    <div className="brand-frame w-full lg:w-[420px] aspect-[4/5]">
+                      <video 
+                        autoPlay
+                        loop 
+                        muted 
+                        playsInline
+                        className="brand-surface object-cover"
+                        style={{ 
+                          backgroundColor: '#8a00ff',
+                          filter: 'brightness(1.02) contrast(0.98)'
+                        }}
+                        data-testid="video-science-section"
+                      >
+                        <source src="/scientistv_1758277739086.mp4" type="video/mp4" />
+                        Your browser does not support the video tag.
+                      </video>
+                    </div>
                   </div>
                 </div>
                 
-                <div className="fade-in stagger-2">
-                  <img 
-                    src={aboutImage} 
-                    alt="Creative professional working on design projects" 
-                    className="rounded-2xl shadow-2xl w-full h-auto"
-                    data-testid="img-about"
-                  />
+                <div className="col-span-12 lg:col-span-7 fade-in stagger-2">
+                  <div className="lg:h-[520px] flex items-end">
+                    <img 
+                      src={aboutImage} 
+                      alt="Creative professional working on design projects" 
+                      className="rounded-2xl shadow-2xl w-full h-full object-cover border border-white/15"
+                      data-testid="img-about"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
