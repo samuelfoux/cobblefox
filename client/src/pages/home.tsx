@@ -205,19 +205,20 @@ export default function Home() {
             {/* Section-wide decode overlay for seamless video integration */}
             <DecodeOverlay 
               className="z-10" 
-              tintColor="rgba(138, 0, 255, 0.35)" 
-              opacity={0.3}
+              tintColor="#8a00ff" 
+              opacity={0.85}
             />
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="grid lg:grid-cols-2 gap-16 items-end">
-                <div className="fade-in relative z-50">
-                  <div>
+                <div className="relative">
+                  {/* Copy on top layer */}
+                  <div className="fade-in relative z-50">
                     <h2 className="text-4xl lg:text-5xl font-bold mb-6" style={{ color: '#ffffff' }} data-testid="text-about-title">We believe great marketing is both an art and a science.</h2>
                     <p className="text-xl mb-6 leading-relaxed" style={{ color: '#ffffff' }} data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, leveraging audience insights to craft campaigns that resonate with consumers and businesses alike.</p>
                   </div>
                   
-                  {/* Science Section Video */}
-                  <div className="max-w-lg relative group cursor-pointer ml-8 -mt-4">
+                  {/* Video on bottom layer */}
+                  <div className="fade-in relative z-0 max-w-lg group cursor-pointer ml-8 -mt-4">
                     <video 
                       autoPlay
                       loop 
