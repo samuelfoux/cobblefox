@@ -18,12 +18,12 @@ export default function HeroSection() {
         </div>
       </div>
       
-      <div className="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+      <div className="relative z-50 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
         <div className="fade-in">
           <h1 className="text-5xl sm:text-6xl lg:text-8xl xl:text-9xl font-bold text-white mb-8 leading-tight" data-testid="text-hero-title">
             We're Cobblefox,
           </h1>
-          <p className="text-xl sm:text-2xl lg:text-3xl text-white/90 mb-12 leading-relaxed max-w-5xl mx-auto" data-testid="text-hero-description">
+          <p className="text-xl sm:text-2xl lg:text-3xl text-white mb-12 leading-relaxed max-w-5xl mx-auto" data-testid="text-hero-description">
             a brand strategy and creative agency that turns audience insight into brand growth.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center">

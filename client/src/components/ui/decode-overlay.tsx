@@ -210,13 +210,13 @@ export function DecodeOverlay({ className, tintColor = "rgba(138, 0, 255, 0.8)",
       />
       
       {/* Decode text layer */}
-      <div className="absolute inset-0 w-full h-full flex flex-col justify-start" style={{ zIndex: 30 }}>
+      <div className="absolute inset-0 w-full h-full flex flex-col justify-start" style={{ zIndex: 5 }}>
         {lines.map((line: string, index: number) => (
           <div
             key={index}
             className="font-mono text-sm md:text-base lg:text-lg leading-tight select-none w-full whitespace-nowrap overflow-hidden"
             style={{
-              color: `rgba(255, 255, 255, 0.6)`,
+              color: `rgba(255, 255, 255, 0.25)`,
               minHeight: '1.6rem'
             }}
             aria-hidden="true"

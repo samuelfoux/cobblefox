@@ -211,7 +211,7 @@ export default function Home() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="grid lg:grid-cols-2 gap-16 items-end">
                 <div className="fade-in">
-                  <div className="relative z-20">
+                  <div className="relative z-40">
                     <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-about-title">We believe great marketing is both an art and a science.</h2>
                     <p className="text-xl text-white/90 mb-6 leading-relaxed" data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, leveraging audience insights to craft campaigns that resonate with consumers and businesses alike.</p>
                   </div>
@@ -236,7 +236,7 @@ export default function Home() {
                   </div>
                 </div>
                 
-                <div className="fade-in stagger-2 relative z-20">
+                <div className="fade-in stagger-2 relative z-40">
                   <img 
                     src={aboutImage} 
                     alt="Creative professional working on design projects" 
