@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 
-const HERO_VIDEO = "/scientistv_1758277739086.mp4?v=20250919";
+const HERO_VIDEO = "/hero-video.mp4?v=20250919";
 
 export default function VideoHero() {
   const [videoLoaded, setVideoLoaded] = useState(false);
