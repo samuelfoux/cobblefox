@@ -211,7 +211,7 @@ export default function Home() {
               {/* Title and description spanning full width */}
               <div className="fade-in relative z-50 mb-12">
                 <h2 className="text-4xl lg:text-5xl font-bold text-left" style={{ color: '#ffffff' }} data-testid="text-about-title">We believe great marketing is both an art and a science.</h2>
-                <p className="text-xl mt-6 leading-relaxed max-w-4xl" style={{ color: '#ffffff' }} data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, leveraging audience insights to craft campaigns that resonate with consumers and businesses alike.</p>
+                <p className="text-xl mt-6 leading-relaxed max-w-2xl" style={{ color: '#ffffff' }} data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, leveraging audience insights to craft campaigns that resonate with consumers and businesses alike.</p>
               </div>
               
               <div className="grid lg:grid-cols-2 gap-16 items-end">
@@ -247,7 +247,7 @@ export default function Home() {
                   <img 
                     src={aboutImage} 
                     alt="Creative professional working on design projects" 
-                    className="rounded-2xl shadow-2xl w-full h-auto"
+                    className="rounded-2xl shadow-2xl max-w-xl w-full h-auto"
                     data-testid="img-about"
                   />
                 </div>
