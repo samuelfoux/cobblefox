@@ -213,11 +213,11 @@ export default function Home() {
                 <div className="fade-in">
                   <div className="relative z-40">
                     <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6" data-testid="text-about-title">We believe great marketing is both an art and a science.</h2>
-                    <p className="text-xl text-white/90 mb-6 leading-relaxed" data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, leveraging audience insights to craft campaigns that resonate with consumers and businesses alike.</p>
+                    <p className="text-xl text-white mb-6 leading-relaxed" data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, leveraging audience insights to craft campaigns that resonate with consumers and businesses alike.</p>
                   </div>
                   
                   {/* Science Section Video */}
-                  <div className="max-w-sm relative group cursor-pointer ml-8">
+                  <div className="max-w-md relative group cursor-pointer ml-8 -mt-4">
                     <video 
                       autoPlay
                       loop 
@@ -229,6 +229,12 @@ export default function Home() {
                         filter: 'brightness(1.02) contrast(0.98)'
                       }}
                       data-testid="video-science-section"
+                      onTimeUpdate={(e) => {
+                        const video = e.target as HTMLVideoElement;
+                        if (video.currentTime >= 2.8) {
+                          video.currentTime = 0;
+                        }
+                      }}
                     >
                       <source src="/scientistv_1758277739086.mp4" type="video/mp4" />
                       Your browser does not support the video tag.
