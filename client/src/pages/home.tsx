@@ -217,7 +217,7 @@ export default function Home() {
                       className="w-full h-auto"
                       style={{ 
                         backgroundColor: '#8a00ff',
-                        filter: 'brightness(1.02) contrast(0.98)'
+                        filter: 'brightness(0.97) contrast(1.05) saturate(1.15) hue-rotate(-1deg)'
                       }}
                       data-testid="video-science-section"
                     >
