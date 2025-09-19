@@ -8,6 +8,7 @@ export default function VideoHero() {
 
   useEffect(() => {
     if (videoRef.current) {
+      videoRef.current.playbackRate = 1.5;
       videoRef.current.load();
     }
   }, []);
@@ -42,12 +43,7 @@ export default function VideoHero() {
           opacity: videoLoaded ? 1 : 0,
           transition: 'opacity 0.5s ease-in-out'
         }}
-        ref={(video) => {
-          videoRef.current = video;
-          if (video) {
-            video.playbackRate = 1.5;
-          }
-        }}
+        ref={videoRef}
         data-testid="hero-video"
       />
       
