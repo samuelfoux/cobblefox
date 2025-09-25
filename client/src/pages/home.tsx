@@ -204,11 +204,11 @@ export default function Home() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="grid lg:grid-cols-2 gap-16 items-start">
                 <div className="fade-in relative">
-                  <h2 className="text-4xl lg:text-5xl font-bold text-left" style={{ color: '#ffffff' }} data-testid="text-about-title">We believe great marketing is both an art and a science.</h2>
+                  <h2 className="text-4xl lg:text-5xl font-bold text-left mt-0 leading-tight" style={{ color: '#ffffff' }} data-testid="text-about-title">We believe great marketing is both an art and a science.</h2>
                   <p className="text-xl mt-6 leading-relaxed" style={{ color: '#ffffff' }} data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, leveraging audience insights to craft campaigns that resonate with consumers and businesses alike.</p>
                 </div>
                 
-                <div className="fade-in stagger-2 relative flex justify-end">
+                <div className="fade-in stagger-2 relative flex justify-end self-start mt-2 sm:mt-3 lg:mt-4">
                   <img 
                     src={aboutImage} 
                     alt="Creative professional working on design projects" 
