@@ -201,49 +201,15 @@ export default function Home() {
       {/* About Section */}
       <div style={{backgroundColor: '#8a00ff'}} className="relative overflow-hidden">
           <section className="py-20 relative isolate">
-            {/* Section-wide decode overlay for seamless video integration */}
-            <DecodeOverlay 
-              className="z-10" 
-              tintColor="#8a00ff" 
-              opacity={0.85}
-            />
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               {/* Title and description spanning full width */}
-              <div className="fade-in relative z-50 mb-12">
+              <div className="fade-in relative mb-12">
                 <h2 className="text-4xl lg:text-5xl font-bold text-left" style={{ color: '#ffffff' }} data-testid="text-about-title">We believe great marketing is both an art and a science.</h2>
                 <p className="text-xl mt-6 leading-relaxed max-w-2xl" style={{ color: '#ffffff' }} data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, leveraging audience insights to craft campaigns that resonate with consumers and businesses alike.</p>
               </div>
               
-              <div className="grid lg:grid-cols-2 gap-16 items-end">
-                <div className="relative">
-                  
-                  {/* Video on bottom layer */}
-                  <div className="fade-in relative z-0 max-w-lg group cursor-pointer mt-4">
-                    <video 
-                      autoPlay
-                      loop 
-                      muted 
-                      playsInline
-                      className="w-full h-auto rounded-xl overflow-hidden decode-video-effect"
-                      style={{ 
-                        backgroundColor: '#8a00ff',
-                        filter: 'brightness(1.15) contrast(1.05)'
-                      }}
-                      data-testid="video-science-section"
-                      onTimeUpdate={(e) => {
-                        const video = e.target as HTMLVideoElement;
-                        if (video.currentTime >= 2.8) {
-                          video.currentTime = 0;
-                        }
-                      }}
-                    >
-                      <source src="/scientistv_1758277739086.mp4" type="video/mp4" />
-                      Your browser does not support the video tag.
-                    </video>
-                  </div>
-                </div>
-                
-                <div className="fade-in stagger-2 relative z-50">
+              <div className="grid lg:grid-cols-1 gap-16 items-end justify-center">
+                <div className="fade-in stagger-2 relative flex justify-center">
                   <img 
                     src={aboutImage} 
                     alt="Creative professional working on design projects" 
