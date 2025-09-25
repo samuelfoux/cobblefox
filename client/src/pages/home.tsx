@@ -202,14 +202,13 @@ export default function Home() {
       <div style={{backgroundColor: '#8a00ff'}} className="relative overflow-hidden">
           <section className="py-20 relative isolate">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              {/* Title and description spanning full width */}
-              <div className="fade-in relative mb-12">
-                <h2 className="text-4xl lg:text-5xl font-bold text-left" style={{ color: '#ffffff' }} data-testid="text-about-title">We believe great marketing is both an art and a science.</h2>
-                <p className="text-xl mt-6 leading-relaxed max-w-2xl" style={{ color: '#ffffff' }} data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, leveraging audience insights to craft campaigns that resonate with consumers and businesses alike.</p>
-              </div>
-              
-              <div className="grid lg:grid-cols-1 gap-16 items-end justify-center">
-                <div className="fade-in stagger-2 relative flex justify-center">
+              <div className="grid lg:grid-cols-2 gap-16 items-center">
+                <div className="fade-in relative">
+                  <h2 className="text-4xl lg:text-5xl font-bold text-left" style={{ color: '#ffffff' }} data-testid="text-about-title">We believe great marketing is both an art and a science.</h2>
+                  <p className="text-xl mt-6 leading-relaxed" style={{ color: '#ffffff' }} data-testid="text-about-description">At Cobblefox, we bring our full creative and strategic expertise to every project, leveraging audience insights to craft campaigns that resonate with consumers and businesses alike.</p>
+                </div>
+                
+                <div className="fade-in stagger-2 relative flex justify-end">
                   <img 
                     src={aboutImage} 
                     alt="Creative professional working on design projects" 
